@@ -76,3 +76,7 @@ Newest last. Verbatim, with date.
 
 > answers:
 > #1 both #2 retail investors and advisers/analysts both #3 variable user can choose  # 4 undecided yet #5 this is idea stage we will submit to buyers later #6 no budget now, will decide later #7 yes for now #8 yes
+
+### 2026-12-06 · #4
+
+> push
