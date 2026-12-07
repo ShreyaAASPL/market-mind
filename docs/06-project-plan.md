@@ -1,115 +1,147 @@
 # 06 · Project plan
 
-Status: Draft for review · Last updated: 2026-12-06 · Depends on: [01](01-epistemics.md)–[05](05-architecture.md)
+Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md) · Last updated: 2026-12-06 · Depends on: [01](01-epistemics.md)–[05](05-architecture.md)
 
-No dates are given. There is no team or budget yet (OQ-005, OQ-006). Phases are ordered by dependency and end on a test.
+No dates are given. There is no team yet (OQ-005) and budgets are set later (OQ-014). Phases are ordered by dependency and end on a test.
 
 ## 1. Phases
 
 ```mermaid
 flowchart LR
-    P0[P0 Docs] --> P1[P1 Data and PIT store]
-    P1 --> P2[P2 Harness and baselines]
-    P2 --> P3[P3 First signal family]
-    P3 --> P4[P4 Forward paper trading]
-    P4 --> G{"OQ-004 decided?<br/>SC-5 passed?"}
+    P0[P0 Docs and decisions] --> P1[P1 Data, PIT store, AI ingestion]
+    P1 --> P2[P2 Harness, validation gate, baselines]
+    P2 --> P3[P3 Model ladder]
+    P3 --> P4[P4 Forward paper trading, AI monitoring]
+    P4 --> G{"OQ-004 decided?<br/>SC-5 and SC-9 passed?"}
     G -- yes --> P5[P5 User surface]
     G -- no --> STOP[Report result. No release.]
 ```
 
+Forward collection starts as early in P1 as the licence allows. The forward record cannot be hurried later.
+
 | Phase | Goal | Exit criteria (all testable) |
 |---|---|---|
-| P0 Docs | Agreed foundations | Owner has approved or rejected each doc and ADR. Every item in open-questions.md is closed or has an owner. |
-| P1 Data and PIT store | Facts with two clocks | Leak test passes in CI. An update on an observation is refused. A historical universe contains a later-delisted instrument. A rerun of any collector writes nothing new. |
-| P2 Harness and baselines | Honest scoring before any signal | Harness has no import of generation code. Naive baselines flow through ledger and harness. A random-pick baseline scores a net excess return near minus its cost. Issued = scored + pending. |
-| P3 First signal family | One registered hypothesis, end to end | Hypothesis registered before its first run. Draft blocked on a risk breach. Draft without an approver refused. Every claim has an evidence link. Numeral lint passes. |
-| P4 Forward paper trading | A forward record | Daily operation in both markets for the longest registered horizon plus one month. Missed collection days ≤ 2† per market per quarter. Monthly audit report clean. SC-5 evaluated and reported, pass or fail. |
+| P0 Docs and decisions | Agreed foundations; data rights known | Owner has accepted or rejected each ADR. Licences read and recorded. History vendors chosen by admission test. Phase budgets set. |
+| P1 Data, PIT store, AI ingestion | Facts with two clocks, read by AI | Leak test passes in CI. An update on an observation is refused. Each admission test rejects a seeded bad dataset. A historical universe contains a later-delisted instrument. Each LLM task has a gold set and a measured accuracy. A judgement dated before its LLM's cutoff is flagged. |
+| P2 Harness, validation gate, baselines | Honest scoring before any model | Harness imports no generation code. Naive baselines flow through ledger and harness. A random-pick baseline scores near minus its cost. Drafts = scored + pending. Validation refuses an unregistered trial and a split without a horizon gap. |
+| P3 Model ladder | Trained models, reproducible, in shadow | Every training run is registered first. A retrain from the recorded snapshot reproduces within tolerance. Rungs 1 and 2 have validation reports by period. A model cannot reach Shadow without a named promoter. A draft blocked on a risk breach cannot be issued. Every claim has an evidence link. |
+| P4 Forward paper trading, AI monitoring | A forward record, watched | Daily operation in both markets for the longest registered horizon plus one month. Missed collection days ≤ 2† per market per quarter. Every alert disposed within 2† trading days. Monthly audit clean. SC-5, SC-9, SC-10 and SC-12 evaluated and reported, pass or fail. |
 | P5 User surface | Readable, bounded release | OQ-004 decided. Registered Actor per market. Counsel review done. SC-7 passed. Public-claims checklist passed. |
 
 † Proposed; owner confirms.
 
 ## 2. Backlog
 
-Each row becomes one issue. "Deps" lists backlog IDs.
+Each row becomes one issue. IDs are grouped by phase. "Deps" lists backlog IDs.
 
-### P0 Docs
+### P0 Docs and decisions
 
 | ID | Title | Description | Acceptance check | Deps |
 |---|---|---|---|---|
-| BL-001 | Owner review of docs and ADRs | Approve, reject or amend docs 01–07 and ADR-0002 to 0007. | Each ADR status is Accepted or Rejected. | – |
+| BL-001 | Owner review of docs and ADRs | Accept, reject or amend docs 01–07 and ADR-0002 to 0007 and 0009. | Each ADR status is Accepted or Rejected. | – |
 | BL-002 | Close unverified claims | Read each item in open-questions.md "Unverified claims" at its primary source. | Each item is confirmed with a quote and date, or the claim is removed. | – |
-| BL-003 | Read data licence terms | Read terms for NSE, BSE and each candidate US price source. | ADR-0006 lists each source with terms, access date and a yes/no. | – |
+| BL-003 | Read data licence terms | For each candidate source: collection, model training, derived data, display, transfer to a buyer. | ADR-0006 lists each source with terms, access date and a yes/no per use. | – |
+| BL-004 | Select history vendors by admission test | Run the tests of ADR-0006 §5 on trial samples for each market. | Results table recorded in ADR-0006; one source and one cross-check source chosen per market. | BL-003 |
+| BL-005 | Set phase budgets and cost caps | Owner sets a cap per phase for data, LLM calls and hosting. | Caps recorded; the spend report exists and totals per pipeline. | BL-001 |
 
-### P1 Data and PIT store
-
-| ID | Title | Description | Acceptance check | Deps |
-|---|---|---|---|---|
-| BL-010 | Repository skeleton and CI | Two packages, tests, lint, type check. | CI is green on an empty change and red on a failing test. | BL-001 |
-| BL-011 | Observation and Source Document schema | Tables with `event_at`, `knowable_at`; insert-only. | A test that updates or deletes an observation is refused by the database. | BL-010 |
-| BL-012 | Issuer and Instrument ID map | Internal IDs; tickers with validity dates. | A reused ticker resolves to two instruments on two dates. | BL-011 |
-| BL-013 | Collector: US filings | Fetch from EDGAR within its access rules; store raw by hash. | Rerun adds no rows. Request rate stays under the limit in a test. | BL-011 |
-| BL-014 | Collector: prices and corporate actions | Both markets, from sources approved in ADR-0006. | Every row has a real `knowable_at`. Rerun adds no rows. A simulated late run is recorded as late. | BL-003, BL-012 |
-| BL-015 | Point-in-time universe builder | Membership as of any date, including names delisted later. | A past-date universe includes an instrument that has since delisted. | BL-012, BL-014 |
-| BL-016 | `as_of` reads and leak test | Every read takes `as_of`. | A test inserts a later-knowable fact; an earlier `as_of` read excludes it; CI fails if it leaks. | BL-011 |
-| BL-017 | Run log and model registry | Record run inputs and versions; model versions with cutoffs. | A run row holds snapshot hash and code version. A model without a cutoff is refused. | BL-010 |
-
-### P2 Harness and baselines
+### P1 Data, point-in-time store, AI ingestion
 
 | ID | Title | Description | Acceptance check | Deps |
 |---|---|---|---|---|
-| BL-020 | Recommendation ledger | Append-only, hash-chained; required fields enforced. | Insert without benchmark, horizon, cost model, risk assessment or approver is refused. Update is refused. Chain verifies; a tampered row is detected. | BL-011 |
-| BL-021 | Rule registry: benchmark, cost model, risk policy | Versioned rules per market. Starts with a default risk policy so baselines can pass the ledger. | A rule change creates a new version; old recommendations keep the old one. | BL-010 |
-| BL-022 | Evaluation harness | Separate package; reads ledger and PIT store only. | Import check passes. A fixture ledger scores to known values, net of costs. | BL-016, BL-020, BL-021 |
-| BL-023 | Naive baselines | Random pick, benchmark itself, equal weight; through the full path, with the default risk policy and a named approver. | Baselines appear in the ledger and are scored. Random pick ≈ minus cost, within a stated tolerance. | BL-015, BL-022 |
-| BL-024 | Trial registry and threshold policy | Register hypotheses and the horizon set; count trials. | Harness refuses an unregistered hypothesis. The counter cannot be decreased. | BL-010 |
-| BL-025 | Cutoff guard | Refuse evaluation at or before a model's cutoff. | A test with such a date is refused. | BL-017, BL-022 |
-| BL-026 | Replay audit | Replay a sample of runs from recorded inputs. | A replay matches; a deliberately altered input is detected. | BL-017 |
-| BL-027 | Completeness reconciliation | Compare issued, scored and pending counts. | A fixture with a missing outcome raises an alert. | BL-022 |
+| BL-101 | Repository skeleton and CI | Three packages, tests, lint, type check, import check. | CI is green on an empty change and red on a failing test or a forbidden import. | BL-001 |
+| BL-102 | Observation and Source Document schema | Tables with `event_at`, `knowable_at`, class, bias flag; insert-only. | A test that updates or deletes an observation is refused by the database. | BL-101 |
+| BL-103 | Issuer and Instrument ID map | Internal IDs; tickers with validity dates. | A reused ticker resolves to two instruments on two dates. | BL-102 |
+| BL-104 | `as_of` reads and leak test | Every read takes `as_of`. | A test inserts a later-knowable fact; an earlier `as_of` read excludes it; CI fails if it leaks. | BL-102 |
+| BL-105 | Run log and model registry | Runs with inputs, versions, seed. Model versions with kind, cutoff, artefact hash, stage. | A model without a cutoff is refused. A stage change without a named Actor is refused. | BL-101 |
+| BL-106 | Data admission tests | The eight tests of ADR-0006 §5. | Each test rejects or flags a seeded bad dataset. | BL-102, BL-103 |
+| BL-107 | Historical load | Load licensed history through admission, with vendor vintages as `knowable_at`. | Flagged rows are excluded from an evaluation query. A past universe includes a since-delisted instrument. | BL-004, BL-106 |
+| BL-108 | Collector: filings and disclosures | Both markets, forward, raw by hash, within each source's access rules. | Rerun adds no rows. Request rate stays under the limit in a test. | BL-003, BL-102 |
+| BL-109 | Collector: prices and corporate actions | Both markets, forward. | Every row has a real `knowable_at`. Rerun adds no rows. A simulated late run is recorded as late. | BL-003, BL-103 |
+| BL-110 | Point-in-time universe builder | Membership as of any date, including names delisted later. | A past-date universe includes an instrument that has since delisted. | BL-103, BL-107 |
+| BL-111 | Gold sets | Human-labelled samples for each LLM task. | At least 200† items per task, double-labelled on a subset, stored with labeller and date. | BL-108 |
+| BL-112 | AI ingestion: transcribed facts | L-1 with span verification, logging and cost cap. | A value not found verbatim in its span is refused. Accuracy on the gold set is reported against a rule baseline. | BL-105, BL-111 |
+| BL-113 | AI ingestion: judgements | L-2 with a fixed category schema, entity masking and cutoff flag. | Output outside the schema is refused. A document dated at or before the LLM's cutoff yields a flagged judgement. | BL-105, BL-111 |
+| BL-114 | AI ingestion: name matching | L-3; code checks the candidate against the ID map. | A wrong candidate ID is refused. Accuracy on the gold set is reported. | BL-103, BL-111 |
+| BL-115 | Alert queue | Alerts with named disposition; append-only. | An alert cannot be deleted. A disposition without an Actor is refused. | BL-101 |
+| BL-116 | Data-quality watchers | Flag outliers, gaps and suspected restatements. | A seeded anomaly raises an alert and changes no data. | BL-109, BL-115 |
 
-### P3 First signal family
-
-| ID | Title | Description | Acceptance check | Deps |
-|---|---|---|---|---|
-| BL-030 | Extraction layer | Schema-constrained LLM extraction with source spans, logging and cost cap. | Every extracted field has a span that exists in the document. With the cap at zero no call is made. SC-8 is measured and reported. | BL-013, BL-017 |
-| BL-031 | Signal engine and first hypothesis | One registered hypothesis and signal with a kill criterion. | Registration predates the first run. Same inputs give the same values. | BL-016, BL-024 |
-| BL-032 | Ranking | Candidates per universe and horizon. | Output is identical on rerun. Horizons outside the set are refused. | BL-015, BL-031 |
-| BL-033 | Risk policy and assessment | Compute measures; check limits; block on breach. | A draft that breaches a limit is recorded as blocked and cannot be issued. | BL-020, BL-032 |
-| BL-034 | Drafting: claims and evidence links | Build claims; verify links; numeral lint. | A claim with no link blocks the draft. A link to a fact knowable after `as_of` is refused. A free-text numeral fails lint. | BL-030, BL-032 |
-| BL-035 | Approval gate | Command-line approve/reject by a named actor. | An unapproved draft cannot be issued. The approval is in the ledger with actor and time. | BL-020, BL-034 |
-
-### P4 Forward paper trading
+### P2 Harness, validation gate, baselines
 
 | ID | Title | Description | Acceptance check | Deps |
 |---|---|---|---|---|
-| BL-040 | Scheduled daily operation | All pipelines on schedule, both markets. | Run log shows each pipeline per trading day; gaps are listed. | BL-023, BL-035 |
-| BL-041 | Monitor | Signal decay, kill criteria, hash chain, cost cap alerts. | A simulated breach of a kill criterion retires the signal. A tampered chain raises an alert. | BL-026, BL-027, BL-040 |
-| BL-042 | Paper record report | Generated from ledger and outcomes only. | Every figure in the report traces to a ledger or outcome row. | BL-040 |
+| BL-201 | Recommendation ledger | Append-only, hash-chained; required fields; live and shadow tracks. | Insert without benchmark, horizon, cost model, risk assessment or (for live) approver is refused. Update is refused. A tampered row is detected. | BL-102 |
+| BL-202 | Rule registry | Versioned benchmark, cost model and risk policy per market, with named author. Starts with a default risk policy. | A rule change creates a new version; old drafts keep the old one. A change without an author is refused. | BL-101 |
+| BL-203 | Shared returns library | Net excess return from prices, benchmark and cost model. Owned by evaluation. | Known fixtures give known values. It is the only evaluation code generation may import. | BL-104, BL-202 |
+| BL-204 | Evaluation harness | Separate package; reads ledger, registry and PIT store only. | Import check passes. A fixture ledger scores to known values, net of costs. | BL-201, BL-203 |
+| BL-205 | Naive baselines | Random pick, benchmark itself, equal weight; through the full path. | Baselines appear in the ledger and are scored. Random pick ≈ minus cost, within a stated tolerance. | BL-110, BL-204 |
+| BL-206 | Trial registry and threshold policy | Register hypotheses, training runs and the horizon set; count trials. | Harness refuses an unregistered trial. The counter cannot be decreased. A change to a threshold or the horizon set without a named author is refused. | BL-101 |
+| BL-207 | Cutoff guard | Refuse evaluation at or before any model's cutoff, LLM or trained. | A test with such a date is refused. | BL-105, BL-204 |
+| BL-208 | Validation gate | Walk-forward with a horizon gap, run by the harness, reported by period. | A split without the gap is refused. Biased-flagged rows are excluded. The report lists the trial count. | BL-204, BL-206 |
+| BL-209 | Replay audit | Replay sampled runs, including a training run. | A replay matches; an altered input is detected. | BL-105 |
+| BL-210 | Completeness reconciliation | Compare drafts, scored and pending counts. | A fixture with a missing outcome raises an alert. | BL-115, BL-204 |
+| BL-211 | Boundary checks | No outbound release path; no profile fields in any schema. | CI fails if either appears. | BL-101 |
+
+### P3 Model ladder
+
+| ID | Title | Description | Acceptance check | Deps |
+|---|---|---|---|---|
+| BL-301 | Feature builder | Signals from prices, fundamentals and LLM observations, through `as_of`. One code path for training and serving. | Same inputs give the same values. Training and serving values match on a sample. | BL-104, BL-112, BL-113 |
+| BL-302 | Label builder | Labels from the returns library, only for matured horizons. | A label requested before maturity is refused. | BL-203 |
+| BL-303 | Training pipeline | Seeded training on a recorded snapshot; registers the trial first; stores the artefact by hash. | An unregistered run is refused. A dataset with no recorded licence permission is refused (RB-6). A retrain reproduces within the registered tolerance. | BL-003, BL-206, BL-301, BL-302 |
+| BL-304 | Rung 1: linear models | Regularised logistic and multiple regression per market and horizon. | Validation report by period exists for each. | BL-208, BL-303 |
+| BL-305 | Rung 2: tree classifier | Gradient-boosted classifier, calibrated on a later time slice. | Validation report by period, with calibration, compared to rung 1. | BL-304 |
+| BL-306 | Scoring and ranking | Apply frozen versions; rank; write champion output as live drafts and others as shadow drafts. | A score reproduces from artefact hash and inputs. Horizons outside the set are refused. | BL-201, BL-303 |
+| BL-307 | Risk assessment and top-N cap | Compute measures; apply the cap; block on breach. | A draft that breaches a limit is recorded as blocked and cannot be issued. | BL-202, BL-306 |
+| BL-308 | Attributions to claims | Compute attributions; build claims and evidence links; numeral lint. | A claim with no link blocks the draft. A link to a fact knowable after `as_of` is refused. A free-text numeral fails lint. | BL-306 |
+| BL-309 | Promotion gate | Command-line stage change by a named promoter, citing a harness report. | A promotion without a report or an Actor is refused. | BL-105, BL-208 |
+| BL-310 | Approval gate | Command-line approve/reject by a named approver, with the evidence shown logged. | An unapproved live draft cannot be issued. | BL-201, BL-308 |
+
+### P4 Forward paper trading and AI monitoring
+
+| ID | Title | Description | Acceptance check | Deps |
+|---|---|---|---|---|
+| BL-401 | Orchestrated daily operation | All pipelines on schedule, both markets. | Run log shows each pipeline per trading day; gaps are listed. | BL-205, BL-310 |
+| BL-402 | Shadow scoring | Shadow, rejected and blocked drafts are scored like issued ones. | Each track has outcomes; the report separates them. | BL-306, BL-401 |
+| BL-403 | Drift and decay watchers | Feature drift, calibration, net excess return against the expected band; kill criteria. | A simulated breach of a kill criterion retires the model and records an alert. | BL-115, BL-401 |
+| BL-404 | Thesis watch | L-5 over new documents for open recommendations. | A seeded contradicting document raises an alert to the approver and changes nothing. | BL-113, BL-401 |
+| BL-405 | Operations digest | L-6 over the audit report and run log. | The digest is produced daily and has no write access. | BL-401 |
+| BL-406 | Integrity monitor | Hash chain, leak tests, cost caps, gold-set re-measurement. | A tampered chain, a breached cap and a gold-set drop each raise an alert. | BL-209, BL-210, BL-401 |
+| BL-407 | Scheduled retraining | P-11 and P-12 on the registered cadence. | A retrain creates a Registered version only; no stage changes without BL-309. | BL-303, BL-309 |
+| BL-408 | Approver-value report | Approval rate; outcomes of rejected against approved drafts. | Report generated from the ledger each quarter (SC-12). | BL-402 |
+| BL-409 | Paper record and calibration report | Generated from ledger and outcomes only. | Every figure traces to a ledger or outcome row. Calibration is reported against tolerance. | BL-402 |
+| BL-410 | Quarterly evidence-link audit | A human checks 100† random links. | Result recorded against the 95† threshold (SC-3). | BL-401 |
+| BL-411 | Assumption review | Check each assumption's refutation condition at phase exit. | A dated note per assumption: holds, refuted or untested. | BL-409 |
 
 ### P5 User surface
 
 | ID | Title | Description | Acceptance check | Deps |
 |---|---|---|---|---|
-| BL-050 | Retail view | Read-only, non-personalised, with disclosures. | Shows terms, risk, evidence and the full record, including losses. Collects no financial profile. | BL-054 |
-| BL-051 | Analyst workbench | Approval and evidence review in a browser. | An approval made here matches BL-035 in the ledger. | BL-054 |
-| BL-052 | Reader understanding test | Run SC-7. | Result reported against the 80% threshold. | BL-050 |
-| BL-053 | Public-claims checklist and evidence pack | Checklist for any public text; pack for buyers. | Every claim in the pack cites a ledger query. | BL-042 |
-| BL-054 | Posture decision and counsel review | Decide OQ-004 per market; name the registered Actor. | Written decision; counsel sign-off recorded. | BL-042 |
+| BL-501 | Posture decision and counsel review | Decide OQ-004 per market; name the registered Actor. | Written decision; counsel sign-off recorded. | BL-409 |
+| BL-502 | Retail view | Read-only, non-personalised, with disclosures. | Shows terms, risk, evidence and the full record, including losses. Collects no financial profile. | BL-501 |
+| BL-503 | Analyst workbench | Approval, alert disposition and model promotion in a browser. | Each action matches its command-line twin in ledger, queue and registry. | BL-501 |
+| BL-504 | Reader understanding test | Run SC-7. | Result reported against the 80% threshold. | BL-502 |
+| BL-505 | Public-claims checklist and evidence pack | Checklist for any public text; pack for buyers; disclosure text on every surface. | Every claim in the pack cites a ledger query. | BL-409 |
 
 ## 3. Risk register
 
 | ID | Risk | Likelihood | Impact | Response |
 |---|---|---|---|---|
-| R-01 | No signal clears SC-5 | High (F-002, F-005) | The product has no edge to show | Planned for: the result is reported and nothing is released. The audit system remains the deliverable. |
-| R-02 | Free data cannot meet INV-010 and INV-011 | Medium | Phases 1 and 4 stall | BL-003 first. Forward collection as the fallback. Budget for a vendor is the escalation. |
-| R-03 | Data licence bars our use (F-020) | Medium | No India prices | Read terms before building. Ask the exchange. |
+| R-01 | No model clears SC-5 or SC-9 | High (F-002, F-005) | The product has no edge to show | Planned for: the result is reported and nothing is released. The audited system remains the deliverable. |
+| R-02 | No history source passes admission, especially for India | Medium (F-034, F-036) | No training set for that market | BL-004 before any build. Start that market on forward data and shorter history. |
+| R-03 | A licence bars training, derived data or transfer | Medium (F-035) | A model we cannot use or hand over | BL-003 first. RB-6. Negotiate terms before paying. |
 | R-04 | Regulatory posture stays undecided | High | No release, ever | v0 is designed to be useful without release (evidence pack). |
 | R-05 | No registered operator appears (A-006) | Medium | Same as R-04 | Test with buyers early (OQ-012). |
-| R-06 | Forward record takes too long (A-005) | High | Slow proof | Start collection as early as possible. Shorter horizons mature first. |
-| R-07 | Collection gaps on a single machine | Medium | Weaker record | Record gaps honestly. Move hosts if the tolerance is exceeded (ADR-0007). |
-| R-08 | Model memorisation leaks into results | Medium (F-001) | False edge | Cutoff guard (BL-025). Forward-only evaluation. |
-| R-09 | Rules change (F-009, F-017) | Medium | Rework of surfaces and claims | Recheck findings at each phase exit. |
-| R-10 | Hidden extra trials | Medium | Inflated results | Registry before run (BL-024). No re-rolling of model output. |
-| R-11 | One person holds every role | High now (OQ-005) | The approval gate is weak | Stated openly in the evidence pack. A second person before any release. |
+| R-06 | Forward record takes too long (A-005) | High | Slow proof | Start collection early. Shorter horizons mature first. |
+| R-07 | Overfitting through many trials | High | False edge | Registry before run. Thresholds rise with count. Forward proof only. |
+| R-08 | Model memorisation leaks into results | Medium (F-001) | False edge | Cutoff guard. Judgements only after the LLM cutoff. Entity masking. |
+| R-09 | Rules change (F-009, F-017, F-028) | Medium | Rework of surfaces and claims | Recheck findings at each phase exit. |
+| R-10 | The approver rubber-stamps the model | High | Human gate exists on paper only | SC-12 measures it. Evidence shown is logged. Rejected drafts are scored. |
+| R-11 | One person holds every role | High now (OQ-005) | The three gates collapse into one | Stated openly in the evidence pack. A second person before any release. |
+| R-12 | Approval becomes the bottleneck (A-004) | Medium | Stale recommendations | Top-N cap. Measure delay against signal half-life. |
+| R-13 | Long horizons have too little independent evidence | High (F-031) | 6 and 12 month models stay unproven | Judge short horizons first. Higher thresholds for long ones. |
+| R-14 | LLM behaviour drifts under one model ID | Medium (F-022) | Silent change in features | Gold-set re-measurement; alert on a drop. |
+| R-15 | Spend runs ahead of any baseline | Medium | Budget shock later | Log spend per pipeline from day one. Set caps in BL-005. |
+| R-16 | More parts than a small team can run | Medium | Outages and gaps | Managed services. Gaps recorded honestly. |
 
 ## 4. Definition of done
 
@@ -119,8 +151,9 @@ A backlog item is done when:
 2. it names the invariants and primitives it touches;
 3. it uses only terms from doc 02;
 4. no invariant test regresses;
-5. docs are updated in the same change, and doc 07 still traces;
-6. a second person has reviewed it, once there is one (R-11).
+5. no model gains a write path to an approval, a stage change, a disposition or a rule (INV-027);
+6. docs are updated in the same change, and doc 07 still traces;
+7. a second person has reviewed it, once there is one (R-11).
 
 ## 5. How docs change
 
