@@ -1,6 +1,6 @@
 # Open questions and self-review
 
-Last updated: 2026-12-06. Covers docs 01 to 07 and ADR-0001 to 0009, after the AI-central revision (ADR-0008).
+Last updated: 2026-12-07. Covers docs 01 to 09 and ADR-0001 to 0010.
 
 ## 1. Decisions the owner needs to make
 
@@ -18,6 +18,9 @@ Last updated: 2026-12-06. Covers docs 01 to 07 and ADR-0001 to 0009, after the A
 | Q-10 | Accept the AI-central ML-Ops design. | ADR-0008 | **Accepted**, all four readings confirmed |
 | Q-11 | Set the top-N cap, retraining cadence, calibration tolerance and phase budgets. | OQ-014 | Open |
 | Q-12 | Choose cloud provider and region. | OQ-013 | Open |
+| Q-13 | Accept or reject the delivery loop, its risk tiers and the storyboard as tracker. D5 to D8 are already the owner's decisions; D1 to D4 and D9 to D11 are proposals. | ADR-0010; docs 08, 09 | Open |
+| Q-14 | Name the test runner, linter, formatter, type checker, import checker and secret scan, before BL-101 starts. | 09 §1; ADR-0002, 0007 | Open |
+| Q-15 | Say whether a real user's words may be published. The storyboard export and the prompt log are both public. | 08 §8; ADR-0010 | Open |
 
 Other open questions are listed in [01 §5](01-epistemics.md#5-open-questions).
 
@@ -39,7 +42,7 @@ Full texts were not read for any source. Search summaries of the source pages we
 | U-10 | F-018: finfluencer circulars | Commentary only. | Read both circulars. |
 | U-11 | F-020, F-035, F-036: data licence terms | Excerpts only. No full licence was read. BSE and US price sources unread. | BL-003. |
 | U-12 | F-022: LLM reference | A cached copy, not the live documentation. No training cutoffs. Pinning of behaviour unknown. | Read the provider's model page at registration. |
-| U-13 | Option tables in ADR-0002 to 0004, 0007 and 0009 | Judgement from general knowledge, not sourced. | Owner review; challenge freely. |
+| U-13 | Option tables in ADR-0002 to 0004, 0007, 0009 and 0010 | Judgement from general knowledge, not sourced. | Owner review; challenge freely. |
 | U-14 | F-016: *Lowe v. SEC* | It concerned printed newsletters, not software. | Counsel. |
 | U-15 | F-023: ML for stock returns | Abstract only. US data; nothing confirmed for India. | Read the paper; look for Indian evidence. |
 | U-16 | F-024: purged cross-validation | A summary page, not the book. | Read the source. |
@@ -48,6 +51,8 @@ Full texts were not read for any source. Search summaries of the source pages we
 | U-19 | F-033, F-034: history databases | Library descriptions. Dead-name handling in the Indian database is unverified. | BL-004 admission tests. |
 | U-20 | ADR-0006 §3 independent-period table | Our own arithmetic. It ignores the information in the cross-section, so it understates evidence; by how much is not estimated. | A proper power analysis in P2. |
 | U-21 | Repeatable training of tree models | Assumed achievable with the right settings; not tested. | Verify at build (ADR-0009). |
+| U-22 | The intake records in the storyboard | All are emulated: written by us from the docs. No user was asked. | Buyer conversations (OQ-012); the reader test (BL-504). |
+| U-23 | The rules of doc 09 | No code exists, so no rule has been tried. The checks they name are not built. | BL-101 onwards. |
 
 ## 3. Contradictions and tensions
 
@@ -57,10 +62,10 @@ Full texts were not read for any source. Search summaries of the source pages we
 | C-02 | Replay (INV-025) against non-repeatable LLM output. | Resolved: replay from logged outputs. |
 | C-03 | Retail readers are a primary user, yet RB-1 forbids any release in v0. | Open. v0 serves buyers and the project only. |
 | C-04 | "AI system" against a design that kept AI at the edge. | Resolved by ADR-0008. |
-| C-05 | Three human gates, one human (R-11). | Open. The gates are real in code but not yet independent in people. |
+| C-05 | Three human gates, one human (R-11). | Open. The gates are real in code but not yet independent in people. The same holds for review of code (doc 08 §6). |
 | C-06 | "User can choose" the horizon against INV-013. | Resolved by ADR-0001 D3, pending Q-01. |
 | C-07 | One commit per document against a single commit 0. | Commit 0 was bundled. Every later document has its own commit. |
-| C-08 | The README calls the project market-mind; the remote repository is named hexdef. | Open. Cosmetic. |
+| C-08 | The README calls the project market-mind; the remote repository is named hexdef. | Resolved. The remote was renamed market-mind on 2026-12-06. |
 | C-09 | A-008 (buyers value a forward record) against R-06 (the record is slow). | Open. |
 | C-10 | "AI central" against INV-027 (no model has authority). | Held deliberately. AI does the work; it decides nothing. If the owner wants a model to act without a human, INV-027 and INV-022 must change by ADR. |
 | C-11 | History is needed to train, yet history proves nothing (ADR-0006 §1). | Held deliberately. History selects; the forward record proves. |
@@ -68,6 +73,11 @@ Full texts were not read for any source. Search summaries of the source pages we
 | C-13 | Budget is "no constraint" yet baselines come later. | Open. Spend is logged from day one so the baseline rests on data (R-15). |
 | C-14 | The independent harness and the label builder share one returns library. | Open. Flagged X-04 with a proposed cross-check. |
 | C-15 | Kickoff rule "no vendor sign-ups, no data pulls" against a plan that now needs a vendor. | Respected so far. Nothing is signed or pulled until ADR-0006 is accepted and licences are read. |
+| C-16 | Doc 02 §7 says every term maps to a primitive. Doc 08 adds delivery terms that do not. | Held deliberately. Doc 02 governs the product's records; doc 08 governs how we build (ADR-0010, D10). Pending Q-13. |
+| C-17 | INV-027, doc 04 and ADR-0008 speak of three human gates. Doc 05 §1.4 lists four. | Resolved in doc 05: three operating gates (G-1 to G-3) and the owner's gate on the rules (G-4). |
+| C-18 | The storyboard was to stay internal. Its export is now public. | Decided by the owner (ADR-0010, D6). Nothing personal or confidential may be logged. Real users' words wait for Q-15. |
+| C-19 | "Fewest human inputs" against a named person at every guard. | Held deliberately. Routine inputs are reduced; guards are not (doc 08 §9). |
+| C-20 | Doc 09 sets rules for code that does not exist, on stack ADRs that are Proposed. | Open. Doc 09 §2 to §10 bind only once each ADR is accepted (Q-06). |
 
 ## 4. Undefined or loose terms
 
@@ -85,11 +95,29 @@ Full texts were not read for any source. Search summaries of the source pages we
 | T-10 | Event categories for LLM judgements | "A fixed schema" is required; the schema is not written. |
 | T-11 | "Tolerance" for reproducible training and for calibration | Required to be registered in advance; not valued. |
 | T-12 | "Conservative" cost for old periods and for missing final returns | Named in ADR-0006; not valued. |
+| T-13 | Release (in delivery) | Named in doc 08. Not defined until the deployment pipeline is designed. |
+| T-14 | Review slot | Used to size a sprint. Its weights are a proposal with no measurements behind them. |
 
 ## 5. Untraced items
 
-See [07 §6](07-traceability.md#6-flags-what-does-not-trace-cleanly), flags X-01 to X-10.
+See [07 §6](07-traceability.md#6-flags-what-does-not-trace-cleanly), flags X-01 to X-13.
 
 ## 6. Diagrams
 
-All 22 Mermaid diagrams parse without error under Mermaid 11 (checked 2026-12-06). Their layout was not viewed, and GitHub may run a different version. Check them on GitHub.
+All 35 Mermaid diagrams in the repository parse without error under Mermaid 11.17 (checked 2026-12-07). Their layout was not viewed, and GitHub may run a different version. Check them on GitHub.
+
+The docs check counts the diagrams and tests the first line of each. It does not parse them. The parse was run from a temporary script.
+
+## 7. What the docs check covers
+
+`python .claude/skills/dl-validate/scripts/check_docs.py` passed on 2026-12-07 with no findings.
+
+| It checks | It does not check |
+|---|---|
+| Every cited ID is defined in its home | Whether a claim is true |
+| Every relative link and heading anchor resolves | Whether a source says what we say it says (§2) |
+| Every section reference names a real section | Whether an external URL is alive |
+| The README lists every doc and ADR with the right status | Whether a diagram renders |
+| The storyboard export agrees with itself and with doc 06 | Whether a story is the right story |
+
+One citation is an accepted exception. ADR-0008 names the naive baselines by their backlog number from before doc 06 was renumbered; they are now BL-205. The ADR is Accepted and says so in its own notes, so it is left as it is.
