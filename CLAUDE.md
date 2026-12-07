@@ -80,3 +80,7 @@ Newest last. Verbatim, with date.
 ### 2026-12-06 · #4
 
 > push
+
+### 2026-12-06 · #5
+
+> certain changes are propiosed - this is a ML-Ops project with AI centerstage in collecting (ingestion) and monitoring, recommending (a classifier or multi-regression model would be nice to have), propose the best move forward without  diluting the human determinism, budget is no constraint for now we will fix baseline budgets later. the idea is to mmake AI central to the recommender system
