@@ -28,6 +28,14 @@ build/
 # Node
 node_modules/
 
+# The storyboard workbook is the working copy and is never committed.
+# Its rows are committed as CSV in storyboard/, written by the helper's export action.
+*.xlsx
+*.xlsm
+~$*
+# Writes to the workbook that are waiting for it to be closed.
+.claude/pending/
+
 # Data and logs (never commit licensed vendor data)
 data/
 *.log
