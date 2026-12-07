@@ -1,6 +1,6 @@
 # ADR-0008 · AI at the centre: an ML-Ops design with human gates
 
-Status: **Proposed** · Date: 2026-12-06 · Amends 01 and 02 if accepted. Docs 01 to 07 are unchanged until then.
+Status: **Accepted** (owner, 2026-12-06; all four readings confirmed). Docs 01 to 07 and ADR-0002 to 0007 were revised to match, and ADR-0009 was added. The historical-data reasoning is in [ADR-0006](0006-data-sources.md).
 
 ## Context
 
@@ -190,9 +190,15 @@ Cost caps stay as a mechanism. The owner sets them per phase instead of zero, an
 
 Invariants 001 to 014 and 021 to 026. The append-only ledger. The independent harness. Paper-only v0. No release before the posture decision. The non-claims.
 
-## Needs owner confirmation
+## Confirmed by the owner (2026-12-06)
 
-1. Our reading of "human determinism".
-2. "Multi-regression" read as multiple regression: many inputs, one target. A multi-output model across horizons comes later (rung 3).
+1. "Human determinism" means humans decide and the system is reproducible.
+2. "Multi-regression" means multiple regression: many inputs, one target. A multi-output model across horizons comes later (rung 3).
 3. A human approves each issued recommendation. No batch approval.
-4. The classifier as first champion candidate, with the regression as challenger.
+4. The classifier is the first champion candidate, with the regression as challenger.
+
+## Notes on what changed during revision
+
+- Findings F-029 to F-036 on historical data were added to doc 01 alongside F-023 to F-028.
+- Every draft is now scored, whatever its fate (doc 02 §3), not only rejected ones.
+- The backlog was renumbered by phase (doc 06). References to BL-0xx in this ADR's body are to the earlier numbering.
