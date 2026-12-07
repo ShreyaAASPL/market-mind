@@ -27,7 +27,8 @@ flowchart LR
 | 03 | [Problem statement](docs/03-problem-statement.md) | Who has the problem; success criteria; non-claims | Draft |
 | 04 | [Scope](docs/04-scope.md) | In, out, v0, regulatory boundary | Draft |
 | 05 | [Architecture](docs/05-architecture.md) | Components, orchestration, security | Draft |
-| – | [ADRs](docs/adr/) | Stack choices, one per file | 0001 Accepted; 0002–0007 Proposed |
+| – | [ADRs](docs/adr/) | Decisions, one per file | 0001 Accepted; 0002–0007 Proposed |
+| – | [ADR-0008](docs/adr/0008-ai-central-mlops.md) | Proposed change of direction: AI at the centre, ML-Ops, human gates | Proposed; docs above not yet revised |
 | 06 | [Project plan](docs/06-project-plan.md) | Phases, backlog, risks | Draft |
 | 07 | [Traceability](docs/07-traceability.md) | Invariant → primitive → component → backlog | Draft |
 | – | [Open questions](docs/open-questions.md) | Decisions needed, unverified claims, tensions | Living |
