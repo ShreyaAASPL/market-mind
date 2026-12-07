@@ -1,0 +1,70 @@
+# Tool registry
+
+Last checked: 2026-12-07 · Statuses are defined in [SKILL.md](SKILL.md) · ADRs are in [docs/adr](../../../docs/adr/)
+
+An ADR is the record of a decision. This file is an index of them. If the two disagree, the ADR is right; fix this file.
+
+## 1. Delivery loop
+
+| Process | Tool | Status | Record | Notes |
+|---|---|---|---|---|
+| Prompt log | `CLAUDE.md`, section "Prompt log" | Decided | Owner, prompt #1 | Every prompt, word for word |
+| Decision record | ADRs in `docs/adr/` | Decided | Kickoff; CONTRIBUTING.md | Docs 01 and 02 change only through one |
+| Intake, epics, stories | Excel workbook `storyboard.xlsx`. The file is never committed. | Decided | Owner, prompt #8; ADR-0010 D5 (Proposed) | Doc 08 §8. OQ-006 closes when ADR-0010 is accepted. Story DL-05. |
+| Storyboard in git | CSV export in `storyboard/`, one file per sheet | Decided | Owner, prompt #14; ADR-0010 D6 (Proposed) | Public. Generated; never edited by hand. |
+| Workbook access and export | `storyboard.ps1`, through Excel on Windows | In use | ADR-0010 D5 (Proposed); story DL-03 | Enforces the story state machine. A change to it is High tier. |
+| Coding and drafting | Claude Code sessions, guided by the skills and rules in `.claude/` | In use | Owner, prompts #7, #9 and #14; ADR-0010 D8 (Proposed) | One person starts each session |
+| Engineering rules | Doc 09; summaries in `.claude/rules/`, loaded by file path | In use | Owner, prompt #14; ADR-0010 D11 (Proposed) | The doc outranks the summaries |
+| Docs check | `check_docs.py`, Python standard library | In use | Owner, prompt #14; doc 09 E-93, E-97 | IDs, links, section references, registers, the export. Read-only. |
+| Current state | `.claude/state.md` | In use | Owner, prompt #9 | |
+| Object map and memory | `.claude/memory.md` | In use | Owner, prompt #9 | |
+| Sprint record | `.claude/state.md` §2.3 | In use, interim | Story DL-08 | Until a Sprints sheet exists |
+| Loop orchestration | None. A person starts each session; the skills and state.md carry the flow. | Open | Doc 08 §1; story DL-06 | No scheduler, no unattended agent |
+| Version control | git | Decided | Owner, prompt #1 | |
+| Code host | GitHub, one public repository | Decided | Owner, prompts #1, #2, #12 | ADR-0007 would also keep issues and CI there (Proposed) |
+| Diagrams | Mermaid in Markdown | Decided | Kickoff; CLAUDE.md | |
+
+## 2. Engineering (stages 4 to 6)
+
+| Process | Tool | Status | Record | Notes |
+|---|---|---|---|---|
+| Language and layout | Python; three packages: generation, evaluation, shared returns library | Proposed | ADR-0002 | |
+| CI | On GitHub; runs tests, lint, the import check and leak tests on every change | Proposed | ADR-0007 | Built by ST-101 |
+| Test runner, linter, formatter, type checker, import checker | Not named | Open | Q-14; ADR-0002, ADR-0007 | Doc 09 says what each must do. Name them in an ADR before ST-101 starts. |
+| Secret and data scan | Not named | Open | Q-14 | Needed by stage 5 |
+| Containers and infrastructure as code | "Everything is defined as code and runs in containers" | Proposed | ADR-0007 | Tool names open |
+| Cloud provider and region | Not chosen | Open | ADR-0007; OQ-013; Q-12 | May be constrained by the regulator (OQ-004) |
+| Secrets | A cloud secret store; `.env` locally, never committed | Proposed | ADR-0007; CLAUDE.md | |
+| Deployment pipeline | Not designed | Open | Story DL-11 | |
+
+## 3. Product
+
+| Process | Tool | Status | Record | Notes |
+|---|---|---|---|---|
+| Storage | PostgreSQL; documents and model artefacts as objects named by content hash | Proposed | ADR-0003 | |
+| Pipeline orchestration | One workflow orchestrator with date-partitioned runs | Proposed | ADR-0004 | Candidate open. ADR-0004 gives Dagster, Airflow and Prefect as examples and picks by a short trial against three needs. |
+| LLM calls | Claude, `claude-opus-5-5`, official SDK, behind one internal interface | Proposed | ADR-0005 | No sign-up or spend until accepted |
+| Data sources | Licensed point-in-time history plus forward collection | Proposed | ADR-0006 | Vendors open. Licence terms first (ST-003), then the admission test (ST-004). |
+| ML libraries | A standard library for rung 1; one gradient-boosting library for rung 2 | Proposed | ADR-0009 | Names and versions fixed in the lock file when P3 starts |
+| Experiment tracking | Our trial registry (C-04) and model registry (C-12) are the record | Proposed | ADR-0009 | An open-source tracking tool may mirror them. Not named. |
+| Run record | Our own run log (C-12) | Designed | Doc 05; ST-105 | Not a vendor tool. The orchestrator is a carrier. |
+| Monitoring and alerts | Our own monitor (C-13), alert queue (C-17) and operations digest (L-6) | Designed | Doc 05; ST-115, ST-116, ST-403 to ST-406 | |
+| Dashboards, log store, paging | Not chosen | Open | – | A carrier only. Decide before P4. |
+| Spend tracking | Cost logged per run; caps set per phase by the owner | Proposed | ADR-0005; ST-005 | |
+
+"Designed" means the docs describe a component we build ourselves. It is not a tool choice and needs no vendor.
+
+## 4. What a session uses on this machine
+
+Facts about the working environment, not decisions about the product.
+
+| Need | Use | Do not use |
+|---|---|---|
+| Read or change the workbook | `storyboard.ps1` | Saving with openpyxl or pandas. Reading with them is fine. |
+| Read and edit repository files | The session's file tools | – |
+| GitHub actions on the remote | `gh` and `git`, only when the owner asks | Force-push; skipping hooks |
+| Check a fact | Web search at the primary source, cited with URL and access date | Memory, for a licence, a price or a regulation |
+| Check cited IDs, links and the export | `python .claude/skills/dl-validate/scripts/check_docs.py` | Reading the diff and hoping |
+| Parse Mermaid blocks | The `mermaid` package for Node, in a temporary folder outside the repository | Committing `node_modules` or a lock file for it |
+
+The last row is a gap: the Mermaid parse runs from a temporary script and is not in the repository. The docs check only counts the diagrams and tests the first line of each.
