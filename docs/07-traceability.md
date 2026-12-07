@@ -1,6 +1,6 @@
 # 07 · Traceability
 
-Status: Draft for review · Last updated: 2026-12-06 · Depends on: [01](01-epistemics.md)–[06](06-project-plan.md)
+Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md) · Last updated: 2026-12-06 · Depends on: [01](01-epistemics.md)–[06](06-project-plan.md)
 
 ```mermaid
 flowchart LR
@@ -8,6 +8,7 @@ flowchart LR
     PRIM --> C[Component<br/>doc 05]
     C --> BL[Backlog item<br/>doc 06]
     SC[Success criterion<br/>doc 03] --> BL
+    RB[Boundary rule<br/>doc 04] --> BL
 ```
 
 ## 1. Invariant → primitives → components → backlog
@@ -16,23 +17,24 @@ Primitives come from the "Bound by" column of doc 02. Components come from the c
 
 | Invariant | Primitives | Components | Backlog |
 |---|---|---|---|
-| INV-001 Market arithmetic | PRIM-006, 012, 013 | C-11 | BL-021, 022, 023 |
-| INV-002 Costs are certain | PRIM-013, 014 | C-11 | BL-021, 022 |
-| INV-003 Edge fades as it spreads | PRIM-001, 008 | C-05, C-13 | BL-031, 041 |
-| INV-004 Nothing is guaranteed to persist | PRIM-007, 008 | C-05, C-13 | BL-031, 041 |
-| INV-005 Full loss is possible | PRIM-017, 018 | C-07 | BL-021, 033 |
-| INV-010 Point-in-time | PRIM-001, 002, 008, 010 | C-01, C-02, C-05 | BL-011, 014, 016 |
-| INV-011 No selection on outcome | PRIM-003, 004, 005 | C-02 | BL-012, 015 |
-| INV-012 Every trial counts | PRIM-007 | C-04, C-11 | BL-024 |
-| INV-013 Terms fixed in advance | PRIM-005, 006, 012, 014 | C-06, C-10 | BL-020, 032 |
-| INV-014 No evaluation inside training data | PRIM-009, 013 | C-11, C-12 | BL-017, 025 |
-| INV-020 Models read; code computes | PRIM-008, 009, 016, 018 | C-03, C-05, C-06, C-07, C-08 | BL-030, 033, 034 |
-| INV-021 Immutable record | PRIM-012 | C-10, C-13 | BL-020, 041 |
-| INV-022 Accountable human | PRIM-012, 015 | C-09, C-10 | BL-020, 035 |
-| INV-023 Every claim traces | PRIM-001, 011, 016 | C-03, C-08, C-10 | BL-030, 034 |
-| INV-024 Independent, complete scoring | PRIM-013 | C-11, C-13 | BL-022, 027 |
-| INV-025 Replay | PRIM-002, 009, 010 | C-01, C-03, C-12, C-13 | BL-013, 017, 026 |
-| INV-026 Claim only what the ledger supports | PRIM-012, 013 | C-14 | BL-042, 053 |
+| INV-001 Market arithmetic | PRIM-006, 012, 013 | C-11 | BL-202, 203, 204, 205 |
+| INV-002 Costs are certain | PRIM-013, 014 | C-11 | BL-202, 203, 204 |
+| INV-003 Edge fades as it spreads | PRIM-001, 008 | C-05, C-13 | BL-301, 403 |
+| INV-004 Nothing is guaranteed to persist | PRIM-007, 008, 019 | C-05, C-13 | BL-301, 403 |
+| INV-005 Full loss is possible | PRIM-017, 018 | C-07 | BL-202, 307 |
+| INV-010 Point-in-time | PRIM-001, 002, 008, 010 | C-01, C-02, C-05, C-15, C-18 | BL-102, 104, 106, 107, 109, 301, 302 |
+| INV-011 No selection on outcome | PRIM-003, 004, 005 | C-02, C-18 | BL-103, 106, 107, 110 |
+| INV-012 Every trial counts | PRIM-007 | C-04, C-11, C-15 | BL-206, 208, 303 |
+| INV-013 Terms fixed in advance | PRIM-005, 006, 012, 014 | C-06, C-10 | BL-201, 306 |
+| INV-014 No evaluation inside training data | PRIM-009, 013 | C-03, C-11, C-12, C-15 | BL-105, 113, 207, 208 |
+| INV-020 Generative models read; frozen models and code compute | PRIM-008, 009, 016, 018 | C-03, C-05, C-06, C-07, C-08 | BL-112, 306, 307, 308 |
+| INV-021 Immutable record | PRIM-012 | C-10, C-13 | BL-201, 406 |
+| INV-022 Accountable human | PRIM-012, 015 | C-09, C-10 | BL-201, 310 |
+| INV-023 Every claim traces | PRIM-001, 011, 016 | C-03, C-08, C-10 | BL-112, 308, 410 |
+| INV-024 Independent, complete scoring | PRIM-013 | C-11, C-13, C-16 | BL-204, 208, 210, 309, 402 |
+| INV-025 Replay | PRIM-002, 009, 010 | C-01, C-03, C-12, C-13, C-15 | BL-105, 108, 209, 303 |
+| INV-026 Claim only what the ledger supports | PRIM-012, 013 | C-14 | BL-409, 505 |
+| INV-027 A model has no authority | PRIM-009, 015, 019 | C-03, C-09, C-13, C-16, C-17 | BL-105, 115, 309, 310, 407 |
 
 Every invariant reaches at least one primitive, component and backlog item.
 
@@ -40,15 +42,16 @@ Every invariant reaches at least one primitive, component and backlog item.
 
 | Primitive | Components | | Primitive | Components |
 |---|---|---|---|---|
-| PRIM-001 Observation | C-02, C-03 | | PRIM-010 Run | C-12 |
-| PRIM-002 Source Document | C-01, C-03 | | PRIM-011 Evidence Link | C-08, C-10 |
-| PRIM-003 Issuer | C-02 | | PRIM-012 Recommendation | C-10, C-14 |
-| PRIM-004 Instrument | C-02 | | PRIM-013 Outcome | C-11, C-14 |
-| PRIM-005 Universe | C-02, C-06 | | PRIM-014 Cost Model | C-11 |
-| PRIM-006 Benchmark | C-11 | | PRIM-015 Actor | C-09 |
-| PRIM-007 Hypothesis | C-04 | | PRIM-016 Claim | C-08, C-10 |
-| PRIM-008 Signal | C-05, C-06 | | PRIM-017 Risk Policy | C-07 |
-| PRIM-009 Model Version | C-03, C-12 | | PRIM-018 Risk Assessment | C-07, C-10 |
+| PRIM-001 Observation | C-02, C-03, C-18 | | PRIM-011 Evidence Link | C-08, C-10 |
+| PRIM-002 Source Document | C-01, C-03, C-18 | | PRIM-012 Recommendation | C-10, C-14 |
+| PRIM-003 Issuer | C-02 | | PRIM-013 Outcome | C-11, C-14 |
+| PRIM-004 Instrument | C-02, C-18 | | PRIM-014 Cost Model | C-11 |
+| PRIM-005 Universe | C-02, C-06 | | PRIM-015 Actor | C-09, C-16, C-17 |
+| PRIM-006 Benchmark | C-11 | | PRIM-016 Claim | C-08, C-10 |
+| PRIM-007 Hypothesis | C-04 | | PRIM-017 Risk Policy | C-07 |
+| PRIM-008 Signal | C-05, C-06 | | PRIM-018 Risk Assessment | C-07, C-10 |
+| PRIM-009 Model Version | C-03, C-06, C-12, C-15, C-16 | | PRIM-019 Alert | C-13, C-17 |
+| PRIM-010 Run | C-12, C-15 | | | |
 
 Every primitive has a component.
 
@@ -56,13 +59,15 @@ Every primitive has a component.
 
 | Component | Backlog | | Component | Backlog |
 |---|---|---|---|---|
-| C-01 Collectors | BL-013, 014 | | C-08 Drafting | BL-034 |
-| C-02 PIT store | BL-011, 012, 015, 016 | | C-09 Approval gate | BL-035 |
-| C-03 Extraction | BL-030 | | C-10 Ledger | BL-020 |
-| C-04 Trial registry | BL-024 | | C-11 Harness | BL-021, 022, 023, 025 |
-| C-05 Signal engine | BL-031 | | C-12 Run log, model registry | BL-017 |
-| C-06 Ranking | BL-032 | | C-13 Monitor | BL-026, 027, 041 |
-| C-07 Risk layer | BL-021, 033 | | C-14 User surface | BL-042, 050, 051, 053 |
+| C-01 Collectors | BL-107, 108, 109 | | C-10 Ledger | BL-201 |
+| C-02 PIT store | BL-102, 103, 104, 110 | | C-11 Harness | BL-203, 204, 205, 207, 208 |
+| C-03 AI ingestion | BL-111, 112, 113, 114 | | C-12 Run log, model registry | BL-105 |
+| C-04 Trial registry | BL-206 | | C-13 Monitor | BL-116, 209, 210, 403, 404, 405, 406 |
+| C-05 Feature and label builder | BL-301, 302 | | C-14 User surface | BL-409, 502, 503, 505 |
+| C-06 Scoring and ranking | BL-306 | | C-15 Training pipeline | BL-303, 304, 305, 407 |
+| C-07 Risk layer | BL-202, 307 | | C-16 Promotion gate | BL-309 |
+| C-08 Drafting | BL-308 | | C-17 Alert queue | BL-115 |
+| C-09 Approval gate | BL-310 | | C-18 Data admission | BL-106 |
 
 Every component has a backlog item.
 
@@ -70,24 +75,46 @@ Every component has a backlog item.
 
 | Criterion | Backlog |
 |---|---|
-| SC-1 Point-in-time integrity | BL-016, 026 |
-| SC-2 Complete record | BL-027 |
-| SC-3 Traceable claims | BL-034 (automated part) |
-| SC-4 No model arithmetic | BL-034 |
-| SC-5 Honest edge test | BL-023, 040, 042 |
-| SC-6 Human and risk gate | BL-020, 033, 035 |
-| SC-7 Reader understanding | BL-052 |
-| SC-8 Extraction earns its place | BL-030 |
+| SC-1 Point-in-time integrity and replay | BL-104, 209, 303 |
+| SC-2 Complete record | BL-210 |
+| SC-3 Traceable claims | BL-308, 410 |
+| SC-4 No generative arithmetic | BL-306, 308 |
+| SC-5 Honest edge test | BL-205, 401, 409 |
+| SC-6 Human gates hold | BL-201, 202, 307, 309, 310 |
+| SC-7 Reader understanding | BL-504 |
+| SC-8 Each LLM task earns its place | BL-111, 112, 113, 114 |
+| SC-9 The model earns its place | BL-304, 305, 402 |
+| SC-10 Calibration | BL-305, 409 |
+| SC-11 Alerts are disposed | BL-115 |
+| SC-12 The approver adds judgement | BL-408 |
 
-## 5. Flags: what does not trace cleanly
+## 5. Human gates and boundary rules → backlog
+
+| Item | Backlog |
+|---|---|
+| G-1 Promote a model | BL-309 |
+| G-2 Approve a recommendation | BL-310 |
+| G-3 Dispose of an alert | BL-115 |
+| G-4 Change a rule | BL-202, 206 |
+| RB-1, RB-2 No release | BL-211, 501 |
+| RB-3 No personalisation | BL-211 |
+| RB-4 No performance outside the ledger | BL-409, 505 |
+| RB-5 Disclosure on every surface | BL-505 |
+| RB-6 No training without a recorded licence | BL-003, 303 |
+| H-1 to H-6 History requirements (ADR-0006) | BL-106, 107 |
+| H-7 Licence for training and transfer | BL-003, 004 |
+
+## 6. Flags: what does not trace cleanly
 
 | ID | Item | Problem | Proposed fix |
 |---|---|---|---|
-| X-01 | SC-3 human audit of 100 links per quarter | No backlog item runs it. | Add a recurring audit task in P4. |
-| X-02 | PRIM-015 Actor | Has a component but no person to fill it (OQ-005). | Owner names the paper-phase approver. |
-| X-03 | INV-026 | Enforced by a manual checklist (BL-053), not by code. The weakest enforcement in the set. | Generate public text from ledger queries where possible. |
-| X-04 | BL-001, 002, 003, 010, 054 | Process items. They trace to no invariant. | Accepted; they enable the rest. |
-| X-05 | BL-040 Scheduled operation | Traces to SC-5 only, not to a component. | Accepted; it is operation, not a part. |
-| X-06 | Boundary rules RB-1 to RB-5 (doc 04) | Only RB-4 has a backlog item (BL-053). RB-1 to RB-3 and RB-5 are not tested anywhere. | Add checks: no outbound release path in v0; no profile fields in any schema; disclosure text present on every surface. |
-| X-07 | Horizon set | Held in the trial registry (doc 02 §5) but is not a primitive. | Decide in review: keep as a registry attribute or promote. |
-| X-08 | A-001 to A-008 | Only A-003 has a test (SC-8, BL-030). The others have refutation conditions but no task that looks for them. | Add a review of assumptions to each phase exit. |
+| X-01 | PRIM-015 Actor | Three gates need named people. There is one person (OQ-005, R-11), so approver, promoter and disposer are the same. | Owner names them. State the overlap in the evidence pack. |
+| X-02 | INV-026 | Enforced by a manual checklist (BL-505), not by code. The weakest enforcement in the set. | Generate public text from ledger queries where possible. |
+| X-03 | INV-003, INV-004 | Enforcement depends on kill criteria and thresholds whose values are not set (OQ-008). | Set them before the first model enters Shadow. |
+| X-04 | Shared returns library (BL-203) | One bug would bend both the labels and the scoring the same way, and nothing would show it. | A second, independent calculation on a sample each month. |
+| X-05 | Horizon set | Held in the trial registry (doc 02 §5) but is not a primitive. | Decide in review: keep as a registry attribute or promote. |
+| X-06 | BL-001, 002, 005, 101, 211, 411, 501 | Process items. They trace to no invariant. | Accepted; they enable the rest. |
+| X-07 | BL-401 Orchestrated operation | Traces to SC-5 only, not to a component. | Accepted; it is operation, not a part. |
+| X-08 | A-005, A-006, A-008 | Their refutation depends on buyers and time, not on a test. BL-411 only reviews them. | Raise with buyers early (OQ-012). |
+| X-09 | SC-7 and RB-5 | Nothing checks them until P5. | Accepted; there is no surface before then. |
+| X-10 | Top-N cap, retraining cadence, calibration tolerance | Named in rules and criteria but not valued (OQ-014). | Owner sets them in BL-005 and the first risk policy. |
