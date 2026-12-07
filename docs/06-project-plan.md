@@ -1,6 +1,6 @@
 # 06 · Project plan
 
-Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md) · Last updated: 2026-12-06 · Depends on: [01](01-epistemics.md)–[05](05-architecture.md)
+Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md) · Last updated: 2026-12-07 · Depends on: [01](01-epistemics.md)–[05](05-architecture.md)
 
 No dates are given. There is no team yet (OQ-005) and budgets are set later (OQ-014). Phases are ordered by dependency and end on a test.
 
@@ -32,7 +32,7 @@ Forward collection starts as early in P1 as the licence allows. The forward reco
 
 ## 2. Backlog
 
-Each row becomes one issue. IDs are grouped by phase. "Deps" lists backlog IDs.
+Each row is one backlog item. It is mirrored by one story in the storyboard with the same number: `BL-104` is `ST-104` ([doc 08](08-delivery-loop.md) §2). This doc defines the item. The story holds its state. IDs are grouped by phase. "Deps" lists backlog IDs.
 
 ### P0 Docs and decisions
 
@@ -155,6 +155,8 @@ A backlog item is done when:
 6. docs are updated in the same change, and doc 07 still traces;
 7. a second person has reviewed it, once there is one (R-11).
 
+How an item moves from Draft to Done, and the review each risk tier needs, is in [doc 08](08-delivery-loop.md). The rules its code must follow are in [doc 09](09-engineering-conventions.md).
+
 ## 5. How docs change
 
 ```mermaid
@@ -164,7 +166,7 @@ flowchart LR
     A --> O[Owner accepts]
     O --> E[Edit 01 or 02]
     E --> D[Re-derive later docs]
-    Q -- 03 to 07 --> PR[Pull request]
+    Q -- 03 to 09 --> PR[Pull request]
     PR --> D
     D --> T[Update 07 traceability]
 ```
@@ -172,4 +174,5 @@ flowchart LR
 - 01 and 02 change only through an accepted ADR.
 - A change to a doc requires a check of every doc after it.
 - Stack ADRs stay Proposed until the owner accepts them.
-- The backlog lives here until a PM tool is chosen (OQ-006). GitHub Issues is the proposed default.
+- This doc defines the product backlog. The state of each item is tracked in the storyboard, whose export is in [`storyboard/`](../storyboard/README.md) (ADR-0010, Proposed; OQ-006). A GitHub issue is a way to raise a need, not the tracker.
+- A new backlog item is added here first, then drafted as a story.
