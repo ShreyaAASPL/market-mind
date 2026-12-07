@@ -7,6 +7,7 @@ Standing instructions for AI coding sessions in this repository.
 1. Read `/docs` in order (see [README.md](README.md)) before writing code.
 2. If a task conflicts with a doc, stop and say so. Fix the doc first, through an ADR if it is 01 or 02.
 3. Append the user's prompt to the **Prompt log** at the bottom of this file. Do this for every prompt.
+4. After changing a doc, a skill, a rule or the storyboard export, run `python .claude/skills/dl-validate/scripts/check_docs.py`. Fix every finding.
 
 ## Standing rules (from docs/01-epistemics.md)
 
@@ -66,6 +67,13 @@ AI proposes. Rules fixed in advance and named humans dispose.
 
 ADR-0008 (AI at the centre, with human gates) is Accepted. Do not sign up for a vendor, pull data or spend on model calls until the matching stack ADR is Accepted.
 
+## Engineering conventions (from docs/09-engineering-conventions.md)
+
+- Doc 09 is the rulebook for code, tests, SQL, docs and git. Its rules carry IDs (`E-nn`), and each names the check that guards it.
+- `.claude/rules/` holds short summaries of doc 09. They load when a session touches a matching file. If a summary and the doc disagree, the doc is right.
+- The tools (test runner, linter, formatter, type checker, import checker, secret scan) are not named yet. Do not pick one; use the `tool-picker` skill.
+- There is no application code yet. Do not write any until the `dl-code` skill's preconditions hold.
+
 ## Repo conventions
 
 - Docs live in `/docs`, numbered in reading order. ADRs live in `/docs/adr/NNNN-title.md`, status *Proposed* until the owner approves.
@@ -77,6 +85,22 @@ ADR-0008 (AI at the centre, with human gates) is Accepted. Do not sign up for a 
 - Commit prefixes: `docs`, `feat`, `fix`, `test`, `chore`, `adr`.
 - Never commit `.env` or secrets. Keep `.env.example` in step with any new variable.
 - Put unresolved items in `docs/open-questions.md`.
+
+## Delivery loop (from docs/08-delivery-loop.md)
+
+The loop is defined in doc 08 and proposed by ADR-0010, which the owner has not accepted yet. The skills in `.claude/` carry it out. Where a skill conflicts with a doc, the doc wins.
+
+- Start from the `delivery-loop` skill. It routes to one skill per stage: `dl-intake`, `dl-backlog`, `dl-sprint`, `dl-code`, `dl-validate`, `dl-ship`, `dl-observe`.
+- Read `.claude/state.md` (where things stand) and `.claude/memory.md` (what things are and where they live) at the start of a session. Leave `state.md` true at the end.
+- Pick tools with the `tool-picker` skill. Its registry is `.claude/skills/tool-picker/tools.md`.
+- `storyboard.xlsx` is the record for intake, epics and stories. Never commit the file. Write it only through `.claude/skills/delivery-loop/scripts/storyboard.ps1`.
+- After a write, run the helper's `export` action. The CSV export in `storyboard/` is committed. Never edit it by hand.
+- Store nothing personal or confidential in the workbook. The export is public.
+- Only the owner sets `Confirmed by owner` and `Owner rank`.
+- Intake is the voice of the users we build for. The owner's prompts go to the prompt log below, never to intake.
+- A session proposes and does the work. It does not accept an ADR, confirm a story, approve a sprint or review its own change.
+- A change to this file or to `.claude/` is High tier. Make one only when the owner asks.
+- Commit and push only when the owner asks.
 
 ## Prompt log
 
@@ -106,3 +130,36 @@ Newest last. Verbatim, with date.
 ### 2026-12-06 · #6
 
 > yes to all 4, accept and revise the docs plus historical data resoned too then push
+
+### 2026-12-06 · #7
+
+> we want to create a full process loop that takes us from user story to production with minimum inputs to the system. At the very least we need the following processes to be encapsulated -
+> Input comes from stakeholders -- encoded to backlog (via stories and epics) --- define sprints --- coded --- code will be validated 	(testing) -- shipped to production (orchestration) --- maintainability / observability, we want to define a automation process that takes user stories till prodiction with minimum inputs from operators, what system design should we use no code only thinking
+
+### 2026-12-06 · #8
+
+> to keep things simple we begin with the step #1 - intake and user stories, we are going to use excel as our system of record internally - keep it gitignored and build the  full storyboard using the understanding so far in project root
+
+### 2026-12-06 · #9
+
+> create a .claude dir include all the skill files necessary for this process including a tool picker (for processes like orchestration and observability and coding), a memory.md (for object mapping and perrsistant memory) and a state.md for current state for objects and components. the state.md can be a state machine
+
+### 2026-12-06 · #10
+
+> in the storyboard dont use my prompts as intake - intake should emulate a real user we are working for or trying to build for
+
+### 2026-12-06 · #11
+
+> give me the link to the remote again
+
+### 2026-12-06 · #12
+
+> change the project repo name on remote to market-mind and keep it in the hexdef org
+
+### 2026-12-07 · #13
+
+> lets make this project awesome - for now begin with the storyboard xls file - see it is showing input or intake as my prompts - that is wrong, we need inputs as real users will give inputs, give us that to begin with then we will keep adding to the inputs here verbatim for you to keep adding makes sense? if yes make that change and ensure it is client story end to end and not the claude inputs i am giving
+
+### 2026-12-07 · #14
+
+> now ensure docs are prestine make it prod grade, and the dev harness with rules of coding and conventions to following with well maintained skill files in .claude, ensure the readme is professional and the contributing is through - later we will add contributing rules and git rules to this and make the licence MIT then push everything including the workbook in a git friendly format
