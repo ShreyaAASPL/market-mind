@@ -18,35 +18,53 @@ Standing instructions for AI coding sessions in this repository.
 | Universes are point-in-time and include dead and delisted names. | INV-011 |
 | Register a hypothesis before testing it. Every trial counts. Never re-roll a valid model output. | INV-012 |
 | No recommendation without benchmark, horizon and cost model fixed at issue. Horizons come from the registered set. | INV-013 |
-| Never evaluate a model on dates at or before its training cutoff. | INV-014 |
+| Never evaluate a model on dates at or before its training cutoff. This binds LLMs and trained models. A label is knowable only once its horizon has matured. | INV-014 |
 | All evaluation is net of costs and against a benchmark. | INV-001, INV-002 |
-| LLMs read; code computes. No number in an output comes from model arithmetic. | INV-020 |
+| Generative models read; code computes. A frozen, versioned predictive model counts as code. No number in an output comes from a generative model's arithmetic. | INV-020 |
 | The ledger is append-only. No update, no delete. | INV-021 |
 | No release without a named human approver. | INV-022 |
 | Every claim links to observations. | INV-023 |
-| Evaluation code never imports generation code. Every recommendation is scored. | INV-024 |
+| Evaluation code never imports generation code. Every draft is scored, whatever its fate. | INV-024 |
 | Every run logs inputs, versions and raw LLM outputs so it can be replayed. | INV-025 |
 | Claim only what the ledger supports. No performance promises. | INV-026 |
+| A model has no authority. It cannot approve, issue, promote itself, or change a rule, threshold or policy. | INV-027 |
+
+## AI rules (from docs/adr/0008 and docs/05-architecture.md)
+
+AI proposes. Rules fixed in advance and named humans dispose.
+
+- Build no agent loop. An LLM step is one call with a fixed prompt, a fixed schema and no tools.
+- An LLM transcribes facts (checked against the source span) or gives a categorical judgement. It never picks a stock and never writes a number that is not copied from a source.
+- An LLM judgement is a valid feature only for documents dated after that LLM's training cutoff.
+- Every training run, feature set and model setting is a registered trial.
+- Split by time, with a gap of at least one horizon between training and validation. Never use a random split.
+- A valid LLM output is never re-rolled. Retry only on a transport error or schema-invalid output, at most twice.
+- A model moves stage only through the promotion gate, by a named human. No code path promotes a model.
+- Four gates need a named human: promote a model (G-1), approve a recommendation (G-2), dispose of an alert (G-3), change a rule (G-4).
+- Returns and labels come from the one shared returns library that the evaluation package owns.
 
 ## Boundary rules (from docs/04-scope.md)
 
 - v0 is paper only. Build no path that sends a recommendation outside the project (RB-1, RB-2).
 - No personalisation. Add no field that stores a user's financial profile (RB-3).
 - Never present a backtest as performance (RB-4).
+- Train no model on a dataset whose licence is not recorded as permitting it (RB-6).
+- Never commit licensed data, or a model artefact trained on it.
 - Out of scope: execution, portfolios, derivatives, shorting, intraday, other asset classes.
 
 ## Stack (all Proposed; see docs/adr)
 
 | Choice | Decision | ADR |
 |---|---|---|
-| Language | Python; separate generation and evaluation packages | 0002 |
-| Storage | PostgreSQL; raw documents as content-addressed files | 0003 |
-| Orchestration | Idempotent command-line jobs on a scheduler; no agent loop | 0004 |
-| Model provider | Claude behind one interface; cost cap defaults to zero | 0005 |
-| Data | Public primary sources, collected forward; no pull until terms are read | 0006 |
-| Hosting | One machine with containers; GitHub for code and CI | 0007 |
+| Language | Python; three packages: generation, evaluation, shared returns library | 0002 |
+| Storage | PostgreSQL; documents and model artefacts as content-addressed objects | 0003 |
+| Orchestration | A workflow orchestrator running idempotent jobs; no agent loop | 0004 |
+| LLM provider | Claude behind one interface; spend caps set by the owner per phase | 0005 |
+| Data | Licensed point-in-time history plus forward collection; no pull until terms are read | 0006 |
+| Hosting | An always-on managed host; GitHub for code and CI | 0007 |
+| ML tooling | Standard libraries; our own trial and model registry is the record | 0009 |
 
-Do not sign up for a vendor, pull data or spend on model calls until the matching ADR is Accepted.
+ADR-0008 (AI at the centre, with human gates) is Accepted. Do not sign up for a vendor, pull data or spend on model calls until the matching stack ADR is Accepted.
 
 ## Repo conventions
 
@@ -84,3 +102,7 @@ Newest last. Verbatim, with date.
 ### 2026-12-06 · #5
 
 > certain changes are propiosed - this is a ML-Ops project with AI centerstage in collecting (ingestion) and monitoring, recommending (a classifier or multi-regression model would be nice to have), propose the best move forward without  diluting the human determinism, budget is no constraint for now we will fix baseline budgets later. the idea is to mmake AI central to the recommender system
+
+### 2026-12-06 · #6
+
+> yes to all 4, accept and revise the docs plus historical data resoned too then push
