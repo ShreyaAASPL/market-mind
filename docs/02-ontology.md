@@ -1,6 +1,6 @@
 # 02 · Ontology: what exists
 
-Status: Draft for review · Last updated: 2026-12-06 · Depends on: [01-epistemics.md](01-epistemics.md)
+Status: Reviewed by owner 2026-12-06; changes recorded in [ADR-0001](adr/0001-review-outcomes-01-02.md) · Depends on: [01-epistemics.md](01-epistemics.md)
 
 ## 1. Base unit of record
 
@@ -16,7 +16,10 @@ flowchart LR
     OB --> SG[Signal]
     HY[Hypothesis] --> SG
     SG --> RC[Recommendation]
-    OB -. Evidence Link .-> RC
+    RC --- CL[Claim]
+    CL -. Evidence Link .-> OB
+    RP[Risk Policy] --> RA[Risk Assessment]
+    RA --> RC
     RC --> OC[Outcome]
     OB --> OC
     OC -. informs .-> HY
@@ -24,7 +27,7 @@ flowchart LR
 
 ## 2. Primitives
 
-Two were added to the kickoff candidates because 01 requires them: **Cost Model** (INV-002, INV-013) and **Actor** (INV-022).
+Five were added to the kickoff candidates because 01 requires them: Cost Model, Actor, Claim, Risk Policy and Risk Assessment.
 
 ### 2.1 Definition and identity
 
@@ -34,37 +37,43 @@ Two were added to the kickoff candidates because 01 requires them: **Cost Model*
 | PRIM-002 | Source Document | An external artefact as received, byte for byte. | Same content hash. |
 | PRIM-003 | Issuer | A legal entity that issues securities. | Same internal issuer ID, mapped to legal identifiers valid over time. |
 | PRIM-004 | Instrument | One tradable security of one issuer on one venue. | Same internal instrument ID. Tickers are attributes, not identity; they get reused. |
-| PRIM-005 | Universe | A rule that yields the eligible instruments as of a date. | Same rule version. |
+| PRIM-005 | Universe | A rule that yields the eligible instruments of one market as of a date. | Same rule version. |
 | PRIM-006 | Benchmark | A rule that yields a reference return over a period. | Same rule version. |
-| PRIM-007 | Hypothesis | A falsifiable claim, registered before it is tested. | Same registration ID. |
+| PRIM-007 | Hypothesis | A falsifiable claim about a signal, horizon and market, registered before it is tested. | Same registration ID. |
 | PRIM-008 | Signal | A deterministic function from observations as of a time to a value per instrument. | Same code version and parameters. |
 | PRIM-009 | Model Version | A fixed model artefact, with its training cutoff. | Same provider, model ID and version (or weights hash). |
 | PRIM-010 | Run | One execution of a pipeline over a fixed input snapshot. | Same run ID. |
-| PRIM-011 | Evidence Link | A typed link from one claim in a recommendation to one observation. | Same recommendation, claim and observation. |
+| PRIM-011 | Evidence Link | A typed link from one claim to one observation. | Same claim and observation. |
 | PRIM-012 | Recommendation | A dated statement about one instrument, with benchmark, horizon and cost model fixed at issue. | Same ledger ID. A correction is a new one that supersedes. |
 | PRIM-013 | Outcome | The measured result of one recommendation at its horizon. | Same recommendation and evaluation version. |
 | PRIM-014 | Cost Model | A versioned rule that yields the cost of a trade. | Same rule version. |
 | PRIM-015 | Actor | A named human with a role. | Same actor ID. |
+| PRIM-016 | Claim | One checkable statement inside a recommendation. | Same recommendation and position within it. |
+| PRIM-017 | Risk Policy | A versioned rule that sets risk measures and their limits. | Same rule version. |
+| PRIM-018 | Risk Assessment | The computed risk measures of one recommendation, checked against one risk policy. | Same recommendation and risk policy version. |
 
 ### 2.2 Attributes, lifecycle, bindings
 
 | ID | Required attributes | Lifecycle | Bound by | System of record |
 |---|---|---|---|---|
-| PRIM-001 | subject, field, value, unit, `event_at`, `knowable_at`, source document | recorded → superseded (never deleted) | INV-010, 011, 023 | Point-in-time store |
+| PRIM-001 | subject, field, value, unit, `event_at`, `knowable_at` (both UTC), source document | recorded → superseded (never deleted) | INV-003, 010, 023 | Point-in-time store |
 | PRIM-002 | hash, origin, `published_at`, `retrieved_at` | retrieved → parsed | INV-010, 025 | External origin; our raw copy is the audit copy |
 | PRIM-003 | legal name, identifiers with validity dates | active → merged / dissolved | INV-011 | External registries; internal ID map |
-| PRIM-004 | issuer, venue, type, tickers with validity dates, listing and delisting dates | listed → suspended → delisted | INV-011 | Exchanges; internal ID map |
-| PRIM-005 | rule, version, effective date | proposed → active → retired | INV-011, 013 | Internal |
-| PRIM-006 | rule, version, cost treatment | proposed → active → retired | INV-001, 013 | Index provider for levels; internal for the rule |
-| PRIM-007 | statement, test, threshold, `registered_at`, author | registered → tested → supported / rejected / retired | INV-012, 004 | Internal trial registry |
+| PRIM-004 | issuer, venue, type, currency, tickers with validity dates, listing and delisting dates | listed → suspended → delisted | INV-011 | Exchanges; internal ID map |
+| PRIM-005 | market, rule, version, effective date | proposed → active → retired | INV-011, 013 | Internal |
+| PRIM-006 | market, rule, version, cost treatment | proposed → active → retired | INV-001, 013 | Index provider for levels; internal for the rule |
+| PRIM-007 | statement, signal, horizon, market, test, threshold, `registered_at`, author | registered → tested → supported / rejected / retired | INV-004, 012 | Internal trial registry |
 | PRIM-008 | hypothesis, code version, parameters, kill criterion | candidate → live → retired | INV-003, 004, 010, 020 | Internal |
 | PRIM-009 | provider, model ID, version, training cutoff, purpose | registered → approved → retired | INV-014, 020, 025 | Internal model registry |
 | PRIM-010 | pipeline, code version, model versions, input snapshot (`as_of`), start/end, raw LLM outputs | started → succeeded / failed | INV-010, 025 | Internal run log |
-| PRIM-011 | recommendation, claim, observation, relation type | created (immutable) | INV-023 | Recommendation ledger |
-| PRIM-012 | instrument, direction, `issued_at`, horizon, benchmark, cost model, universe, run, approver, version, supersedes | see §3 | INV-001, 013, 021, 022, 023, 026 | Recommendation ledger |
-| PRIM-013 | recommendation, `evaluated_at`, gross return, cost, benchmark return, net excess return, evaluation version | pending → scored | INV-002, 014, 024 | Evaluation store |
-| PRIM-014 | rule, version, effective date | proposed → active → retired | INV-002, 013 | Internal |
-| PRIM-015 | name, role, authority, validity dates | active → inactive | INV-022 | Internal access control |
+| PRIM-011 | claim, observation, relation type, source span | created (immutable) | INV-023 | Recommendation ledger |
+| PRIM-012 | instrument, direction, `issued_at`, horizon (from the registered set), benchmark, cost model, universe, run, risk assessment, approver, version, supersedes | see §3 | INV-001, 013, 021, 022, 026 | Recommendation ledger |
+| PRIM-013 | recommendation, `evaluated_at`, gross return, cost, benchmark return, net excess return, evaluation version | pending → scored | INV-001, 002, 014, 024, 026 | Evaluation store |
+| PRIM-014 | market, rule, version, effective date | proposed → active → retired | INV-002, 013 | Internal |
+| PRIM-015 | name, role, authority, registration (if any), validity dates | active → inactive | INV-022 | Internal access control |
+| PRIM-016 | recommendation, text, kind (fact / computed / judgement), computed fields used | created (immutable) | INV-020, 023 | Recommendation ledger |
+| PRIM-017 | measures, limits, version, effective date | proposed → active → retired | INV-005 | Internal |
+| PRIM-018 | recommendation, risk policy version, measured values, result, `computed_at` | computed → passed / breached | INV-005, 020 | Recommendation ledger |
 
 ### 2.3 Relationships
 
@@ -85,8 +94,11 @@ erDiagram
     RECOMMENDATION }o--|| COST_MODEL : assumes
     RECOMMENDATION }o--|| UNIVERSE : "drawn from"
     RECOMMENDATION }o--|| ACTOR : "approved by"
-    RECOMMENDATION ||--|{ EVIDENCE_LINK : "is justified by"
+    RECOMMENDATION ||--|{ CLAIM : states
+    CLAIM ||--|{ EVIDENCE_LINK : "is supported by"
     EVIDENCE_LINK }o--|| OBSERVATION : cites
+    RISK_POLICY ||--o{ RISK_ASSESSMENT : governs
+    RECOMMENDATION ||--|| RISK_ASSESSMENT : "is checked by"
     RECOMMENDATION ||--o{ OUTCOME : "is scored as"
 ```
 
@@ -95,17 +107,19 @@ erDiagram
 ```mermaid
 stateDiagram-v2
     [*] --> Drafted : Run produces it
+    Drafted --> Blocked : risk breach (INV-005)
     Drafted --> Rejected : approver declines
-    Drafted --> Issued : approver signs (INV-022)
+    Drafted --> Issued : risk passed and approver signs (INV-022)
     Issued --> Superseded : correction issued as new record
     Issued --> Matured : horizon reached
     Superseded --> Matured : still scored (INV-024)
     Matured --> Scored : Outcome recorded
+    Blocked --> [*]
     Rejected --> [*]
     Scored --> [*]
 ```
 
-State changes are new ledger entries. No entry is edited (INV-021). Rejected drafts stay in the ledger. Superseded recommendations are still scored.
+State changes are new ledger entries. No entry is edited (INV-021). Blocked and rejected drafts stay in the ledger. Superseded recommendations are still scored.
 
 ## 4. Two clocks on every Observation
 
@@ -128,12 +142,13 @@ A query as of 1 June sees version 1 only. Version 2 never overwrites it (INV-010
 | Corporate actions | Exchange / depository | Copy; adjustments computed by code, raw values kept |
 | Issuer identity | Legal registries | Maintain the internal ID map |
 | Benchmark levels | Index provider | Copy |
-| Recommendations, evidence links, approvals | **Recommendation ledger (internal)** | Authoritative; append-only |
+| Recommendations, claims, evidence links, risk assessments, approvals | **Recommendation ledger (internal)** | Authoritative; append-only |
 | Outcomes | **Evaluation store (internal)** | Authoritative; written only by the harness |
-| Hypotheses and trial count | **Trial registry (internal)** | Authoritative; append-only |
+| Hypotheses, trial count, horizon set | **Trial registry (internal)** | Authoritative; append-only |
 | Runs and model versions | **Run log and model registry (internal)** | Authoritative |
+| Universe, benchmark, cost and risk rules | **Rule registry (internal)** | Authoritative; versioned |
 
-Rule: for external facts the outside source is right and we record when we learned it. For our own assertions the ledger is right and nothing else may contradict it. Vendors are carriers, not authorities; the vendor choice is an open question.
+Rule: for external facts the outside source is right and we record when we learned it. For our own assertions the ledger is right and nothing else may contradict it. Data carriers are not authorities.
 
 ## 6. Taxonomy
 
@@ -154,14 +169,17 @@ flowchart TD
     J --> J1[Hypothesis]
     J --> J2[Signal]
     J --> J3[Recommendation]
-    J --> J4[Evidence Link]
-    J --> J5[Outcome]
+    J3 --> J3a[Claim]
+    J3 --> J3b[Evidence Link]
+    J3 --> J3c[Risk Assessment]
+    J --> J4[Outcome]
     G --> G1[Universe]
     G --> G2[Benchmark]
     G --> G3[Cost Model]
-    G --> G4[Model Version]
-    G --> G5[Run]
-    G --> G6[Actor]
+    G --> G4[Risk Policy]
+    G --> G5[Model Version]
+    G --> G6[Run]
+    G --> G7[Actor]
 ```
 
 ## 7. Glossary
@@ -181,14 +199,18 @@ Every term maps to a primitive. Terms that do not are deleted.
 | Backtest, experiment, job | Run |
 | Trial | Hypothesis + Run |
 | Call, pick, rating | Recommendation |
-| Rationale, citation | Evidence Link |
+| Reason, statement | Claim |
+| Citation, source span | Evidence Link |
 | Return, hit, miss, track record | Outcome (track record = all Outcomes) |
 | Index | Benchmark |
 | Coverage list, watchlist | Universe |
 | Slippage, fees, tax | Cost Model |
+| Volatility, drawdown, liquidity, concentration | Measures in a Risk Assessment |
+| Limit, threshold (for risk) | Risk Policy |
 | LLM, model | Model Version |
-| Analyst, approver | Actor |
+| Analyst, approver, owner | Actor |
 | Alpha | **Deleted.** Use "net excess return" (attribute of Outcome) |
 | Prediction, forecast | **Deleted.** Use Signal (a value) or Recommendation (an assertion) |
-| Portfolio, position, order | **Deleted for now.** Not supported by 01; revisit in 04 if own-capital use is chosen (OQ-002) |
+| Portfolio, position, order | **Deleted.** Out of scope (doc 04) |
 | Confidence | **Deleted** as free text. If needed, a computed attribute of Signal (INV-020) |
+| Suitability, client profile | **Deleted.** The system is not personalised (doc 04) |
