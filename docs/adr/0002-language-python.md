@@ -25,4 +25,5 @@ Python for all pipelines, model training, the harness and tooling. One repositor
 - A type checker, a linter and tests run in CI on every change.
 - An import check fails the build if the evaluation package imports the generation package, or if generation imports anything from evaluation except the returns library (INV-024).
 - Money and returns use exact decimal types, not binary floats, wherever a value is recorded.
-- A web surface (S-09) may later add a second language. That needs its own ADR.
+- A web surface (S-11) may later add a second language. That needs its own ADR.
+- Code conventions that follow from this choice are in [doc 09](../09-engineering-conventions.md). The tools for tests, lint, types and the import check are not named yet (Q-14).
