@@ -1,6 +1,6 @@
 # 05 · Architecture
 
-Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md) · Last updated: 2026-12-06 · Depends on: [01](01-epistemics.md)–[04](04-scope.md) · Stack choices: [adr/](adr/)
+Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md) · Last updated: 2026-12-07 · Depends on: [01](01-epistemics.md)–[04](04-scope.md) · Stack choices: [adr/](adr/)
 
 **Principle: AI proposes. Rules fixed in advance and named humans dispose (INV-027).**
 
@@ -91,7 +91,9 @@ Retraining runs on a schedule and produces a Registered version. Nothing moves t
 | G-3 | Dispose of an alert | The alert's evidence | C-17 |
 | G-4 | Change a rule: universe, benchmark, cost model, risk policy, threshold, horizon set | The proposed version and its reason | Rule and trial registries |
 
-Every gate decision is logged with actor, time and what was shown. The approval gate is itself measured (SC-12).
+G-1 to G-3 are the three operating gates named in INV-027. G-4 is the owner's gate on the rules themselves. Every gate decision is logged with actor, time and what was shown. The approval gate is itself measured (SC-12).
+
+Deploying code passes none of these gates and opens none of them ([doc 08](08-delivery-loop.md) §7).
 
 ### 1.5 Path of one recommendation
 
