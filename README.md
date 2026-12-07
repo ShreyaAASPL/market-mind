@@ -1,8 +1,8 @@
 # market-mind
 
-An AI-assisted stock recommendation system, built documentation first.
+An AI-assisted stock recommendation system for India and the US, built documentation first.
 
-**Status:** founding docs in progress. There is no application code yet. Nothing here is investment advice, and the project makes no claim of outperformance.
+**Status:** idea stage. Founding docs are drafted and await owner review. There is no application code. Nothing here is investment advice, nothing is released to users, and the project makes no claim of outperformance.
 
 ## Reading order
 
@@ -19,24 +19,26 @@ flowchart LR
     D6 --> D7[07 Traceability]
 ```
 
-| # | Document | Status |
-|---|---|---|
-| – | [kickoff.md](kickoff.md) | Brief |
-| 01 | [docs/01-epistemics.md](docs/01-epistemics.md) | Draft, awaiting review |
-| 02 | [docs/02-ontology.md](docs/02-ontology.md) | Draft, awaiting review |
-| 03 | docs/03-problem-statement.md | Blocked on open inputs |
-| 04 | docs/04-scope.md | Not started |
-| 05 | docs/05-architecture.md, [docs/adr/](docs/adr/) | Not started |
-| 06 | docs/06-project-plan.md | Not started |
-| 07 | docs/07-traceability.md | Not started |
-| – | [docs/open-questions.md](docs/open-questions.md) | Living |
+| # | Document | What it answers | Status |
+|---|---|---|---|
+| – | [kickoff.md](kickoff.md) | The brief | – |
+| 01 | [Epistemics](docs/01-epistemics.md) | What is always true, what is evidence, what we assume | Reviewed |
+| 02 | [Ontology](docs/02-ontology.md) | The 18 things that exist and how they relate | Reviewed |
+| 03 | [Problem statement](docs/03-problem-statement.md) | Who has the problem; success criteria; non-claims | Draft |
+| 04 | [Scope](docs/04-scope.md) | In, out, v0, regulatory boundary | Draft |
+| 05 | [Architecture](docs/05-architecture.md) | Components, orchestration, security | Draft |
+| – | [ADRs](docs/adr/) | Stack choices, one per file | 0001 Accepted; 0002–0007 Proposed |
+| 06 | [Project plan](docs/06-project-plan.md) | Phases, backlog, risks | Draft |
+| 07 | [Traceability](docs/07-traceability.md) | Invariant → primitive → component → backlog | Draft |
+| – | [Open questions](docs/open-questions.md) | Decisions needed, unverified claims, tensions | Living |
 
 ## Core ideas
 
 - A decision may use only what was knowable at the time.
-- A recommendation is immutable, has a benchmark, horizon and cost assumption fixed in advance, and a named human who approved it.
+- A recommendation is immutable. Its benchmark, horizon and cost assumption are fixed in advance. A named human approves it.
 - Language models read; deterministic code computes.
-- Every recommendation is scored by code that did not produce it.
+- Every recommendation is scored by code that did not produce it, with no exceptions.
+- The product is a record that can be audited, not a promise of returns.
 
 ## Repository
 
