@@ -1,6 +1,8 @@
 # 07 · Traceability
 
-Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md) · Last updated: 2026-12-06 · Depends on: [01](01-epistemics.md)–[06](06-project-plan.md)
+Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md) · Last updated: 2026-12-07 · Depends on: [01](01-epistemics.md)–[06](06-project-plan.md)
+
+Sections 1 to 6 trace the product. Section 7 says how docs 08 and 09, which come after this one, trace back.
 
 ```mermaid
 flowchart LR
@@ -118,3 +120,19 @@ Every component has a backlog item.
 | X-08 | A-005, A-006, A-008 | Their refutation depends on buyers and time, not on a test. BL-411 only reviews them. | Raise with buyers early (OQ-012). |
 | X-09 | SC-7 and RB-5 | Nothing checks them until P5. | Accepted; there is no surface before then. |
 | X-10 | Top-N cap, retraining cadence, calibration tolerance | Named in rules and criteria but not valued (OQ-014). | Owner sets them in BL-005 and the first risk policy. |
+| X-11 | Delivery-loop stories (DL-01 to DL-12) | They are in the storyboard only. They trace to ADR-0010, which is Proposed, and to no invariant, component or backlog item. | Owner accepts or rejects ADR-0010 (Q-13). |
+| X-12 | Rules of doc 09 | Each names the check that guards it. No check is built, so every rule rests on review. | Build the checks with BL-101. Then list rule against check here. |
+| X-13 | E-17, E-39, E-97, E-102 | Adopted engineering practice. They trace to no invariant or ADR. | Accepted; marked "–" in doc 09. |
+
+## 7. Delivery and conventions
+
+Docs 08 and 09 add no invariant, primitive or component. They trace as follows.
+
+| Item | Traces to |
+|---|---|
+| Doc 08, the delivery loop | ADR-0010. The principle is INV-027 applied to delivery; the independence rule is INV-024 applied to code. Both by our choice. |
+| Doc 08 §7, deploying is not deciding | G-1 to G-4 (doc 05 §1.4); RB-1 |
+| Product stories (`ST-nnn`) | One backlog item each, with the same number (doc 06 §2) |
+| Delivery-loop stories (`DL-nn`) | ADR-0010 only (X-11) |
+| Intake records (`IN-nnn`) | The docs each record names as its basis. They are assumptions (A-001, A-008). |
+| Doc 09 rules E-01 to E-104 | The source in each rule's "From" column: an invariant, a boundary rule, an ADR or a doc section |
