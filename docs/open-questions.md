@@ -15,6 +15,7 @@ Last updated: 2026-12-06. Covers docs 01 to 07 and ADR-0001 to 0007.
 | Q-07 | Name the approver for the paper phase. | OQ-005 |
 | Q-08 | Say who the "buyers" are. | OQ-012 |
 | Q-09 | Regulatory posture per market. Blocks any release. | OQ-004 |
+| Q-10 | Accept or reject the AI-central ML-Ops design, and confirm its four readings. If accepted, docs 01 to 07 and ADR-0004 to 0007 are revised. Until then they describe the earlier, AI-at-the-edge design. | ADR-0008 |
 
 Other open questions are listed in [01 §5](01-epistemics.md#5-open-questions).
 
