@@ -1,6 +1,6 @@
 # 01 · Epistemics: what we know
 
-Status: Draft for review · Last updated: 2026-12-06 · Depends on: nothing
+Status: Reviewed by owner 2026-12-06; changes recorded in [ADR-0001](adr/0001-review-outcomes-01-02.md) · Depends on: nothing
 
 Every statement here carries one of four labels.
 
@@ -43,6 +43,7 @@ The invariants below state why these patterns hold.
 | INV-002 | Costs are incurred with certainty and are never negative. Returns are uncertain. | Trading needs a counterparty and an intermediary; both are paid whatever the result. | All evaluation is net of a cost model fixed in advance. | Harness refuses to score without a cost model version. |
 | INV-003 | Information gives an edge only against those who have not yet acted on it. | Once a price reflects a fact, trading on that fact earns nothing. | Record when each fact became knowable. Measure how fast each signal decays. | Per-signal decay monitor; alert when live performance leaves the pre-set band. |
 | INV-004 | No historical relationship is guaranteed to persist. | Participants, rules and technology change, and participants adapt to what is known. | Every signal has a kill criterion set before launch. Forward results outrank backtests. | Kill criteria checked on schedule; breach retires the signal. |
+| INV-005 | A shareholder can lose the full amount invested. No recommendation removes that. | Equity is the residual claim: everyone else is paid first. | Every recommendation carries a risk assessment against limits fixed in advance. A breach blocks release. | Ledger rejects a release without a passing risk assessment. |
 
 ### 2.2 Of inference and measurement
 
@@ -50,8 +51,8 @@ The invariants below state why these patterns hold.
 |---|---|---|---|---|
 | INV-010 | A decision may use only what was knowable at that moment. | Causality: later facts cannot inform earlier choices. | Every fact stores event time and knowable time. Restatements add records; they never overwrite. | Queries take an `as_of` time. Leak tests fail the build if any input has `knowable_at > as_of`. |
 | INV-011 | Selecting the sample on its outcome biases the estimate. | Conditioning on survival removes the failures from the average. | The universe is defined as of each date and includes names that later died or delisted. | Universe membership is point-in-time; test checks delisted instruments appear in historical universes. |
-| INV-012 | At a fixed threshold, more hypotheses tried means more false discoveries. | Probability: chance alone passes some tests. | Every trial is registered before it runs, including failures. Thresholds rise with the trial count. | Harness scores only registered hypotheses; trial counter is append-only. |
-| INV-013 | A claim can be tested only if its benchmark, horizon and cost assumption are fixed before the outcome. | Otherwise any outcome can be made to look right afterwards. | These three are required fields, frozen at issue. | Ledger rejects a recommendation missing any of them. |
+| INV-012 | At a fixed threshold, more hypotheses tried means more false discoveries. | Probability: chance alone passes some tests. | Every trial is registered before it runs, including failures. Each signal–horizon–market combination is its own trial. Thresholds rise with the trial count. | Harness scores only registered hypotheses; trial counter is append-only. |
+| INV-013 | A claim can be tested only if its benchmark, horizon and cost assumption are fixed before the outcome. | Otherwise any outcome can be made to look right afterwards. | These three are required fields, frozen at issue. A user may choose a horizon only from a set registered in advance; each horizon is a separate recommendation. | Ledger rejects a recommendation missing any of them, or with a horizon outside the set. |
 | INV-014 | A model cannot be evaluated on data it may have seen in training. | Skill and recall produce the same output; they cannot be told apart. | Each model version records its training cutoff. Evaluation uses only later dates. | Harness rejects any evaluation date ≤ model cutoff. |
 
 ### 2.3 Of this system (laws we impose)
@@ -66,7 +67,7 @@ These hold because we enforce them, not because nature does.
 | INV-023 | Every claim in a recommendation traces to recorded observations. | An untraceable claim cannot be checked (INV-010). | Evidence links are required. | Release blocked if any claim has zero evidence links. |
 | INV-024 | Evaluation is independent of generation, and every issued recommendation is scored. | A generator that grades itself, or picks what gets graded, measures nothing (INV-011). | Separate harness, separate code path. No opt-out from scoring. | Harness reads only the ledger; reconciliation: issued count = scored + pending. |
 | INV-025 | Every run can be replayed from recorded inputs and versions. | Without replay, an error cannot be located. | Runs log input snapshot, code version, model version and raw LLM outputs. | Scheduled replay of sampled runs; mismatch raises an incident. |
-| INV-026 | We claim publicly only what the ledger supports. | Regulators penalise overstated AI and performance claims (F-010, F-011). | Any performance or capability statement cites ledger records. | Review checklist for public text; no claim without a ledger query. |
+| INV-026 | We claim publicly only what the ledger supports. | Regulators penalise overstated AI and performance claims (F-010, F-011, F-017). | Any performance or capability statement cites ledger records. | Review checklist for public text; no claim without a ledger query. |
 
 ### 2.4 Disposition of the seeds
 
@@ -100,25 +101,50 @@ All accessed 2026-12-06. "Level" says how far each was checked: **P** = primary 
 | F-010 | US: on 18 Mar 2024 the SEC settled with Delphia (USD 225,000) and Global Predictions (USD 175,000) for false statements about their AI use, including Marketing Rule violations. | SEC press release 2024-36. <https://www.sec.gov/newsroom/press-releases/2024-36> | P | INV-026 |
 | F-011 | US: SEC Rule 206(4)-1 allows hypothetical performance in adviser marketing only with policies matching it to the audience and with disclosure of criteria, assumptions, risks and limits. | 17 CFR 275.206(4)-1. <https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-1> | P | INV-013, INV-026 |
 
+### 3.1 Added after review
+
+Accessed 2026-12-06. Same levels as above.
+
+| ID | Finding | Source (date) | Level | Used by |
+|---|---|---|---|---|
+| F-012 | Of 66,465 US households at a discount broker in 1991–1996, those that traded most earned 11.4% a year while the market returned 17.9%. The authors attribute the gap to trading costs and frequency. Later work disputes how general this is. | Barber & Odean, *Journal of Finance* 55(2), 2000. <https://econpapers.repec.org/RePEc:bla:jfinan:v:55:y:2000:i:2:p:773-806> | P | INV-002; doc 03 |
+| F-013 | US: 79% of active large-cap equity funds underperformed the S&P 500 in 2025, and 89% over five years. The matching India figure was not confirmed. | SPIVA US Year-End 2025. <https://www.spglobal.com/spdji/en/spiva/article/spiva-us-year-end-2025/> | P | INV-001; doc 03 |
+| F-014 | India: no person may act as, or hold itself out as, a research analyst without SEBI registration, unless exempt. In force since 1 Dec 2014. | SEBI press release on the Research Analysts Regulations, 2014. <https://www.sebi.gov.in/media/press-releases/nov-2014/commencement-of-sebi-research-analysts-regulations-2014_28475.html> | P | doc 04 |
+| F-015 | India: acting as, or holding out as, an investment adviser needs SEBI registration. Advice counts when given for consideration. Exact definitions not read at source. | SEBI (Investment Advisers) Regulations, 2013. <https://www.sebi.gov.in/media/press-releases/may-2013/sebi-investment-advisers-regulations-2013_24819.html> | S | doc 04 |
+| F-016 | US: the Advisers Act definition of "investment adviser" is broad but excludes the publisher of a bona fide publication of general and regular circulation. In *Lowe v. SEC* (1985) the Court applied this to impersonal, disinterested, regularly published newsletters. | 15 U.S.C. § 80b-2(a)(11); *Lowe v. SEC*, 472 U.S. 181. <https://www.law.cornell.edu/supremecourt/text/472/181> | P | doc 04 |
+| F-017 | India: SEBI's Past Risk and Return Verification Agency (PaRRVA) began service on 4 May 2026 for investment advisers, research analysts and algo providers. Press reports say only verified metrics may be communicated after a transition period. | SEBI circular, 29 Apr 2026. <https://www.sebi.gov.in/legal/circulars/apr-2026/operationalisation-of-past-risk-and-return-verification-agency-parrva-_101185.html> | P (transition date: S) | INV-026; doc 04 |
+| F-018 | India: SEBI-regulated entities may not associate with unregistered persons who give securities advice or make return claims (circulars of Oct 2024 and 29 Jan 2025). | Commentary: <https://www.mondaq.com/india/securities/1580788/> | S | doc 04 |
+| F-019 | US: SEC EDGAR limits each user to 10 requests per second and asks automated clients to declare a User-Agent. | SEC, "Accessing EDGAR Data". <https://www.sec.gov/os/accessing-edgar-data> | P | ADR-0006 |
+| F-020 | India: NSE controls use and redistribution of its market data, charges for commercial use, and bars scraping of its data portal without consent. Terms for the public daily archives in our use case are not confirmed. | NSE Data Policy. <https://www.nseindia.com/market-data/nse-data-policy> | P (excerpts) | ADR-0006 |
+| F-021 | Standard GitHub-hosted Actions runners are free for public repositories. | GitHub Docs, Actions billing. <https://docs.github.com/en/billing/concepts/product-billing/github-actions> | P | ADR-0007 |
+| F-022 | The current default Claude model is `claude-opus-5-5`, listed at USD 4 / 20 per million input / output tokens. Current model IDs carry no dated snapshot suffix. Training cutoffs were not stated in the reference checked. | Claude API reference bundled with Claude Code (cached 2026-11-03). Not checked against the live documentation. | S | ADR-0005 |
+
 ## 4. Assumptions
 
 | ID | Assumption | Refuted if |
 |---|---|---|
 | A-001 | Benchmark-relative return over a fixed horizon is a useful measure of recommendation quality for our user. | User research shows they act on a different horizon or goal. |
-| A-002 | Point-in-time data of adequate quality is obtainable for the chosen market within budget. | A vendor audit finds restated values without the original vintage and timestamp. |
+| A-002 | Point-in-time data of adequate quality is obtainable for both markets at zero cost, at least by collecting forward from day one. | Licence terms bar our use, or a source audit finds restated values without the original vintage and timestamp. |
 | A-003 | LLMs extract facts from filings and news more accurately than rule-based parsers. | On a labelled sample, LLM extraction does not beat the baseline. |
 | A-004 | A small team can run the approval gate at the planned volume. | Approval delay exceeds the measured half-life of the signals. |
 | A-005 | Forward (post-cutoff) evaluation yields enough samples to judge a signal in tolerable time. | A power analysis shows the wait exceeds the team's runway. |
+| A-006 | Whoever operates the system for real users will be, or will partner with, a registered entity in each market. We build a tool for that operator. | Buyers want direct, unregistered distribution to retail users. |
+| A-007 | A small registered set of horizons serves users who want to "choose" a horizon. | Users need horizons outside the set often enough to matter. |
+| A-008 | A buyer values an auditable forward record more than a backtest. | Buyer conversations ask for backtested returns first and discount the forward record. |
 
 ## 5. Open questions
 
-| ID | Question | Who decides |
-|---|---|---|
-| OQ-001 | Market(s): India, US or both? | Project owner |
-| OQ-002 | Primary user: retail, registered analysts/advisers, or own capital? | Project owner |
-| OQ-003 | Recommendation horizon? | Project owner |
-| OQ-004 | Regulatory posture: registered entity, partner, or undecided? | Project owner, with counsel |
-| OQ-005 | Team and roles; who may be the accountable human (INV-022)? | Project owner |
-| OQ-006 | Constraints: cloud, budget, languages, PM tool? | Project owner |
-| OQ-007 | How do we establish a model's true training cutoff when the vendor's stated date is vague (INV-014)? | Tech lead |
-| OQ-008 | How are thresholds adjusted for trial count (INV-012): fixed hurdle, or a formal correction? | Tech lead |
+| ID | Question | Status | Who decides |
+|---|---|---|---|
+| OQ-001 | Market(s)? | **Answered:** India and US | Owner |
+| OQ-002 | Primary user? | **Answered:** retail investors, and advisers/analysts | Owner |
+| OQ-003 | Recommendation horizon? | **Answered:** user-chosen. Read as "from a registered set" (ADR-0001, D3) | Owner |
+| OQ-004 | Regulatory posture? | **Open.** Blocks any external release (doc 04) | Owner, with counsel |
+| OQ-005 | Team and roles; who is the accountable human (INV-022)? | **Open.** Idea stage; no team. Proposed: the owner approves during paper trading | Owner |
+| OQ-006 | Constraints? | **Partly answered:** zero budget now. Cloud, languages and PM tool proposed in ADRs | Owner |
+| OQ-007 | How do we establish a model's training cutoff when the stated date is vague (INV-014)? | Open | Tech lead |
+| OQ-008 | How are thresholds adjusted for trial count (INV-012)? | Open | Tech lead |
+| OQ-009 | Which horizons are in the registered set? Proposed: 1, 3, 6 and 12 months | Open | Owner |
+| OQ-010 | Which source supplies US prices and corporate actions at zero cost with usable terms? | Open | Tech lead |
+| OQ-011 | Do NSE and BSE terms allow our collection and use of daily files (F-020)? | Open | Owner, with counsel |
+| OQ-012 | Who are the "buyers": acquirers of the system, licensees, or registered entities who will operate it? Tests A-006 | Open | Owner |
