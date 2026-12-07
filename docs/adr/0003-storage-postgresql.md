@@ -1,6 +1,6 @@
 # ADR-0003 · Storage: PostgreSQL plus content-addressed files
 
-Status: **Proposed** · Date: 2026-12-06
+Status: **Proposed** · Date: 2026-12-06 (touched after ADR-0008: artefacts, registry, alert queue)
 
 ## Context
 
@@ -21,11 +21,12 @@ These are judgements, not sourced findings.
 
 - PostgreSQL is the system of record for the point-in-time store, ledger, registries, run log and evaluation store.
 - Separate schemas and database roles per doc 05 §4. No role holds update or delete rights on insert-only tables.
-- Raw source documents are files named by their content hash. The database holds the hash and metadata.
-- Parquet or DuckDB may be used as a derived, read-only cache for analysis. It is never a system of record.
+- Raw source documents and model artefacts are objects named by their content hash. The database holds the hash and metadata.
+- Columnar files may be used as a derived, read-only cache for feature matrices and analysis. They are never a system of record.
+- The model registry and alert queue (ADR-0008) are insert-only tables under the same rules.
 
 ## Consequences
 
-- Insert-only is testable: a test attempts an update and must be refused (BL-011, BL-020).
+- Insert-only is testable: a test attempts an update and must be refused (BL-102, BL-201).
 - Backups are our job. The ledger's hash-chain head is also published outside the database.
 - Moving to a managed PostgreSQL later needs no schema change.
