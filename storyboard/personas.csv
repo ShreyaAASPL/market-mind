@@ -1,0 +1,11 @@
+Persona,Who they are,Gate or duty,Where it comes from
+Stakeholder,"Any real person whose need reaches intake: a reader, an analyst, an adviser, a buyer or an auditor.",–,"03 §2; 01 §4 (A-001, A-008)"
+Operator,"Whoever builds the product and runs the delivery loop. Today the owner, with AI coding sessions doing the work. Not a voice in intake.",Handles exceptions in the delivery loop,"06 §3 (R-11, R-16); 08 (the delivery loop, proposed by ADR-0010)."
+Owner,"The project owner. Decides docs, ADRs, rules and budgets.",G-4 Change a rule,"05 §1.4; 06 BL-001, BL-005"
+Approver,The named human who approves or rejects each live draft.,G-2 Approve a recommendation,05 §1.4 (C-09)
+Promoter,The named human who moves a model version between stages.,G-1 Promote a model,05 §1.4 (C-16)
+Disposer,The named human who disposes of alerts.,G-3 Dispose of an alert,05 §1.4 (C-17)
+Auditor,"Anyone checking the record: a second person on the project, or a buyer's reviewer. Proposed name; the docs say 'a human checks'.",–,"03 §3; 06 BL-209, BL-410"
+Analyst or adviser,A registered professional who produces recommendations and operates the tool.,"Approver under their own registration, after v0",03 §2; 04 §5
+Retail reader,A retail investor in India or the US who reads issued recommendations.,–,03 §2; 04 §5
+Buyer,"Someone judging the system: an acquirer, licensee or operator. Not yet defined (OQ-012).",–,03 §2

@@ -1,0 +1,58 @@
+Label,Text
+market-mind storyboard,
+,"The system of record for intake, epics and user stories. The workbook file is never committed. Its rows are exported as CSV to the storyboard folder of the repository, which is public. Log nothing personal or confidential."
+,Built on 2026-12-06 from the docs at commit 1cbd5e4. Nothing here is confirmed by the owner yet.
+Sheets,
+Intake,"The needs of the users we build for, in their own words. One row per need. Emulated until real users speak. The owner's prompts are not intake."
+Epics,The outcomes. Each story belongs to one epic.
+Stories,"One row per user story, with acceptance criteria and traces to the docs."
+Board,"Counts by epic, phase and status. Formulas only."
+Personas,Who the stories are for.
+Lists,The values behind the drop-downs.
+How a story moves (stage 1 of the delivery loop),
+1. Log,"A user need arrives. A real person is quoted word for word. Until then, one persona speaks in the first person and the record names its basis in the docs. Disposition New."
+2. Triage,"Set the disposition: Converted, No story, Duplicate, Parked or Rejected."
+3. Draft,"For a converted record, draft one or more stories. Each cites its intake ID in Source intake."
+4. Confirm,The owner sets Confirmed by owner to Yes or No. This is the one routine human input.
+5. Ready,The Ready check turns to Ready when the rule below is met.
+Ready rule,
+,"A story is Ready when it has an epic, a title, a persona, a need, a reason and acceptance criteria; a risk tier; a source intake record; and Confirmed by owner = Yes. The Ready check column computes this. It is not typed."
+What to edit,
+,Yellow headers mark the columns you fill in.
+Intake,"Every column except Stories citing this, which is a formula."
+Epics,Owner rank.
+Stories,"Confirmed by owner, Status, Size and Notes. The other columns change only when a story is redrafted."
+New rows,Type below the last row. Formulas and drop-downs are in place to row 250 on Stories and row 100 on Intake.
+IDs,
+IN,An intake record.
+EP,An epic.
+ST,"A product story: what we build. Its number matches the backlog item in docs/06-project-plan.md, so ST-104 is BL-104."
+DL,A delivery-loop story: how we build.
+Status,
+Draft,Written. Not yet in a sprint. The Ready check says whether it may enter one.
+In sprint,Chosen for the current sprint.
+In progress,Being worked on.
+In review,Waiting for checks or for a named human.
+Done,Every acceptance criterion is met.
+Parked,"Kept, but not now."
+Rejected,Will not be done.
+Risk tier (proposed),
+High,"Touches a human gate, a rule or threshold, the ledger, evaluation, access control, a licence, a public claim, docs 01 or 02, CI settings, or the session harness (.claude). The owner reads the change."
+Medium,New behaviour or a schema.
+Low,Read-only reports and manual checks. No write path.
+,Tiers are defined in docs/08-delivery-loop.md. They are proposals until the owner accepts ADR-0010 (open-questions Q-13; DL-06).
+Where the content came from,
+Product stories,"The 58 backlog items of docs/06-project-plan.md, one story each. Titles and dependencies are copied from doc 06. Acceptance criteria restate each item's acceptance check as Given / When / Then."
+Traces,"Success criteria, boundary rules, invariants and components are read from docs/07-traceability.md."
+Intake,"32 emulated user voices, written by Claude on 2026-12-07 from doc 03 §2 and the docs each record names as its basis. They are assumptions about users, not research. A real user's words are added as they arrive, and replace an emulated record that says the same thing."
+Proposals,"Personas, risk tiers, epic grouping, human gate and source intake were proposed by Claude. Source intake names the user voice a story answers. Correct anything that is wrong."
+Thresholds,Numbers marked † are proposals the owner has not confirmed (open-questions Q-05).
+Delivery loop,"The DL stories answer the user voices that ask how the product is built and changed (IN-019, IN-028, IN-030, IN-032). The loop is described in docs/08-delivery-loop.md and proposed by ADR-0010. The owner has not accepted it yet (DL-06)."
+Known gaps,
+Two backlogs,"Doc 06 defines each backlog item. This workbook tracks its story. ADR-0010 proposes that split. Until the owner accepts it, OQ-006 still shows the PM tool as open. See DL-05."
+Decisions without a story,"Q-07 (name the approver, promoter and disposer), Q-08 (who the buyers are) and Q-12 (cloud and region) have no story of their own."
+Evidence pack,It is the idea-stage deliverable but sits in the last phase (ST-505).
+Two markets,Stories that cover both markets may need splitting by market at sprint planning.
+No sizes or sprints,"Those belong to stages 2 and 3 of the loop (DL-07, DL-08)."
+No real users yet,Every intake record is emulated. Nobody outside the project has been asked. The first real checks are buyer conversations (OQ-012) and the reader test (ST-504).
+Adding real input,"The owner passes on what a user said. It is logged word for word, with the persona speaking and the channel it came through (Interview, Email, Call and so on). No name, employer, contact details or finances are stored."

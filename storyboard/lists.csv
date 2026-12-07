@@ -1,0 +1,8 @@
+Status,Yes / No,Risk tier,Type,Phase,Intake type,Disposition,Size
+Draft,Yes,High,Decision,Delivery,Need,New,S
+In sprint,No,Medium,Research,P0,Pain point,Converted,M
+In progress,,Low,Build,P1,Question,No story,L
+In review,,,Manual,P2,Constraint,Duplicate,
+Done,,,,P3,Feedback,Parked,
+Parked,,,,P4,Bug,Rejected,
+Rejected,,,,P5,,,
