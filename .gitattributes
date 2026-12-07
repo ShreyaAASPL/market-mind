@@ -1,0 +1,13 @@
+# Text is stored with LF line ends in the repository.
+* text=auto
+
+# These stay LF in the working tree too. The storyboard export is written with LF,
+# and the docs check refuses a CR in it.
+*.md   text eol=lf
+*.csv  text eol=lf
+*.py   text eol=lf
+*.ps1  text eol=lf
+
+# Never diffed or merged as text. Workbooks are ignored as well; see .gitignore.
+*.xlsx binary
+*.xlsm binary
