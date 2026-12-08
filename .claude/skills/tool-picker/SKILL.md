@@ -57,21 +57,23 @@ flowchart LR
 
 | Process | It must | It must never |
 |---|---|---|
-| Coding (AI sessions) | Work on a story branch. Log every prompt in CLAUDE.md. Have its output reviewed by tier. | Hold production credentials. Review or merge its own High-tier change. |
+| Coding (AI sessions) | Work on a feature or bugfix branch (doc 09 §12.1). Log every prompt in CLAUDE.md. Have its output reviewed by tier. | Hold production credentials. Commit on `main`. Display a secret. Review its own change, or merge its own High-tier change. |
+| Code host | Protect `main`: a pull request to change it, no direct push, no force-push. Merge with a merge commit. Link a pull request to an issue. | Allow a squash or a rebase merge. Become the tracker; the storyboard is the record. |
 | Delivery-loop orchestration | Enforce the transitions in [state.md](../../state.md). Stop at every human guard. Leave a log. | Open a guard. Set an owner-only field. Run unattended across a human gate. |
 | Pipeline orchestration (product) | Run idempotent jobs keyed as in doc 05 §2.1. Backfill by date. A rerun writes nothing new. Run locally. Keep training and validation under separate roles. | Be the record of what ran; the run log (C-12) is. Host an agent loop. |
-| CI and checks | Run tests, lint, type check, the import check and leak tests on every change. Fail closed. | Be changed by the change it checks, without High-tier review |
+| CI and checks | Run tests, lint, type check, the import check and leak tests on every change. Fail closed. Run the same checks locally with one command, and before a commit (E-68). | Be changed by the change it checks, without High-tier review. Print a secret in its output. |
 | Deployment | Define everything as code, in containers. Stay portable between providers. Keep credentials in the pipeline. | Deploy from a session's machine. Send anything outside the project in v0. |
 | Observability | Read records without write access. Put alerts in the alert queue (C-17). Show spend per pipeline. | Dispose of, mute or auto-resolve an alert. Become the record. |
 | LLM calls | Go through the one interface. Log model ID, prompt, raw output, tokens and cost. Use a model with a registered cutoff. | Give the model tools or a loop. Take a number from its arithmetic. |
 | Data sources | Have licence terms read and recorded per use before any pull (ST-003). Be point-in-time and include dead names. | Be pulled, scraped or sampled before that |
 | ML tooling | Pin the environment. Record seed and snapshot. Keep our registries authoritative. | Make a tracking tool the record. Promote a model. |
 | Backlog tracking | Keep owner-only fields owner-only. Enforce the story state machine. Give a plain-text export that git can diff. | Hold anything personal or confidential. Have its working file committed. |
-| Secrets | Live in a secret store, or `.env` locally | Appear in the repository, a prompt, a log or these files |
+| Secrets | Live in the secret store (the vault) where the system runs, or `.env` locally. Nowhere else (E-75). | Appear in the repository, a prompt, a log or these files. Be displayed in a terminal or any output (E-76). |
 
 ## Rules of thumb
 
 - Prefer the tool we already have. Every new tool is something to secure, pay for and replace.
+- Prefer a tool that works by convention. One that needs many settings to do the plain thing fails the owner's ground rule (E-07).
 - Prefer a tool that can be removed. If our record survives without it, it is a carrier, and that is what we want.
 - A free tier is still a sign-up. It waits for the ADR.
 - Using a tool for the delivery loop does not decide it for the product, and the reverse.
