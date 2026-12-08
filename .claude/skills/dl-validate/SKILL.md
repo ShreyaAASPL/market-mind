@@ -14,7 +14,7 @@ Validation answers two questions. Does the change do what the story says? Does i
 | # | Precondition |
 |---|---|
 | 1 | The story is `In review` |
-| 2 | The change is one branch for one story |
+| 2 | The change is one branch for one story: a `feature/` or `bugfix/` branch, with a pull request that links the story's issue (E-101, E-107, E-108) |
 | 3 | CI exists (ST-101). Until it does, this stage is not enabled; see state.md §2.1. |
 | 4 | This session did not write the change |
 
@@ -27,13 +27,16 @@ A check that did not run is not a pass. Report it as "not run", with the reason.
 | Check | It proves | Guards | Built by |
 |---|---|---|---|
 | Acceptance tests | Each Given / When / Then line holds | The story | The story's test session |
-| Unit tests, lint, type check | The code is sound | – | ST-101 |
+| Unit tests, lint, format, type check | The code is sound. Units are small, each has a test, and nothing warns. | E-11, E-12, E-18, E-19, E-67 | ST-101 |
+| The same checks, run before the commit | A fault was caught before CI saw it | E-68 | ST-101; the hook runner is not chosen |
+| Abuse-case tests | Each control named in the STRIDE pass fails its test when removed | E-114 | The story's test session |
+| Git checks | The branch kind and its base; a linked issue; a merge commit; no rewritten history; nothing pushed to `main` | E-101, E-102, E-106 to E-109 | The host, for a pull request into `main` and the merge method. A reader for the rest. |
 | Import check | Evaluation does not import generation | INV-024 | ST-101, ST-204 |
 | Leak test | A fact knowable later is invisible to an earlier `as_of` | INV-010 | ST-104 |
 | Insert-only test | Update and delete are refused on records | INV-010, INV-021 | ST-102, ST-201 |
 | Cutoff guard | No evaluation at or before a model's cutoff | INV-014 | ST-207 |
 | Boundary checks | No outbound release path; no profile field | RB-1, RB-2, RB-3 | ST-211 |
-| Secret and data scan | No secret, licensed data or model artefact in the change | RB-6 | Tool not chosen; see [tools.md](../tool-picker/tools.md) |
+| Secret and data scan | No secret, licensed data or model artefact in the change, its commit messages, its pull request or its logs | RB-6; E-75, E-76 | Tool not chosen; see [tools.md](../tool-picker/tools.md) |
 | Docs check | Cited IDs exist; links and section references resolve; the README lists every doc and ADR with its status; the storyboard export agrees with doc 06 | E-93, E-97 | Built: `scripts/check_docs.py` |
 | Docs trace | Docs changed with the code; doc 07 still traces; each claim is true to its source | Doc 06 §4 | A reader. No script can do it. |
 
@@ -89,11 +92,26 @@ The tier is the higher of the story's tier and what the diff really touches. If 
 5. Terms match doc 02. No new term without a primitive.
 6. Nothing in the change presents a backtest as performance (RB-4) or makes a claim the ledger cannot support (INV-026).
 7. The change follows doc 09. Name the rule (`E-nn`) for each finding.
+8. The owner's ground rules for code hold ([doc 09 §1.1](../../../docs/09-engineering-conventions.md#11-the-owners-ground-rules)):
+
+   | # | Look for | Doc 09 |
+   |---|---|---|
+   | 1 | A function that does two things, or a unit with no unit test | E-18, E-67 |
+   | 2 | A new setting where a convention would serve; a threshold fixed in code | E-07, E-73 |
+   | 3 | A secret's value anywhere: the diff, a test, a log line, an error message, the pull request text, CI output | E-71, E-75, E-76 |
+   | 4 | A lint warning, a suppression with no reason, public code with no docstring, dead code | E-12, E-17, E-19 |
+   | 5 | A boundary crossed without its interface; data accepted without its schema; bad data repaired silently | E-08, E-09 |
+   | 6 | A fault that an earlier check should have caught; a story with no failure case | E-68, E-69 |
+   | 7 | A trust boundary crossed with no STRIDE answers in the pull request; boundary code outside its module; a control with no test; a boundary added without a change to doc 09 §13.1 | E-110 to E-114 |
+
+9. The owner's ground rules for git hold. The branch is `feature/` or `bugfix/` and targets the branch it was cut from. The pull request links an issue. No pushed commit was amended or rebased. Nothing was committed on `main` (E-101, E-102, E-106 to E-108).
 
 ## Report
 
 ```
 Story <ID> · <title> · tier <as planned> → <as changed>
+Branch:   <name> → <target> · pull request <#n> · issue <#n>
+Boundaries: <TB-n crossed, or none> · STRIDE pass: present | missing | not needed
 Checks:   <name>: pass | fail | not run (<why>) | not built (<story>)
 Review:   <who or which session> · <findings, most serious first>
 Verdict:  ready for the owner | back to coding | blocked (<on what>)
@@ -108,6 +126,8 @@ Verdict:  ready for the owner | back to coding | blocked (<on what>)
 | All pass; waiting for the owner | Leave it `In review`. Say what the owner needs to read. |
 
 `Done` is final. It means doc 06 §4 holds: an automated test in CI or a recorded manual check, traces named, docs updated in the same change. Never set `Done` on the promise of a later fix.
+
+When a story is Done, its pull request is merged into the branch it was cut from, with a merge commit (E-109). A session merges only when the owner asks (E-104). Merging into `main` is a release: see [dl-ship](../dl-ship/SKILL.md).
 
 ## A failing check is information
 

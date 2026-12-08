@@ -38,7 +38,8 @@ Decision and research stories (types `Decision`, `Research`, `Manual`) need no c
 
    These weights are a starting proposal. Replace them with measured numbers once sprints have run (dl-observe).
 4. Fill the slots. Stop at the limit. Do not add "stretch" stories.
-5. Write a goal: one sentence saying what will be true for a user or for the owner at the end.
+5. Shift left (E-69). For each candidate, name the trust boundaries it crosses ([doc 09 §13.1](../../../docs/09-engineering-conventions.md#131-trust-boundaries)). Check that its acceptance criteria include its failure cases. A story that falls short is reported for a redraft. It is not fixed silently, and a redraft clears the owner's confirmation.
+6. Write a goal: one sentence saying what will be true for a user or for the owner at the end.
 
 ## The proposal
 
@@ -47,8 +48,9 @@ Give the owner exactly this:
 ```
 Sprint SP-nn · <start> to <end> · review slots: <used>/<available>
 Goal: <one sentence>
+Release branch: release/SP-nn, cut from main when the first story starts
 
-| Story | Title | Tier | Size | Slots | Needs from the owner |
+| Story | Title | Tier | Size | Slots | Trust boundaries | Needs from the owner |
 | ...   |
 
 Left out, and why:
@@ -64,6 +66,7 @@ Then stop. **The owner approves the sprint.** Approval in an earlier sprint does
 1. For each approved story: `set -Sheet Stories -Id <ID> -Column Status -Value "In sprint"`. The script refuses a story that is not Ready.
 2. Record the sprint in state.md §2.3: ID, dates, goal, stories, who approved and when.
 3. Log each transition in state.md §3.
+4. Note the sprint's release branch, `release/<sprint ID>`, in state.md §2.3. Do not cut or push it yet. It is cut from `main` when the first story starts, and pushed, with its draft pull request into `main`, only when the owner asks ([doc 09 §12.1](../../../docs/09-engineering-conventions.md#121-branches)).
 
 There is no Sprints sheet yet. Story DL-08 covers it. Until then state.md §2.3 is the record of a sprint.
 
@@ -76,7 +79,8 @@ There is no Sprints sheet yet. Story DL-08 covers it. Until then state.md §2.3 
 
 1. Every story is Done, or goes back to Draft with a note. Nothing is carried over silently.
 2. Summarise: planned, done, returned; human touches per story; checks that failed first time. Hand the figures to dl-observe.
-3. Mark the sprint Closed in state.md §2.3.
+3. The release branch now holds the sprint's Done stories. Its pull request into `main` is the sprint's release. Hand it to [dl-ship](../dl-ship/SKILL.md). The owner makes that merge or asks for it.
+4. Mark the sprint Closed in state.md §2.3.
 
 ## Stop and ask when
 
