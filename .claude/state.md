@@ -134,9 +134,9 @@ One sprint is proposed. None is approved.
 
 | Sprint | Dates | Goal | Stories | Release branch | Approved by, on | State |
 |---|---|---|---|---|---|---|
-| SP-01 | Not set | A change can be checked by code before it merges: tests, style, types, imports and secrets, locally and in CI | `ST-101` (High tier; proposed size M; 3 review slots: 2 for size M, 1 for High; crosses TB-7) | `release/SP-01`, not cut | – | **Proposed.** Waits for the owner: `ST-101` is not Ready (see below), `EP-02` has no `Owner rank`, `Size` is empty and the owner has not stated the review slots available. |
+| SP-01 | 2026-12-07 | A change can be checked by code before it merges: tests, style, types, imports and secrets, locally and in CI | `ST-101` (High tier; proposed size M; crosses TB-7) | `release/SP-01` (cut and pushed 2026-12-07) | Owner, 2026-12-07, by instruction (prompt #29: "finish the sprint"). The owner chose to skip the workbook. | **Running.** `ST-101` is built on `feature/21-st-101-skeleton-ci`. The workbook still reads Draft, with no valid confirmation, no size and no epic rank. The record of the sprint is this row, issue #21 and its pull requests. |
 
-What holds `ST-101` back, read on 2026-12-07: `Confirmed by owner` holds the text "Confirmed " with a trailing space. The drop-down offers Yes or No, so the check does not count it and `Ready check` stays "Not ready". Only the owner sets that cell, so a session has not touched it.
+The workbook, read on 2026-12-07 (left as it is by the owner's choice, prompt #29): `Confirmed by owner` holds the text "Confirmed " with a trailing space. The drop-down offers Yes or No, so the check does not count it and `Ready check` stays "Not ready". Only the owner sets that cell, so a session has not touched it.
 
 A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut when the first story starts.
 
@@ -156,6 +156,7 @@ A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut wh
 | 0010 | Delivery loop, storyboard as tracker, session harness | Accepted |
 | 0011 | Engineering tools (answers Q-14). The branch `dev-nm` also proposes an ADR-0011; the one that merges second renumbers. | Accepted |
 | 0012 | Data schema and repository layout (Q-18) | Proposed |
+| 0013 | Lock file, workspace layout and the one local command (Q-19) | Proposed |
 
 Docs 08 (delivery loop) and 09 (engineering conventions) are Accepted under ADR-0010.
 
@@ -280,6 +281,7 @@ The code host, read on 2026-12-07 with `gh`. The settings for `main` were switch
 | 20 | The branch `dev-nm` and `main` use the same numbers for different things: Q-16, Q-17 and prompts #15 onward. The branch also proposes rebase merges and a linear history, which E-109 rules out. | Issue #3. The branch that merges later renumbers. The merge method is the owner's ground rule. |
 | 21 | A session on `dev-nm` logs its user's prompts in the CLAUDE.md prompt log and records them as the owner's requests. The docs name one owner. | The owner says who may steer a session and whose prompts the log holds |
 | 22 | Pull request #4 was merged with no review on record. A High-tier change asks for an independent session's review and the owner's own reading (doc 08 §5). | The owner asked for the merge (prompt #18). The owner can still read #4 and ask for a fix on a `bugfix/` branch. |
+| 23 | `SP-01` ran with the workbook unchanged. `ST-101` reads Draft and unconfirmed there; the sprint's approval is a prompt, not a cell. A session wrote the acceptance tests and the code of `ST-101`; no separate session did. | The owner's instruction (prompt #29). The owner can still confirm the story in Excel, and an independent reviewer sits outside the loop. |
 
 ### 2.10 Harness
 
@@ -343,3 +345,6 @@ Append only. Newest last. One line per move, with who made it and the evidence.
 | 2026-12-07 | Story `ST-101` | Draft → Draft, redrafted (nine acceptance criteria, `INV-024`, notes with the STRIDE pass). Not confirmed. Pending write 1 applied. | Session, at the owner's request (prompt #27) | `check`: 70 stories, Draft 70, ready 0, no faults; `export` changed `storyboard/stories.csv` only |
 | 2026-12-07 | Story `ST-105` | Draft → Draft, redrafted: eight acceptance criteria with failure cases, and `Invariants` now includes `INV-021`. The `Notes` write was refused when Excel was opened again, and is pending write 1. | Session, at the owner's request (prompt #28) | Helper output; `export` changed `storyboard/stories.csv` |
 | 2026-12-07 | Sprint `SP-01` | – → Proposed, not approved | Session | §2.3 |
+| 2026-12-07 | Sprint `SP-01` | Proposed → Running, by the owner's instruction. The workbook was not used: `ST-101` stays Draft there. | Owner, prompt #29 | §2.3; issue #21 |
+| 2026-12-07 | Branch `release/SP-01` | – → cut from `main` and pushed | Session, as the owner asked (prompt #29) | `git branch -r` |
+| 2026-12-07 | Story `ST-101` | Built: packages, hooks, CI, invariant tests, ADR-0013 (Proposed). Acceptance tests were written by the building session, not a separate one; the owner said an independent reviewer sits outside the loop. | Session, prompt #29 | Pull request into `release/SP-01`; 32 tests pass; the one command is green |
