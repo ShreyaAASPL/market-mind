@@ -193,7 +193,7 @@ What the owner decided and what a session added:
 | Node | 24. Mermaid blocks can be parsed with the `mermaid` package. |
 | GitHub | `gh` is available. A session acts under the owner's account. |
 | Contributors | A person without write access works from a fork and opens the pull request from there. First seen on 2026-12-07. |
-| A second contributor | Has write access and works on the branch `dev-nm`, with an AI session of their own. That session also appends to the CLAUDE.md prompt log and to state.md. Seen on 2026-12-07 after a fetch. Whether this person holds a role in the loop is the owner's call (R-11). |
+| A second contributor | The branch `dev-nm` carries commits by an author other than the owner, and the repository has a second collaborator with write access. An AI session on that branch also appends to the CLAUDE.md prompt log and to state.md. Seen on 2026-12-07 after a fetch. That this is a second person is a session's reading. Whether they hold a role in the loop is the owner's call (R-11). |
 | Secrets | `.env` exists on this machine and is ignored by git. A session never opens it. The names are in `.env.example`. |
 
 ### 2.3 Lessons
