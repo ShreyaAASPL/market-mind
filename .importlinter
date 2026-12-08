@@ -1,0 +1,28 @@
+# The import contracts of INV-024 (doc 09 E-01, E-02, E-03).
+# Evaluation and generation meet only in the database. The returns library
+# is the one thing generation takes from evaluation, and it is its own package.
+[importlinter]
+root_packages =
+    mm_generation
+    mm_evaluation
+    mm_returns
+
+[importlinter:contract:evaluation-not-generation]
+name = Evaluation never imports generation (INV-024, E-02)
+type = forbidden
+source_modules = mm_evaluation
+forbidden_modules = mm_generation
+
+[importlinter:contract:generation-not-evaluation]
+name = Generation imports nothing from evaluation but the returns library (INV-024, E-02)
+type = forbidden
+source_modules = mm_generation
+forbidden_modules = mm_evaluation
+
+[importlinter:contract:returns-stands-alone]
+name = The returns library imports neither side (E-01)
+type = forbidden
+source_modules = mm_returns
+forbidden_modules =
+    mm_generation
+    mm_evaluation
