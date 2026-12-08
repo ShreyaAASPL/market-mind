@@ -135,7 +135,7 @@ Docs 08 and 09 add no invariant, primitive or component. They trace as follows.
 | Doc 08 §7, deploying is not deciding | G-1 to G-4 (doc 05 §1.4); RB-1 |
 | Product stories (`ST-nnn`) | One backlog item each, with the same number (doc 06 §2) |
 | Delivery-loop stories (`DL-nn`) | ADR-0010 only (X-11) |
-| ADR-0013, pull request review and merge protection | Doc 08 §5 and §6, enforced by GitHub; INV-027 (Copilot holds no gate). Pending Q-19. |
+| ADR-0014, pull request review and merge protection | Doc 08 §5 and §6, enforced by GitHub; INV-027 (Copilot holds no gate). Pending Q-20. |
 | Intake records (`IN-nnn`) | The docs each record names as its basis. They are assumptions (A-001, A-008). |
 | Doc 09 rules E-01 to E-114 | The source in each rule's "From" column: an invariant, a boundary rule, an ADR, a doc section, or one of the owner's ground rules (doc 09 §1.1; ADR-0010 D12) |
 | Trust boundaries (`TB-n`) | The roles and the access diagram of doc 05 §4 (X-14) |

@@ -132,7 +132,7 @@ No one signs up for a vendor, pulls data or spends on model calls on the strengt
 
 ## Changing code
 
-Code contributions open when three things are true: the stack ADR the change relies on is accepted, the repository skeleton and CI exist (backlog item BL-101), and the story is in a sprint.
+Code contributions open when three things are true: the stack ADR the change relies on is accepted, the repository skeleton and CI exist (backlog item BL-101, built in sprint SP-01), and the story is in a sprint.
 
 When they do, [doc 09](docs/09-engineering-conventions.md) is the rulebook, and the seven [ground rules for code](#code) apply to every line. The product rules broken most easily:
 
@@ -146,6 +146,19 @@ When they do, [doc 09](docs/09-engineering-conventions.md) is the rulebook, and 
 | No agent loop (ADR-0008) | An LLM step is one call with a fixed prompt and schema, and no tools |
 
 Acceptance tests are written from the story before the code, by someone who does not write the code. A failing check is never weakened, skipped or rerun until it passes.
+
+### Set up and run the checks
+
+The tools are those of [ADR-0011](docs/adr/0011-engineering-tools.md); the lock file and the one command are proposed in [ADR-0013](docs/adr/0013-lock-file-and-one-command.md).
+
+| Step | Command |
+|---|---|
+| Install [uv](https://docs.astral.sh/uv/) and [gitleaks](https://github.com/gitleaks/gitleaks) (version 8.30.1) | See their pages. Check that `gitleaks version` runs. |
+| Install the locked dependencies | `uv sync --locked` |
+| Install the commit hook, once | `uv run python -m pre_commit install` |
+| Run every check, as CI does | `uv run python -m pre_commit run --all-files` |
+
+The one command runs lint and the size limits, the format check, strict types, the import contracts, the tests, two secret scans and the docs check. CI runs it unchanged, so a skipped hook is caught there. If a tool will not start, report it. Do not skip the check.
 
 ## Branches
 

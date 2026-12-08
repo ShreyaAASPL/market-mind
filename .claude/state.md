@@ -104,7 +104,7 @@ Later work on a built component shows in the story's status. The component does 
 | 2 | Backlog | Not enabled | Its preconditions hold, but the owner has started stage 1 only. Epics and dependencies were drafted with the storyboard. `Owner rank` and `Size` are empty. |
 | 3 | Sprint | Not enabled | No story is Ready. ADR-0010 is Accepted (2026-12-07). Epic order is undecided (DL-07). The owner means to begin sprints (prompt #15) and set the ground rules first (prompt #16). Prompt #17 asked how to plan `EP-02` if `EP-00` and `EP-01` were done; the answer was given in the session as a plan on that assumption. No sprint was proposed or recorded, and no status moved. |
 | 4 | Code | Not enabled | Documentation phase. The stack ADRs are Proposed (Q-06). Tools are not named (Q-14). No repository skeleton or CI (ST-101). The ground rules for code are set (doc 09 §1.1). |
-| 5 | Validate | Not enabled | No CI. One check is built and runs by hand: the docs check. |
+| 5 | Validate | Not enabled | CI exists since 2026-12-07 (the `checks` workflow, ST-101). Review by an independent session is not yet in place. The owner says an independent reviewer sits outside the loop. |
 | 6 | Ship | Not enabled | Hosting is Proposed; provider and region are open (Q-12). No deployment pipeline (DL-11). |
 | 7 | Observe | Not enabled | Nothing runs. Loop measures can start with the first sprint. |
 
@@ -130,11 +130,13 @@ Every story cites a user voice. The delivery-loop stories cite `IN-019`, `IN-028
 
 ### 2.3 Sprints
 
-None. No sprint has been proposed.
+One sprint is proposed. None is approved.
 
 | Sprint | Dates | Goal | Stories | Release branch | Approved by, on | State |
 |---|---|---|---|---|---|---|
-| – | – | – | – | – | – | – |
+| SP-01 | 2026-12-07 | A change can be checked by code before it merges: tests, style, types, imports and secrets, locally and in CI | `ST-101` (High tier; proposed size M; crosses TB-7) | `release/SP-01` (cut and pushed 2026-12-07) | Owner, 2026-12-07, by instruction (prompt #29: "finish the sprint"). The owner chose to skip the workbook. | **Closed 2026-12-07** by the owner's instruction. `ST-101` was built on `feature/ST-101-skeleton-ci` (pull request #34) and released by #35 (`2093435`). The workbook still reads Draft, with no valid confirmation, no size and no epic rank. The record of the sprint is this row, issue #21 and its pull requests. |
+
+The workbook, read on 2026-12-07 (left as it is by the owner's choice, prompt #29): `Confirmed by owner` holds the text "Confirmed " with a trailing space. The drop-down offers Yes or No, so the check does not count it and `Ready check` stays "Not ready". Only the owner sets that cell, so a session has not touched it.
 
 A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut when the first story starts.
 
@@ -154,6 +156,7 @@ A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut wh
 | 0010 | Delivery loop, storyboard as tracker, session harness | Accepted |
 | 0011 | Engineering tools (answers Q-14). The branch `dev-nm` also proposes an ADR-0011; the one that merges second renumbers. | Accepted |
 | 0012 | Data schema and repository layout (Q-18) | Proposed |
+| 0013 | Lock file, workspace layout and the one local command (Q-19) | Proposed |
 
 Docs 08 (delivery loop) and 09 (engineering conventions) are Accepted under ADR-0010.
 
@@ -222,7 +225,7 @@ Writes that could not be made because the workbook was open in Excel. Apply them
 
 | # | Since | What | How |
 |---|---|---|---|
-| 1 | 2026-12-07 | Redraft `ST-101` (Draft; not confirmed) for ADR-0011, ADR-0012 and the widened BL-101. Acceptance criteria, one per line: (1) Given an empty change, when CI runs, then it is green. (2) Given a failing test, then CI is red. (3) Given evaluation code that imports generation code, or generation code that imports evaluation code other than the returns library, then CI is red. (4) Given a lint fault, a format fault or a type error, then CI is red. (5) Given a planted secret in a staged change, then the commit hook refuses it and CI is red. (6) Given a function over the size or complexity limits of ADR-0011 D7, then lint fails. (7) Given one command run on a developer machine, then it runs the same checks as CI. (8) Given a hook that was skipped, then CI still fails on the same fault. (9) Given the repository, then it holds three packages: generation, evaluation and the shared returns library, in the layout of ADR-0012. Also `Invariants` = `INV-024`; `Notes` = "Crosses TB-7. STRIDE pass: tampering (a skipped hook is caught by CI), information disclosure (secret scan), elevation (no check is weakened to pass, E-62). ADR-0002, 0007 and 0011 are Accepted. One story: its checks share one skeleton." The story still needs the owner's confirmation. No new story is needed. | `-Action set -Sheet Stories -Id ST-101 -Column <header> -Value <text>` for each of the three columns, then `-Action check` and `-Action export` |
+| 1 | 2026-12-07 | `ST-105`, column `Notes`, set to: "Crosses TB-3 (processes to records) and TB-5 (people to gates). STRIDE pass: spoofing (a stage change names an active promoter), tampering (insert-only tables and roles, E-30 and E-31), repudiation (every stage event carries its actor and evidence), elevation (only the gate role writes stage events, E-06). Tables are those of ADR-0012 (Proposed; Q-18). Needs a named Promoter (Q-07) before it can be confirmed. Planned for sprint 2, after ST-101." | `-Action set -Sheet Stories -Id ST-105 -Column Notes -Value <text>`, then `check` and `export` |
 
 `.claude/pending/` still holds a superseded spec from before prompt #13. It is git-ignored and safe to delete. Its script refuses to run on the migrated workbook. Do not replay it. A session was refused permission to delete the folder; the owner can remove it.
 
@@ -278,6 +281,7 @@ The code host, read on 2026-12-07 with `gh`. The settings for `main` were switch
 | 20 | The branch `dev-nm` and `main` use the same numbers for different things: Q-16, Q-17 and prompts #15 onward. The branch also proposes rebase merges and a linear history, which E-109 rules out. | Issue #3. The branch that merges later renumbers. The merge method is the owner's ground rule. |
 | 21 | A session on `dev-nm` logs its user's prompts in the CLAUDE.md prompt log and records them as the owner's requests. The docs name one owner. | The owner says who may steer a session and whose prompts the log holds |
 | 22 | Pull request #4 was merged with no review on record. A High-tier change asks for an independent session's review and the owner's own reading (doc 08 §5). | The owner asked for the merge (prompt #18). The owner can still read #4 and ask for a fix on a `bugfix/` branch. |
+| 23 | `SP-01` ran with the workbook unchanged. `ST-101` reads Draft and unconfirmed there; the sprint's approval is a prompt, not a cell. A session wrote the acceptance tests and the code of `ST-101`; no separate session did. | The owner's instruction (prompt #29). The owner can still confirm the story in Excel, and an independent reviewer sits outside the loop. |
 
 ### 2.10 Harness
 
@@ -338,3 +342,11 @@ Append only. Newest last. One line per move, with who made it and the evidence.
 | 2026-12-07 | Doc 01, OQ-006 | Partly answered → language and PM tool answered. Cloud still open. | Session, as ADR-0010 provides | `docs/01-epistemics.md` |
 | 2026-12-07 | ADR-0003 | Proposed → Accepted | Owner, prompt #26. Recorded by a session. | `docs/adr/0003-storage-postgresql.md` |
 | 2026-12-07 | Story `ST-101` redraft | Asked (prompt #26) → refused by the helper: the workbook was open in Excel. Nothing was changed. The redraft is recorded as pending write 1 in §2.7. | Session | Helper output, exit 2 |
+| 2026-12-07 | Story `ST-101` | Draft → Draft, redrafted (nine acceptance criteria, `INV-024`, notes with the STRIDE pass). Not confirmed. Pending write 1 applied. | Session, at the owner's request (prompt #27) | `check`: 70 stories, Draft 70, ready 0, no faults; `export` changed `storyboard/stories.csv` only |
+| 2026-12-07 | Story `ST-105` | Draft → Draft, redrafted: eight acceptance criteria with failure cases, and `Invariants` now includes `INV-021`. The `Notes` write was refused when Excel was opened again, and is pending write 1. | Session, at the owner's request (prompt #28) | Helper output; `export` changed `storyboard/stories.csv` |
+| 2026-12-07 | Sprint `SP-01` | – → Proposed, not approved | Session | §2.3 |
+| 2026-12-07 | Sprint `SP-01` | Proposed → Running, by the owner's instruction. The workbook was not used: `ST-101` stays Draft there. | Owner, prompt #29 | §2.3; issue #21 |
+| 2026-12-07 | Branch `release/SP-01` | – → cut from `main` and pushed | Session, as the owner asked (prompt #29) | `git branch -r` |
+| 2026-12-07 | Story `ST-101` | Built: packages, hooks, CI, invariant tests, ADR-0013 (Proposed). Acceptance tests were written by the building session, not a separate one; the owner said an independent reviewer sits outside the loop. | Session, prompt #29 | Pull request into `release/SP-01`; 32 tests pass; the one command is green |
+| 2026-12-07 | Sprint `SP-01` | Running → Closed. `ST-101` merged into `release/SP-01` (#34) and released into `main` (#35, `2093435`). The one command and CI are green. | Session, by the owner's instruction (prompt #29) | Pull requests #34, #35; CI run on both |
+| 2026-12-07 | Next | `ST-105` is redrafted and still Draft. It needs a named Promoter (Q-07) and ADR-0012 accepted (Q-18) before sprint 2. | – | §2.9 |

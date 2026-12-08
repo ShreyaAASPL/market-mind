@@ -1,4 +1,4 @@
-# ADR-0013 D5 (Proposed). The owner reviews these paths themselves (doc 08 §5, High tier).
+# ADR-0014 D5 (Proposed). The owner reviews these paths themselves (doc 08 §5, High tier).
 # Until a second person exists, the owner owns every path (R-11).
 # Later lines win, so the catch-all comes first.
 

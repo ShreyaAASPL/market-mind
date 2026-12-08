@@ -1,11 +1,13 @@
-# Required checks for pull requests to main. ADR-0013 D3 (Proposed).
-# Today: the docs check only. ST-101 adds tests, lint, type check,
-# the import check and leak tests once Q-14 names the tools.
-# A change to this file is High tier (doc 08 §5).
+# The checks of ST-101 (BL-101). They run the same command as a developer:
+#   uv run python -m pre_commit run --all-files
+# A hook cannot be skipped here (doc 09 E-68). A change to this file is High tier.
+# Actions are pinned to a commit. The gitleaks download is pinned and checksum-checked (E-81).
 name: checks
 
 on:
   pull_request:
+    branches: [main, "release/**"]
+  push:
     branches: [main]
 
 permissions:
@@ -16,16 +18,29 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  docs-check:
-    name: docs-check
+  checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
+          fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
         with:
           python-version: "3.12"
-      - name: Docs check (doc 09 E-93, E-97)
-        run: python .claude/skills/dl-validate/scripts/check_docs.py
+      - name: Install gitleaks
+        env:
+          GITLEAKS_VERSION: "8.30.1"
+        run: |
+          set -euo pipefail
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          base="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          curl -sSfLO "${base}/${archive}"
+          curl -sSfLO "${base}/gitleaks_${GITLEAKS_VERSION}_checksums.txt"
+          grep " ${archive}\$" "gitleaks_${GITLEAKS_VERSION}_checksums.txt" | sha256sum -c -
+          sudo tar -xzf "${archive}" -C /usr/local/bin gitleaks
+      - name: Install the locked dependencies
+        run: uv sync --locked
+      - name: Run every check
+        run: uv run python -m pre_commit run --all-files --show-diff-on-failure

@@ -1,0 +1,16 @@
+[project]
+name = "mm-generation"
+version = "0.0.0"
+description = "The generation package: collectors, ingestion, features, training, scoring and drafting."
+requires-python = ">=3.12"
+dependencies = ["mm-returns"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mm_generation"]
+
+[tool.uv.sources]
+mm-returns = { workspace = true }

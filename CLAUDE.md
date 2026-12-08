@@ -257,3 +257,15 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-07 · #26
 
 > accept adr 0003 and redraft ST-101 propose a story if needed lets finish end to end - we have a independent reviewer outside of the loop so dont worry about AD or acceptance
+
+### 2026-12-07 · #27
+
+> apply
+
+### 2026-12-07 · #28
+
+> fix the story and epic yourself - use operator as the profile for now full permission to run the sprint and begin the acceptance criteria for the next one
+
+### 2026-12-07 · #29
+
+> stop focusing on the workbook we skip that for now finish the sprint

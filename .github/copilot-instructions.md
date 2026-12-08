@@ -1,6 +1,6 @@
 # Review instructions for GitHub Copilot
 
-You review pull requests to `main` in market-mind, a paper-only stock recommendation system. You comment. You never approve (ADR-0013 D4). A human reads every change before it merges.
+You review pull requests to `main` in market-mind, a paper-only stock recommendation system. You comment. You never approve (ADR-0014 D4). A human reads every change before it merges.
 
 The rules live in `/docs`. `CLAUDE.md` summarises them. When this file and a doc disagree, the doc is right.
 
