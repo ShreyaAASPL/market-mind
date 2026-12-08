@@ -1,6 +1,6 @@
 # Open questions and self-review
 
-Last updated: 2026-12-07. Covers docs 01 to 09 and ADR-0001 to 0011.
+Last updated: 2026-12-07. Covers docs 01 to 09 and ADR-0001 to 0012.
 
 ## 1. Decisions the owner needs to make
 
@@ -19,10 +19,11 @@ Last updated: 2026-12-07. Covers docs 01 to 09 and ADR-0001 to 0011.
 | Q-11 | Set the top-N cap, retraining cadence, calibration tolerance and phase budgets. | OQ-014 | Open |
 | Q-12 | Choose cloud provider and region. | OQ-013 | Open |
 | Q-13 | Accept or reject the delivery loop, its risk tiers and the storyboard as tracker. D5 to D8 and D12 are already the owner's decisions; D1 to D4 and D9 to D11 are proposals. | ADR-0010; docs 08, 09 | Open |
-| Q-14 | Name the test runner, linter, formatter, type checker, import checker, secret scan and commit-hook runner, before BL-101 starts. With them, set the size and complexity limits for a unit (T-16). | 09 §1; ADR-0002, 0007; **ADR-0011 proposes the tools and the starting limits** | Open, awaiting the owner |
+| Q-14 | Name the test runner, linter, formatter, type checker, import checker, secret scan and commit-hook runner, before BL-101 starts. With them, set the size and complexity limits for a unit (T-16). | 09 §1; ADR-0002, 0007; **ADR-0011 names the tools and sets the starting limits** | **Done** on 2026-12-07 (prompt 22). The licences are still to be read. |
 | Q-15 | Say whether a real user's words may be published. The storyboard export and the prompt log are both public. | 08 §8; ADR-0010 | Open |
 | Q-16 | Confirm the branch model a session drew from the git ground rules: the prefixes `feature/`, `bugfix/` and `release/`; one release branch per sprint; a sprint's stories merge into it and it merges into `main`; work outside a sprint goes to `main` through its own pull request. The other reading: every branch goes straight to `main`, and a release branch is cut only to batch. | 09 §12.1 | Open |
 | Q-17 | Switch on the code host's settings for `main`: require a pull request, refuse a direct push and a force-push, and allow merge commits only. A session can set them when asked. With one account, the host cannot also require an approving review (C-05). | 09 E-102, E-106, E-109 | **Done** on 2026-12-07, at the owner's request (prompt 18). No review and no check is required yet. |
+| Q-18 | Accept or amend the data schema and the repository layout. Say where the gate commands live, since they sit between generation and evaluation (ADR-0012, open point 1). | ADR-0012; ADR-0002, 0003 | Open |
 
 Other open questions are listed in [01 §5](01-epistemics.md#5-open-questions).
 
@@ -104,7 +105,7 @@ Full texts were not read for any source. Search summaries of the source pages we
 | T-13 | Release (in delivery) | A release is a merge into `main`, the production branch (doc 09 E-105). How it is deployed and how it is numbered are not defined until the deployment pipeline is designed. |
 | T-14 | Review slot | Used to size a sprint. Its weights are a proposal with no measurements behind them. |
 | T-15 | The vault | The owner's word for the secret store of doc 05 §4. No product is chosen (ADR-0007; Q-12). |
-| T-16 | "Small" unit | E-18 asks for small units. The size and complexity limits are lint settings. ADR-0011 D7 proposes starting values; the owner has not set them (Q-14). |
+| T-16 | "Small" unit | E-18 asks for small units. The size and complexity limits are lint settings. ADR-0011 D7 sets starting values, accepted by the owner (prompt 22). They change only by a pull request that names the reason. |
 
 ## 5. Untraced items
 
