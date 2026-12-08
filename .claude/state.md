@@ -152,7 +152,8 @@ A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut wh
 | 0008 | AI at the centre, with human gates | Accepted |
 | 0009 | ML tooling | Proposed |
 | 0010 | Delivery loop, storyboard as tracker, session harness | Proposed |
-| 0011 | Engineering tools (answers Q-14). The branch `dev-nm` also proposes an ADR-0011; the one that merges second renumbers. | Proposed |
+| 0011 | Engineering tools (answers Q-14). The branch `dev-nm` also proposes an ADR-0011; the one that merges second renumbers. | Accepted |
+| 0012 | Data schema and repository layout (Q-18) | Proposed |
 
 Docs 08 (delivery loop) and 09 (engineering conventions) are Proposed under ADR-0010.
 
@@ -165,7 +166,7 @@ Owner decisions that hold a stage shut:
 | Q-11 Caps and phase budgets | Any spend |
 | Q-12 Cloud provider and region | Stage 6 |
 | Q-13 Accept or reject ADR-0010 (stories DL-05, DL-06) | Stage 3 and later. Until then risk tiers are proposals and the owner reviews every change. |
-| Q-14 Name the test runner, linter, formatter, type checker, import checker, secret scan and commit-hook runner. ADR-0011 proposes them. | Stage 4 (ST-101) |
+| Q-14 Name the test runner, linter, formatter, type checker, import checker, secret scan and commit-hook runner. **Done:** ADR-0011, accepted 2026-12-07. | Nothing. Stage 4 still waits for Q-06 and a Ready story. |
 | Q-15 May a real user's words be published | The first commit that would carry them |
 
 An owner decision that holds nothing shut, but leaves a ground rule resting on a session's reading:
