@@ -34,7 +34,7 @@ An ADR is the record of a decision. This file is an index of them. If the two di
 |---|---|---|---|---|
 | Language and layout | Python; three packages: generation, evaluation, shared returns library | Decided | ADR-0002 (Accepted) | |
 | CI | On GitHub; runs tests, lint, the import check and leak tests on every change | Decided | ADR-0007 (Accepted) | Built by ST-101 |
-| Test runner, linter, formatter, type checker, import checker | pytest; Ruff (lint and format); mypy strict; import-linter | Decided | ADR-0011 (Accepted); Q-14 | Doc 09 says what each must do. The linter must hold the size and complexity limits for a unit (E-18). |
+| Test runner, linter, formatter, type checker, import checker | pytest; Ruff (lint and format); mypy strict; import-linter | In use | ADR-0011 (Accepted); built by ST-101 | Doc 09 says what each must do. The linter must hold the size and complexity limits for a unit (E-18). |
 | Commit-hook runner | pre-commit | Decided | ADR-0011 D6; Q-14; doc 09 E-68 | Runs the checks before a commit. Shift left is the owner's rule (prompt #16); the tool is chosen. |
 | Secret and data scan | gitleaks | Decided | ADR-0011 D5; Q-14 | Needed by stage 5. It must also read commit messages and logs (E-75, E-76). |
 | Containers and infrastructure as code | "Everything is defined as code and runs in containers" | Decided | ADR-0007 (Accepted) | Tool names open |
