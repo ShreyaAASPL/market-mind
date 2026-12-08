@@ -223,3 +223,13 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-07 · #19
 
 > how should we start development suggestions only no code
+
+### 2026-12-07 · #20
+
+> Start with the guardrails, not the product. [The owner pasted the eight-step plan from the answer to prompt 19: accept the ADRs the first sprint needs; name the tools in one ADR (Q-14); confirm the branch model (Q-16) and review the threat-boundary table (U-24); confirm ST-101 in Excel; sprint 1 is ST-101 alone; sprint 2 is ST-105 and ST-211; then point-in-time data; then the evaluation harness. Two more suggestions: read the data licence terms now (BL-003); use the second contributor for independence.]
+>
+> start with this - and also at the end show exactly what got created or edited with a path to the file or doc
+
+### 2026-12-07 · #21
+
+> commit and push the tools ADR with an issue and PR
