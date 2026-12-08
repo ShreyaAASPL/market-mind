@@ -114,6 +114,7 @@ flowchart LR
 | [0011](docs/adr/0011-engineering-tools.md) | Engineering tools: pytest, Ruff, mypy, import-linter, gitleaks, pre-commit | Accepted |
 | [0012](docs/adr/0012-data-schema-and-repository-layout.md) | Data schema (five schemas, append-only events) and the repository layout | Proposed |
 | [0013](docs/adr/0013-lock-file-and-one-command.md) | uv lock file, hatchling, the one local command and pinned CI | Proposed |
+| [0014](docs/adr/0014-pr-review-and-merge-protection.md) | Pull request review and merge protection for `main`; Copilot comments, never approves | Proposed |
 
 ## How we work
 

@@ -1,6 +1,6 @@
 # Tool registry
 
-Last checked: 2026-12-07 · Statuses are defined in [SKILL.md](SKILL.md) · ADRs are in [docs/adr](../../../docs/adr/)
+Last checked: 2026-12-08 · Statuses are defined in [SKILL.md](SKILL.md) · ADRs are in [docs/adr](../../../docs/adr/)
 
 An ADR is the record of a decision. This file is an index of them. If the two disagree, the ADR is right; fix this file.
 
@@ -41,6 +41,8 @@ An ADR is the record of a decision. This file is an index of them. If the two di
 | Cloud provider and region | Not chosen | Open | ADR-0007; OQ-013; Q-12 | May be constrained by the regulator (OQ-004) |
 | Secrets | A secret store (the vault) where the system runs; `.env` locally, never committed | Decided, product open | ADR-0007 (Accepted); doc 09 E-75, E-76 | The rule is the owner's (prompt #16): two places only, never displayed. The product is not named (T-15). |
 | Deployment pipeline | Not designed | Open | Story DL-11 | |
+| AI code review on pull requests | GitHub Copilot code review, as a commenter. Approvals off. | Proposed | ADR-0014 D4; Q-20 | Added 2026-12-08 at the owner's request. Instructions in `.github/copilot-instructions.md`. Paid; nothing enabled until accepted. |
+| Merge protection for `main` | A GitHub repository ruleset, kept as `.github/rulesets/main.json`; `CODEOWNERS`; the `checks` workflow | Proposed | ADR-0014 D1 to D3, D5, D6; Q-20 | Added 2026-12-08. The file is the record; the GitHub setting carries it. No merge queue on a personal account (D8; Q-21). High tier. |
 
 ## 3. Product
 
