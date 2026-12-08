@@ -1,6 +1,6 @@
 # ADR-0003 · Storage: PostgreSQL plus content-addressed files
 
-Status: **Proposed** · Date: 2026-12-06 (touched after ADR-0008: artefacts, registry, alert queue)
+Status: **Accepted** (owner, 2026-12-07, prompt #26) · Date: 2026-12-06 (touched after ADR-0008: artefacts, registry, alert queue)
 
 ## Context
 

@@ -1,6 +1,6 @@
 # ADR-0002 · Language: Python
 
-Status: **Proposed** · Date: 2026-12-06
+Status: **Accepted** (owner, 2026-12-07, prompt #24) · Date: 2026-12-06
 
 ## Context
 

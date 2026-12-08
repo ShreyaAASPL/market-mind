@@ -1,6 +1,6 @@
 # Open questions and self-review
 
-Last updated: 2026-12-08. Covers docs 01 to 09 and ADR-0001 to 0011.
+Last updated: 2026-12-08. Covers docs 01 to 09 and ADR-0001 to 0013.
 
 ## 1. Decisions the owner needs to make
 
@@ -11,20 +11,21 @@ Last updated: 2026-12-08. Covers docs 01 to 09 and ADR-0001 to 0011.
 | Q-03 | Confirm `buy` as the only direction in v0. | 04 S-02 | Open |
 | Q-04 | Confirm Risk as two primitives, and INV-005. | ADR-0001 D2, D4 | Open |
 | Q-05 | Confirm the thresholds marked † (audit sample, 95 of 100, 20 readers, 80%, 200 gold items, missed days, 2-day alert disposal). | 03 §4, 06 §1 | Open |
-| Q-06 | Accept or reject each stack ADR. 0004 to 0007 were revised; 0009 is new. | ADR-0002 to 0007, 0009 | Open |
+| Q-06 | Accept or reject each stack ADR. 0004 to 0007 were revised; 0009 is new. | ADR-0002 to 0007, 0009 | **Partly done.** 0002, 0003, 0007 and 0011 accepted 2026-12-07. 0004, 0005, 0006 and 0009 are open. |
 | Q-07 | Name the approver, promoter and disposer for the paper phase. | OQ-005 | Open |
 | Q-08 | Say who the "buyers" are. It decides whether a trained model can be handed over. | OQ-012 | Open |
 | Q-09 | Regulatory posture per market. Blocks any release. | OQ-004 | Open |
 | Q-10 | Accept the AI-central ML-Ops design. | ADR-0008 | **Accepted**, all four readings confirmed |
 | Q-11 | Set the top-N cap, retraining cadence, calibration tolerance and phase budgets. | OQ-014 | Open |
 | Q-12 | Choose cloud provider and region. | OQ-013 | Open |
-| Q-13 | Accept or reject the delivery loop, its risk tiers and the storyboard as tracker. D5 to D8 and D12 are already the owner's decisions; D1 to D4 and D9 to D11 are proposals. | ADR-0010; docs 08, 09 | Open |
-| Q-14 | Name the test runner, linter, formatter, type checker, import checker, secret scan and commit-hook runner, before BL-101 starts. With them, set the size and complexity limits for a unit (T-16). | 09 §1; ADR-0002, 0007 | Open |
+| Q-13 | Accept or reject the delivery loop, its risk tiers and the storyboard as tracker. D5 to D8 and D12 are already the owner's decisions; D1 to D4 and D9 to D11 were proposals. | ADR-0010; docs 08, 09 | **Done** on 2026-12-07 (prompt 24): ADR-0010 accepted. |
+| Q-14 | Name the test runner, linter, formatter, type checker, import checker, secret scan and commit-hook runner, before BL-101 starts. With them, set the size and complexity limits for a unit (T-16). | 09 §1; ADR-0002, 0007; **ADR-0011 names the tools and sets the starting limits** | **Done** on 2026-12-07 (prompt 22). The licences are still to be read. |
 | Q-15 | Say whether a real user's words may be published. The storyboard export and the prompt log are both public. | 08 §8; ADR-0010 | Open |
 | Q-16 | Confirm the branch model a session drew from the git ground rules: the prefixes `feature/`, `bugfix/` and `release/`; one release branch per sprint; a sprint's stories merge into it and it merges into `main`; work outside a sprint goes to `main` through its own pull request. The other reading: every branch goes straight to `main`, and a release branch is cut only to batch. | 09 §12.1 | Open |
 | Q-17 | Switch on the code host's settings for `main`: require a pull request, refuse a direct push and a force-push, and allow merge commits only. A session can set them when asked. With one account, the host cannot also require an approving review (C-05). | 09 E-102, E-106, E-109 | **Done** on 2026-12-07, at the owner's request (prompt 18). No review and no check is required yet. |
-| Q-18 | Accept or reject pull request review and merge protection for `main`, with Copilot as a commenter only. Say whether AI sessions get a machine account, so the owner can approve their pull requests. Without one, required approval must drop to zero. | ADR-0011 D1 to D7 | Open |
-| Q-19 | Say whether to move the repository into an organisation. It would enable merge queue and match prompt #12. | ADR-0011 D8; state.md §2.8 | Open |
+| Q-18 | Accept or amend the data schema and the repository layout. Say where the gate commands live, since they sit between generation and evaluation (ADR-0012, open point 1). | ADR-0012; ADR-0002, 0003 | Open |
+| Q-19 | Accept or reject pull request review and merge protection for `main`, with Copilot as a commenter only. Say whether AI sessions get a machine account, so the owner can approve their pull requests. Without one, required approval must drop to zero. | ADR-0013 D1 to D7 | Open |
+| Q-20 | Say whether to move the repository into an organisation. It would enable merge queue and match prompt #12. | ADR-0013 D8; state.md §2.8 | Open |
 
 Other open questions are listed in [01 §5](01-epistemics.md#5-open-questions).
 
@@ -44,7 +45,7 @@ Full texts were not read for any source. Search summaries of the source pages we
 | U-08 | F-014, F-015: SEBI registration rules | Exact definitions not read; amended in 2024 and 2026. | Read the consolidated texts. |
 | U-09 | F-017: PaRRVA | The "verified-only" date is from press. | Read the circular. |
 | U-10 | F-018: finfluencer circulars | Commentary only. | Read both circulars. |
-| U-11 | F-020, F-035, F-036: data licence terms | Excerpts only. No full licence was read. BSE and US price sources unread. | BL-003. |
+| U-11 | F-020, F-035, F-036: data licence terms | Excerpts only. A first pass on 2026-12-07 read search summaries for SEC EDGAR, NSE and BSE (ADR-0006, "Licence reading"). No full licence was read. No vendor is chosen, so no vendor terms are read. US price sources are unread. | BL-003 stays open. |
 | U-12 | F-022: LLM reference | A cached copy, not the live documentation. No training cutoffs. Pinning of behaviour unknown. | Read the provider's model page at registration. |
 | U-13 | Option tables in ADR-0002 to 0004, 0007, 0009 and 0010 | Judgement from general knowledge, not sourced. | Owner review; challenge freely. |
 | U-14 | F-016: *Lowe v. SEC* | It concerned printed newsletters, not software. | Counsel. |
@@ -82,7 +83,7 @@ Full texts were not read for any source. Search summaries of the source pages we
 | C-17 | INV-027, doc 04 and ADR-0008 speak of three human gates. Doc 05 §1.4 lists four. | Resolved in doc 05: three operating gates (G-1 to G-3) and the owner's gate on the rules (G-4). |
 | C-18 | The storyboard was to stay internal. Its export is now public. | Decided by the owner (ADR-0010, D6). Nothing personal or confidential may be logged. Real users' words wait for Q-15. |
 | C-19 | "Fewest human inputs" against a named person at every guard. | Held deliberately. Routine inputs are reduced; guards are not (doc 08 §9). |
-| C-20 | Doc 09 sets rules for code that does not exist, on stack ADRs that are Proposed. | Open. Doc 09 §2 to §10 and §13 bind only once each ADR is accepted (Q-06). |
+| C-20 | Doc 09 sets rules for code that does not exist, on stack ADRs of which some are still Proposed. | Open. ADR-0002, 0007 and 0011 are accepted. Doc 09 §2 to §10 and §13 bind each rule once the ADR it relies on is accepted (Q-06). |
 | C-21 | A pull request must link an issue (E-108), yet issues are not the tracker (ADR-0010). | Held deliberately. The issue carries the link. The workbook stays the record (E-82). |
 | C-22 | `main` is protected by rule (E-106), yet every commit through prompt 14 was made directly on `main`. | Resolved for later changes. The history stays as it is. Every later change goes through a pull request, and the host has required one since 2026-12-07 (Q-17). |
 | C-23 | Convention over configuration (E-07) against values that must be registered, never fixed in code (E-73). | Held deliberately. A convention fixes how code is laid out and run. A threshold, limit or cap stays a rule version with a named author. |
@@ -106,7 +107,7 @@ Full texts were not read for any source. Search summaries of the source pages we
 | T-13 | Release (in delivery) | A release is a merge into `main`, the production branch (doc 09 E-105). How it is deployed and how it is numbered are not defined until the deployment pipeline is designed. |
 | T-14 | Review slot | Used to size a sprint. Its weights are a proposal with no measurements behind them. |
 | T-15 | The vault | The owner's word for the secret store of doc 05 §4. No product is chosen (ADR-0007; Q-12). |
-| T-16 | "Small" unit | E-18 asks for small units. The size and complexity limits are lint settings and are not valued (Q-14). |
+| T-16 | "Small" unit | E-18 asks for small units. The size and complexity limits are lint settings. ADR-0011 D7 sets starting values, accepted by the owner (prompt 22). They change only by a pull request that names the reason. |
 
 ## 5. Untraced items
 

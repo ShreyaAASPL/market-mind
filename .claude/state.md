@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-12-07 · after prompt #19
+Last updated: 2026-12-07 · after prompt #21
 
 This file says **where things stand**. [memory.md](memory.md) says what things are and where they live. The rules for moving between states are in §1. The current state is in §2. What moved, and when, is in §3.
 
@@ -102,7 +102,7 @@ Later work on a built component shows in the story's status. The component does 
 |---|---|---|---|
 | 1 | Intake | **Enabled** | Started by the owner (prompt #8). Intake holds user voices only (prompt #13). No story is confirmed yet. One record waits for the owner (`IN-010`). |
 | 2 | Backlog | Not enabled | Its preconditions hold, but the owner has started stage 1 only. Epics and dependencies were drafted with the storyboard. `Owner rank` and `Size` are empty. |
-| 3 | Sprint | Not enabled | No story is Ready. ADR-0010 is Proposed (Q-13; DL-06). Epic order is undecided (DL-07). The owner means to begin sprints (prompt #15) and set the ground rules first (prompt #16). Prompt #17 asked how to plan `EP-02` if `EP-00` and `EP-01` were done; the answer was given in the session as a plan on that assumption. No sprint was proposed or recorded, and no status moved. |
+| 3 | Sprint | Not enabled | No story is Ready. ADR-0010 is Accepted (2026-12-07). Epic order is undecided (DL-07). The owner means to begin sprints (prompt #15) and set the ground rules first (prompt #16). Prompt #17 asked how to plan `EP-02` if `EP-00` and `EP-01` were done; the answer was given in the session as a plan on that assumption. No sprint was proposed or recorded, and no status moved. |
 | 4 | Code | Not enabled | Documentation phase. The stack ADRs are Proposed (Q-06). Tools are not named (Q-14). No repository skeleton or CI (ST-101). The ground rules for code are set (doc 09 §1.1). |
 | 5 | Validate | Not enabled | No CI. One check is built and runs by hand: the docs check. |
 | 6 | Ship | Not enabled | Hosting is Proposed; provider and region are open (Q-12). No deployment pipeline (DL-11). |
@@ -143,17 +143,19 @@ A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut wh
 | ADR | Subject | Status |
 |---|---|---|
 | 0001 | Review outcomes for docs 01 and 02 | Accepted |
-| 0002 | Language: Python | Proposed |
-| 0003 | Storage: PostgreSQL | Proposed |
+| 0002 | Language: Python | Accepted |
+| 0003 | Storage: PostgreSQL | Accepted |
 | 0004 | Orchestration | Proposed |
 | 0005 | Model provider | Proposed |
 | 0006 | Data sources | Proposed |
-| 0007 | Hosting | Proposed |
+| 0007 | Hosting | Accepted |
 | 0008 | AI at the centre, with human gates | Accepted |
 | 0009 | ML tooling | Proposed |
-| 0010 | Delivery loop, storyboard as tracker, session harness | Proposed |
+| 0010 | Delivery loop, storyboard as tracker, session harness | Accepted |
+| 0011 | Engineering tools (answers Q-14). The branch `dev-nm` also proposes an ADR-0011; the one that merges second renumbers. | Accepted |
+| 0012 | Data schema and repository layout (Q-18) | Proposed |
 
-Docs 08 (delivery loop) and 09 (engineering conventions) are Proposed under ADR-0010.
+Docs 08 (delivery loop) and 09 (engineering conventions) are Accepted under ADR-0010.
 
 Owner decisions that hold a stage shut:
 
@@ -163,8 +165,8 @@ Owner decisions that hold a stage shut:
 | Q-07 Name the approver, promoter and disposer | High-tier stories that pass a product gate |
 | Q-11 Caps and phase budgets | Any spend |
 | Q-12 Cloud provider and region | Stage 6 |
-| Q-13 Accept or reject ADR-0010 (stories DL-05, DL-06) | Stage 3 and later. Until then risk tiers are proposals and the owner reviews every change. |
-| Q-14 Name the test runner, linter, formatter, type checker, import checker, secret scan and commit-hook runner | Stage 4 (ST-101) |
+| Q-13 Accept or reject ADR-0010 (stories DL-05, DL-06): **done**, accepted 2026-12-07. The stories `DL-05` and `DL-06` are still Draft in the workbook and wait for the owner to confirm them. | Nothing |
+| Q-14 Name the test runner, linter, formatter, type checker, import checker, secret scan and commit-hook runner. **Done:** ADR-0011, accepted 2026-12-07. | Nothing. Stage 4 still waits for Q-06 and a Ready story. |
 | Q-15 May a real user's words be published | The first commit that would carry them |
 
 An owner decision that holds nothing shut, but leaves a ground rule resting on a session's reading:
@@ -218,11 +220,9 @@ One person holds every role today (risk R-11, flag X-01).
 
 Writes that could not be made because the workbook was open in Excel. Apply them first, in order, when it is closed. Remove a row once it is applied.
 
-None.
-
 | # | Since | What | How |
 |---|---|---|---|
-| – | – | – | – |
+| 1 | 2026-12-07 | Redraft `ST-101` (Draft; not confirmed) for ADR-0011, ADR-0012 and the widened BL-101. Acceptance criteria, one per line: (1) Given an empty change, when CI runs, then it is green. (2) Given a failing test, then CI is red. (3) Given evaluation code that imports generation code, or generation code that imports evaluation code other than the returns library, then CI is red. (4) Given a lint fault, a format fault or a type error, then CI is red. (5) Given a planted secret in a staged change, then the commit hook refuses it and CI is red. (6) Given a function over the size or complexity limits of ADR-0011 D7, then lint fails. (7) Given one command run on a developer machine, then it runs the same checks as CI. (8) Given a hook that was skipped, then CI still fails on the same fault. (9) Given the repository, then it holds three packages: generation, evaluation and the shared returns library, in the layout of ADR-0012. Also `Invariants` = `INV-024`; `Notes` = "Crosses TB-7. STRIDE pass: tampering (a skipped hook is caught by CI), information disclosure (secret scan), elevation (no check is weakened to pass, E-62). ADR-0002, 0007 and 0011 are Accepted. One story: its checks share one skeleton." The story still needs the owner's confirmation. No new story is needed. | `-Action set -Sheet Stories -Id ST-101 -Column <header> -Value <text>` for each of the three columns, then `-Action check` and `-Action export` |
 
 `.claude/pending/` still holds a superseded spec from before prompt #13. It is git-ignored and safe to delete. Its script refuses to run on the migrated workbook. Do not replay it. A session was refused permission to delete the folder; the owner can remove it.
 
@@ -256,7 +256,7 @@ The code host, read on 2026-12-07 with `gh`. The settings for `main` were switch
 
 | # | Gap | Covered by |
 |---|---|---|
-| 1 | ADR-0010 is Proposed. The loop, the risk tiers, the tracker and doc 09 rest on it. OQ-006 in doc 01 stays open until it is accepted. | Q-13; DL-05, DL-06 |
+| 1 | ADR-0010 is Accepted. `DL-05` and `DL-06` still show Draft in the workbook. The review-slot weights are unmeasured (T-14). | DL-05, DL-06 are the owner's to confirm |
 | 2 | Review-slot weights are a proposal with no measurements behind them | Q-13; T-14 |
 | 3 | Guards T5 to T8 are held by skills, not by code | ST-101, DL-09, DL-10 |
 | 4 | No rule of doc 09 has an automated check except E-93 and E-97 (the docs check). The tools are not named. That includes every rule that carries a ground rule. | Q-14; ST-101; flags X-12, X-14 |
@@ -273,8 +273,8 @@ The code host, read on 2026-12-07 with `gh`. The settings for `main` were switch
 | 15 | The size and complexity limits for a "small" unit, the hook runner and the vault product are not chosen | Q-14; T-15, T-16 |
 | 16 | The pull request template is outside the docs check. Nothing tests the IDs and section names it cites. | Keep it in step with doc 09 by hand. A proposed extension of the check; High tier. |
 | 17 | `EP-00` cannot be finished before `EP-02` starts. `DL-09` depends on `ST-101`, and `DL-10` to `DL-12` follow it. | Plan `EP-02` once `DL-01` to `DL-08` are Done. Found while answering prompt #17. |
-| 18 | `ST-101` was drafted before the ground rules. Its acceptance criteria name tests, lint, types and the import check. They do not name the format check, the secret scan, the one local command, the commit hook or the size limits (E-12, E-18, E-68, E-75). | Widen BL-101 in doc 06 first, or add a backlog item beside it. The owner decides. Then the story is redrafted before it is confirmed. |
-| 19 | Three decisions that `EP-02` needs have no story: the tool names (Q-14), the named Promoter for the gate of `ST-105` (Q-07), and whether `ST-211`, a P2 item, may be built in P1. | The owner; an ADR through tool-picker for Q-14 |
+| 18 | `ST-101` was drafted before the ground rules. Its acceptance criteria name tests, lint, types and the import check. They do not name the format check, the secret scan, the one local command, the commit hook or the size limits (E-12, E-18, E-68, E-75). | BL-101 in doc 06 was widened on 2026-12-07 to name the format check, the secret scan, the hook and the one local command (ADR-0011). **Still to do:** redraft `ST-101` in the workbook to match, then the owner confirms it. The size limits are in ADR-0011 D7. |
+| 19 | Decisions that `EP-02` needs have no story: the named Promoter for the gate of `ST-105` (Q-07), and whether `ST-211`, a P2 item, may be built in P1. The tool names (Q-14) were settled by ADR-0011. | The owner |
 | 20 | The branch `dev-nm` and `main` use the same numbers for different things: Q-16, Q-17 and prompts #15 onward. The branch also proposes rebase merges and a linear history, which E-109 rules out. | Issue #3. The branch that merges later renumbers. The merge method is the owner's ground rule. |
 | 21 | A session on `dev-nm` logs its user's prompts in the CLAUDE.md prompt log and records them as the owner's requests. The docs name one owner. | The owner says who may steer a session and whose prompts the log holds |
 | 22 | Pull request #4 was merged with no review on record. A High-tier change asks for an independent session's review and the owner's own reading (doc 08 §5). | The owner asked for the merge (prompt #18). The owner can still read #4 and ask for a fix on a `bugfix/` branch. |
@@ -334,3 +334,7 @@ Append only. Newest last. One line per move, with who made it and the evidence.
 | 2026-12-07 | The ground-rules change (prompts #16 to #19) | Uncommitted on `main` → issue #2, branch `feature/2-ground-rules`, pull request #4, merged into `main` with a merge commit | Session, at the owner's request (prompt #18). No review is on record. | Pull request #4 |
 | 2026-12-07 | Branch `dev-nm` | No issue and no pull request → issue #3 and a draft pull request. Not renamed. | Session, at the owner's request (prompt #18) | Issue #3 |
 | 2026-12-07 | How to start development (prompt #19) | Asked → answered in the session, as suggestions only. Nothing changed. | Session | memory.md §2.1 |
+| 2026-12-07 | ADR-0002, ADR-0007, ADR-0010; docs 08 and 09 | Proposed → Accepted | Owner, prompt #24. Recorded by a session. | The ADR status lines; README |
+| 2026-12-07 | Doc 01, OQ-006 | Partly answered → language and PM tool answered. Cloud still open. | Session, as ADR-0010 provides | `docs/01-epistemics.md` |
+| 2026-12-07 | ADR-0003 | Proposed → Accepted | Owner, prompt #26. Recorded by a session. | `docs/adr/0003-storage-postgresql.md` |
+| 2026-12-07 | Story `ST-101` redraft | Asked (prompt #26) → refused by the helper: the workbook was open in Excel. Nothing was changed. The redraft is recorded as pending write 1 in §2.7. | Session | Helper output, exit 2 |

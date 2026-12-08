@@ -1,4 +1,4 @@
-# Required checks for pull requests to main. ADR-0011 D3 (Proposed).
+# Required checks for pull requests to main. ADR-0013 D3 (Proposed).
 # Today: the docs check only. ST-101 adds tests, lint, type check,
 # the import check and leak tests once Q-14 names the tools.
 # A change to this file is High tier (doc 08 §5).

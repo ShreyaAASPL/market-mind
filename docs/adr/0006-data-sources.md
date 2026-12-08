@@ -115,3 +115,19 @@ Rows that fail H-1 to H-3 are stored with a bias flag and excluded from validati
 - LLM judgement features have little usable history, so early models lean on price and fundamental features (A-011).
 - Showing exchange prices to users may need its own licence. S-11 must check before display.
 - Raw licensed data is never committed to the repository or redistributed.
+
+## Licence reading, first pass (BL-003)
+
+Read on 2026-12-07 by a session through web search. **Each row is a search summary of the page named. The full text was not read at the source (E-92).** No vendor is named, so no vendor licence is read. BL-003 stays open.
+
+| Source | What the summary says | Fit with H-7 and RB-6 | Page |
+|---|---|---|---|
+| SEC EDGAR (US filings, XBRL) | Up to 10 requests a second per user, whatever the number of machines. Every request declares a user agent with a company name and a contact address. Excess traffic can be limited or blocked. The limit may change. | Fair access, not a licence. Public filings. The collector (BL-108) must stay under the limit and declare itself. | [Accessing EDGAR data](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data); [Developer resources](https://www.sec.gov/about/developer-resources) |
+| NSE (India) | Market data belongs to the exchange. Use, sharing and redistribution fall under its Data Sharing and Usage Policy. Historical order and trade data comes under a signed undertaking for internal use only, and bars use on simulation platforms. Derived data shared outside needs a separate agreement and fees. Terms may change on notice. | **Unresolved.** "Internal use" may cover training. Whether a trained model counts as derived data, and whether it can be handed to a buyer, is not answered. A "simulation platform" bar needs reading against paper trading. | [NSE data policy](https://www.nseindia.com/market-data/nse-data-policy); [Data Sharing and Usage Policy](https://nsearchives.nseindia.com/web/sites/default/files/inline-files/NSE_Data_Sharing%26Usage_Policy.pdf) |
+| BSE (India) | Announcements are not verified by the exchange, and the user carries the risk. Commercial access is a paid datafeed. For international customers the licensor is Deutsche Börse, under a signed agreement. No page found says whether announcements may be reused commercially. | **Unresolved.** Reuse terms are not found. The exchange's data team would have to be asked. | [BSE market data products](https://www.bseindia.com/market_data_products.html); [Information products pricing](https://mock.bseindia.com/downloads1/Information_Products_Pricing_Sheet.pdf) |
+
+What follows for the decision:
+
+- A collector for US filings can be built under the fair-access limits. It needs no licence, but it must still pass admission (C-18).
+- **No Indian exchange data is pulled or used for training** until the owner has the signed terms and has read them against model training and transfer (RB-6; OQ-012).
+- The training and transfer questions need an answer in writing from each licensor. A session cannot settle them from public pages.

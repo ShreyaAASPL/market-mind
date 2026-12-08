@@ -1,6 +1,6 @@
 # 08 · Delivery loop: how work flows
 
-Status: Proposed under [ADR-0010](adr/0010-delivery-loop-and-storyboard.md) · Last updated: 2026-12-07 · Depends on: [01](01-epistemics.md)–[07](07-traceability.md)
+Status: Accepted under [ADR-0010](adr/0010-delivery-loop-and-storyboard.md) · Last updated: 2026-12-07 · Depends on: [01](01-epistemics.md)–[07](07-traceability.md)
 
 Docs 01 to 07 say what we build. This doc says how a user's need becomes running software.
 
@@ -188,8 +188,8 @@ Human inputs on High-tier changes are not a cost to drive down. A lighter review
 
 | Point | State |
 |---|---|
-| ADR-0010 | Proposed. Stages 3 to 7 wait for it. |
-| Risk tiers and review-slot weights | Proposals |
+| ADR-0010 | Accepted 2026-12-07 (Q-13). Stages 3 to 7 still wait on their own preconditions. |
+| Risk tiers and review-slot weights | The tiers were accepted with ADR-0010. The slot weights are unmeasured estimates (T-14). |
 | Guards on the moves into and out of coding and review | Held by the skills until CI exists (BL-101) |
 | The deployment pipeline and the release record | Not designed |
 | The branch model of doc 09 §12.1 | The owner's rules are decided. The names, bases and targets are proposals (Q-16). |

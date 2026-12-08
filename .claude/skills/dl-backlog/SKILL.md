@@ -65,7 +65,7 @@ Size by how much a person must review, not by lines of code. That is the scarce 
 
 ## Keeping doc 06 and the workbook in step
 
-Doc 06 §2 defines each backlog item. The workbook tracks the state of its story. ADR-0010 proposes that split; the owner has not accepted it yet (DL-05).
+Doc 06 §2 defines each backlog item. The workbook tracks the state of its story. ADR-0010 decides that split; the owner accepted it on 2026-12-07 (DL-05).
 
 - A new or changed backlog item in doc 06 means a new or redrafted story here.
 - A story here never changes doc 06 by itself.

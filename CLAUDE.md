@@ -102,7 +102,7 @@ Set by the owner on 2026-12-07 (prompt #16). They bind every session and every c
 
 ## Delivery loop (from docs/08-delivery-loop.md)
 
-The loop is defined in doc 08 and proposed by ADR-0010, which the owner has not accepted yet. The skills in `.claude/` carry it out. Where a skill conflicts with a doc, the doc wins.
+The loop is defined in doc 08 and decided by ADR-0010, which the owner accepted on 2026-12-07. The skills in `.claude/` carry it out. Where a skill conflicts with a doc, the doc wins.
 
 - Start from the `delivery-loop` skill. It routes to one skill per stage: `dl-intake`, `dl-backlog`, `dl-sprint`, `dl-code`, `dl-validate`, `dl-ship`, `dl-observe`.
 - Read `.claude/state.md` (where things stand) and `.claude/memory.md` (what things are and where they live) at the start of a session. Leave `state.md` true at the end.
@@ -223,3 +223,37 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-07 · #19
 
 > how should we start development suggestions only no code
+
+### 2026-12-07 · #20
+
+> Start with the guardrails, not the product. [The owner pasted the eight-step plan from the answer to prompt 19: accept the ADRs the first sprint needs; name the tools in one ADR (Q-14); confirm the branch model (Q-16) and review the threat-boundary table (U-24); confirm ST-101 in Excel; sprint 1 is ST-101 alone; sprint 2 is ST-105 and ST-211; then point-in-time data; then the evaluation harness. Two more suggestions: read the data licence terms now (BL-003); use the second contributor for independence.]
+>
+> start with this - and also at the end show exactly what got created or edited with a path to the file or doc
+
+### 2026-12-07 · #21
+
+> commit and push the tools ADR with an issue and PR
+
+### 2026-12-07 · #22
+
+> accept adr - 011 and then the schema please
+>
+> and dir structure too
+
+### 2026-12-07 · #23
+
+> [The owner pasted the eight-step plan from the answer to prompt 19 a second time, with the two extra suggestions.]
+>
+> finish all this without stopping and merge to main - then report back what is done
+
+### 2026-12-07 · #24
+
+> accept adrs 0002, 0007 and 0010
+
+### 2026-12-07 · #25
+
+> commit, push, PR and merge
+
+### 2026-12-07 · #26
+
+> accept adr 0003 and redraft ST-101 propose a story if needed lets finish end to end - we have a independent reviewer outside of the loop so dont worry about AD or acceptance

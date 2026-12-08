@@ -120,7 +120,7 @@ Every component has a backlog item.
 | X-08 | A-005, A-006, A-008 | Their refutation depends on buyers and time, not on a test. BL-411 only reviews them. | Raise with buyers early (OQ-012). |
 | X-09 | SC-7 and RB-5 | Nothing checks them until P5. | Accepted; there is no surface before then. |
 | X-10 | Top-N cap, retraining cadence, calibration tolerance | Named in rules and criteria but not valued (OQ-014). | Owner sets them in BL-005 and the first risk policy. |
-| X-11 | Delivery-loop stories (DL-01 to DL-12) | They are in the storyboard only. They trace to ADR-0010, which is Proposed, and to no invariant, component or backlog item. | Owner accepts or rejects ADR-0010 (Q-13). |
+| X-11 | Delivery-loop stories (DL-01 to DL-12) | They are in the storyboard only. They trace to ADR-0010, which is Accepted, and to no invariant, component or backlog item. | Done: ADR-0010 accepted 2026-12-07 (Q-13). |
 | X-12 | Rules of doc 09 | Each names the check that guards it. No check is built, so every rule rests on review. | Build the checks with BL-101. Then list rule against check here. |
 | X-13 | E-17, E-39, E-97 | Adopted engineering practice. They trace to no invariant or ADR. | Accepted; marked "–" in doc 09. |
 | X-14 | Doc 09 rules marked "Owner"; the trust boundaries TB-1 to TB-7 | The rules carry the owner's ground rules (ADR-0010 D12) and trace to no invariant. The boundaries are a session's reading of doc 05 §4 that nobody has reviewed. Two rules are enforced by the code host (E-106, E-109), switched on 2026-12-07 (Q-17). The other rules are held by review. | Owner confirms the branch model (Q-16). The boundaries are reviewed (U-24). The other checks come with BL-101. |
@@ -135,7 +135,7 @@ Docs 08 and 09 add no invariant, primitive or component. They trace as follows.
 | Doc 08 §7, deploying is not deciding | G-1 to G-4 (doc 05 §1.4); RB-1 |
 | Product stories (`ST-nnn`) | One backlog item each, with the same number (doc 06 §2) |
 | Delivery-loop stories (`DL-nn`) | ADR-0010 only (X-11) |
-| ADR-0011, pull request review and merge protection | Doc 08 §5 and §6, enforced by GitHub; INV-027 (Copilot holds no gate). Pending Q-18. |
+| ADR-0013, pull request review and merge protection | Doc 08 §5 and §6, enforced by GitHub; INV-027 (Copilot holds no gate). Pending Q-19. |
 | Intake records (`IN-nnn`) | The docs each record names as its basis. They are assumptions (A-001, A-008). |
 | Doc 09 rules E-01 to E-114 | The source in each rule's "From" column: an invariant, a boundary rule, an ADR, a doc section, or one of the owner's ground rules (doc 09 §1.1; ADR-0010 D12) |
 | Trust boundaries (`TB-n`) | The roles and the access diagram of doc 05 §4 (X-14) |

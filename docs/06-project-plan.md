@@ -48,7 +48,7 @@ Each row is one backlog item. It is mirrored by one story in the storyboard with
 
 | ID | Title | Description | Acceptance check | Deps |
 |---|---|---|---|---|
-| BL-101 | Repository skeleton and CI | Three packages, tests, lint, type check, import check. | CI is green on an empty change and red on a failing test or a forbidden import. | BL-001 |
+| BL-101 | Repository skeleton and CI | Three packages, tests, lint and format, type check, import check, secret scan, a commit hook and one local command that runs the same checks as CI (ADR-0011). | CI is green on an empty change and red on a failing test, a forbidden import, a planted secret, a lint fault or a type error. | BL-001 |
 | BL-102 | Observation and Source Document schema | Tables with `event_at`, `knowable_at`, class, bias flag; insert-only. | A test that updates or deletes an observation is refused by the database. | BL-101 |
 | BL-103 | Issuer and Instrument ID map | Internal IDs; tickers with validity dates. | A reused ticker resolves to two instruments on two dates. | BL-102 |
 | BL-104 | `as_of` reads and leak test | Every read takes `as_of`. | A test inserts a later-knowable fact; an earlier `as_of` read excludes it; CI fails if it leaks. | BL-102 |

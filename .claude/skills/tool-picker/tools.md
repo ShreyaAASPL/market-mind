@@ -10,18 +10,18 @@ An ADR is the record of a decision. This file is an index of them. If the two di
 |---|---|---|---|---|
 | Prompt log | `CLAUDE.md`, section "Prompt log" | Decided | Owner, prompt #1 | Every prompt, word for word |
 | Decision record | ADRs in `docs/adr/` | Decided | Kickoff; CONTRIBUTING.md | Docs 01 and 02 change only through one |
-| Intake, epics, stories | Excel workbook `storyboard.xlsx`. The file is never committed. | Decided | Owner, prompt #8; ADR-0010 D5 (Proposed) | Doc 08 §8. OQ-006 closes when ADR-0010 is accepted. Story DL-05. |
-| Storyboard in git | CSV export in `storyboard/`, one file per sheet | Decided | Owner, prompt #14; ADR-0010 D6 (Proposed) | Public. Generated; never edited by hand. |
-| Workbook access and export | `storyboard.ps1`, through Excel on Windows | In use | ADR-0010 D5 (Proposed); story DL-03 | Enforces the story state machine. A change to it is High tier. |
-| Coding and drafting | Claude Code sessions, guided by the skills and rules in `.claude/` | In use | Owner, prompts #7, #9 and #14; ADR-0010 D8 (Proposed) | One person starts each session |
-| Engineering rules | Doc 09; summaries in `.claude/rules/`, loaded by file path | In use | Owner, prompt #14; ADR-0010 D11 (Proposed) | The doc outranks the summaries |
+| Intake, epics, stories | Excel workbook `storyboard.xlsx`. The file is never committed. | Decided | Owner, prompt #8; ADR-0010 D5 (Accepted) | Doc 08 §8. OQ-006 answered for the tracker by ADR-0010 (Accepted). Story DL-05. |
+| Storyboard in git | CSV export in `storyboard/`, one file per sheet | Decided | Owner, prompt #14; ADR-0010 D6 (Accepted) | Public. Generated; never edited by hand. |
+| Workbook access and export | `storyboard.ps1`, through Excel on Windows | In use | ADR-0010 D5 (Accepted); story DL-03 | Enforces the story state machine. A change to it is High tier. |
+| Coding and drafting | Claude Code sessions, guided by the skills and rules in `.claude/` | In use | Owner, prompts #7, #9 and #14; ADR-0010 D8 (Accepted) | One person starts each session |
+| Engineering rules | Doc 09; summaries in `.claude/rules/`, loaded by file path | In use | Owner, prompt #14; ADR-0010 D11 (Accepted) | The doc outranks the summaries |
 | Docs check | `check_docs.py`, Python standard library | In use | Owner, prompt #14; doc 09 E-93, E-97 | IDs, links, section references, registers, the export. Read-only. |
 | Current state | `.claude/state.md` | In use | Owner, prompt #9 | |
 | Object map and memory | `.claude/memory.md` | In use | Owner, prompt #9 | |
 | Sprint record | `.claude/state.md` §2.3 | In use, interim | Story DL-08 | Until a Sprints sheet exists |
 | Loop orchestration | None. A person starts each session; the skills and state.md carry the flow. | Open | Doc 08 §1; story DL-06 | No scheduler, no unattended agent |
 | Version control | git | Decided | Owner, prompt #1 | |
-| Code host | GitHub, one public repository | Decided | Owner, prompts #1, #2, #12 | ADR-0007 would also keep issues and CI there (Proposed) |
+| Code host | GitHub, one public repository | Decided | Owner, prompts #1, #2, #12 | ADR-0007 (Accepted) keeps CI there; issues carry links only (E-108) |
 | Branch model | `main` is production and protected; `feature/`, `bugfix/` and `release/` branches; a pull request for every pushed branch; merge commits only | Decided | Owner, prompt #16; ADR-0010 D12; doc 09 §12 | The names, bases and targets are a proposal (Q-16) |
 | Protection of `main` | GitHub branch protection and merge settings | In use | Owner, prompts #16 and #18; doc 09 E-106, E-109 | Switched on 2026-12-07 at the owner's request (Q-17). State.md §2.8 holds what is set. |
 | Link from a change to its reason | A GitHub issue, linked by every pull request | Decided | Owner, prompt #16; doc 09 E-108 | A carrier. The storyboard stays the record. |
@@ -32,23 +32,23 @@ An ADR is the record of a decision. This file is an index of them. If the two di
 
 | Process | Tool | Status | Record | Notes |
 |---|---|---|---|---|
-| Language and layout | Python; three packages: generation, evaluation, shared returns library | Proposed | ADR-0002 | |
-| CI | On GitHub; runs tests, lint, the import check and leak tests on every change | Proposed | ADR-0007 | Built by ST-101 |
-| Test runner, linter, formatter, type checker, import checker | Not named | Open | Q-14; ADR-0002, ADR-0007 | Doc 09 says what each must do. Name them in an ADR before ST-101 starts. The linter must hold the size and complexity limits for a unit (E-18). |
-| Commit-hook runner | Not named | Open | Q-14; doc 09 E-68 | Runs the checks before a commit. Shift left is the owner's rule (prompt #16); the tool is not chosen. |
-| Secret and data scan | Not named | Open | Q-14 | Needed by stage 5. It must also read commit messages and logs (E-75, E-76). |
-| Containers and infrastructure as code | "Everything is defined as code and runs in containers" | Proposed | ADR-0007 | Tool names open |
+| Language and layout | Python; three packages: generation, evaluation, shared returns library | Decided | ADR-0002 (Accepted) | |
+| CI | On GitHub; runs tests, lint, the import check and leak tests on every change | Decided | ADR-0007 (Accepted) | Built by ST-101 |
+| Test runner, linter, formatter, type checker, import checker | pytest; Ruff (lint and format); mypy strict; import-linter | Decided | ADR-0011 (Accepted); Q-14 | Doc 09 says what each must do. The linter must hold the size and complexity limits for a unit (E-18). |
+| Commit-hook runner | pre-commit | Decided | ADR-0011 D6; Q-14; doc 09 E-68 | Runs the checks before a commit. Shift left is the owner's rule (prompt #16); the tool is chosen. |
+| Secret and data scan | gitleaks | Decided | ADR-0011 D5; Q-14 | Needed by stage 5. It must also read commit messages and logs (E-75, E-76). |
+| Containers and infrastructure as code | "Everything is defined as code and runs in containers" | Decided | ADR-0007 (Accepted) | Tool names open |
 | Cloud provider and region | Not chosen | Open | ADR-0007; OQ-013; Q-12 | May be constrained by the regulator (OQ-004) |
-| Secrets | A secret store (the vault) where the system runs; `.env` locally, never committed | Proposed | ADR-0007; doc 09 E-75, E-76 | The rule is the owner's (prompt #16): two places only, never displayed. The product is not named (T-15). |
+| Secrets | A secret store (the vault) where the system runs; `.env` locally, never committed | Decided, product open | ADR-0007 (Accepted); doc 09 E-75, E-76 | The rule is the owner's (prompt #16): two places only, never displayed. The product is not named (T-15). |
 | Deployment pipeline | Not designed | Open | Story DL-11 | |
-| AI code review on pull requests | GitHub Copilot code review, as a commenter. Approvals off. | Proposed | ADR-0011 D4; Q-18 | Added 2026-12-08 at the owner's request. Instructions in `.github/copilot-instructions.md`. Paid; nothing enabled until accepted. |
-| Merge protection for `main` | A GitHub repository ruleset, kept as `.github/rulesets/main.json`; `CODEOWNERS`; the `checks` workflow | Proposed | ADR-0011 D1 to D3, D5, D6; Q-18 | Added 2026-12-08. The file is the record; the GitHub setting carries it. No merge queue on a personal account (D8; Q-19). High tier. |
+| AI code review on pull requests | GitHub Copilot code review, as a commenter. Approvals off. | Proposed | ADR-0013 D4; Q-19 | Added 2026-12-08 at the owner's request. Instructions in `.github/copilot-instructions.md`. Paid; nothing enabled until accepted. |
+| Merge protection for `main` | A GitHub repository ruleset, kept as `.github/rulesets/main.json`; `CODEOWNERS`; the `checks` workflow | Proposed | ADR-0013 D1 to D3, D5, D6; Q-19 | Added 2026-12-08. The file is the record; the GitHub setting carries it. No merge queue on a personal account (D8; Q-20). High tier. |
 
 ## 3. Product
 
 | Process | Tool | Status | Record | Notes |
 |---|---|---|---|---|
-| Storage | PostgreSQL; documents and model artefacts as objects named by content hash | Proposed | ADR-0003 | |
+| Storage | PostgreSQL; documents and model artefacts as objects named by content hash | Decided | ADR-0003 (Accepted) | |
 | Pipeline orchestration | One workflow orchestrator with date-partitioned runs | Proposed | ADR-0004 | Candidate open. ADR-0004 gives Dagster, Airflow and Prefect as examples and picks by a short trial against three needs. |
 | LLM calls | Claude, `claude-opus-5-5`, official SDK, behind one internal interface | Proposed | ADR-0005 | No sign-up or spend until accepted |
 | Data sources | Licensed point-in-time history plus forward collection | Proposed | ADR-0006 | Vendors open. Licence terms first (ST-003), then the admission test (ST-004). |

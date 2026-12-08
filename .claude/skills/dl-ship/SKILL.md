@@ -39,7 +39,7 @@ These are for deploying to where pipelines run. The git rules above hold today.
 | # | Precondition | Today |
 |---|---|---|
 | 1 | The story is `Done` in stage 5 | No story is |
-| 2 | Hosting is decided: ADR-0007 Accepted, provider and region chosen (Q-12) | Proposed; open |
+| 2 | Hosting is decided: ADR-0007 Accepted, provider and region chosen (Q-12) | ADR-0007 Accepted on 2026-12-07; provider and region open (Q-12) |
 | 3 | A deployment pipeline exists (DL-11) | Not built |
 | 4 | Budgets and cost caps are set (ST-005) | Open |
 

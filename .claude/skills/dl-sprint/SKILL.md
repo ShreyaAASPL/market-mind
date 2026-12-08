@@ -16,7 +16,7 @@ Check state.md §2.1. Stop and report if any of these is not met.
 | # | Precondition | Why |
 |---|---|---|
 | 1 | At least one story is Ready (the owner confirmed it) | An unconfirmed story is our guess at the need |
-| 2 | The delivery loop is decided: ADR-0010 is Accepted (Q-13; DL-06) | Until then the review rules by tier in doc 08 §5 are proposals |
+| 2 | The delivery loop is decided: ADR-0010 is Accepted (Q-13; DL-06) | Holds since 2026-12-07 (Q-13) |
 | 3 | Epics are ranked by the owner (DL-07) | Otherwise the session is choosing priorities |
 | 4 | For a story that needs code: stage 4 is enabled | See [dl-code](../dl-code/SKILL.md) |
 
