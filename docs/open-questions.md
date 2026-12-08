@@ -1,6 +1,6 @@
 # Open questions and self-review
 
-Last updated: 2026-12-07. Covers docs 01 to 09 and ADR-0001 to 0013.
+Last updated: 2026-12-08. Covers docs 01 to 09 and ADR-0001 to 0014.
 
 ## 1. Decisions the owner needs to make
 
@@ -25,6 +25,8 @@ Last updated: 2026-12-07. Covers docs 01 to 09 and ADR-0001 to 0013.
 | Q-17 | Switch on the code host's settings for `main`: require a pull request, refuse a direct push and a force-push, and allow merge commits only. A session can set them when asked. With one account, the host cannot also require an approving review (C-05). | 09 E-102, E-106, E-109 | **Done** on 2026-12-07, at the owner's request (prompt 18). No review and no check is required yet. |
 | Q-18 | Accept or amend the data schema and the repository layout. Say where the gate commands live, since they sit between generation and evaluation (ADR-0012, open point 1). | ADR-0012; ADR-0002, 0003 | **Accepted** 2026-12-07 (prompt 30). Open point 1 is still open and must be settled before ST-105. |
 | Q-19 | Accept or amend ADR-0013: uv and `uv.lock`, hatchling, the one command `uv run python -m pre_commit run --all-files`, tools run as `python -m`, a pinned gitleaks and CI actions pinned to a commit. Story ST-101 was built on it before acceptance, by the owner's instruction (prompt 29). | ADR-0013; ADR-0011 | **Done**: accepted 2026-12-07 (prompt 30). |
+| Q-20 | Accept or reject pull request review and merge protection for `main`, with Copilot as a commenter only. Say whether AI sessions get a machine account, so the owner can approve their pull requests. Without one, required approval must drop to zero. | ADR-0014 D1 to D7 | Open |
+| Q-21 | Say whether to move the repository into an organisation. It would enable merge queue and match prompt #12. | ADR-0014 D8; state.md §2.8 | Open |
 
 Other open questions are listed in [01 §5](01-epistemics.md#5-open-questions).
 
