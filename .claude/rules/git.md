@@ -15,7 +15,7 @@ The owner set the git ground rules on 2026-12-07 (prompt #16; [doc 09 §1.1](../
 | Merge with a merge commit. No squash, no rebase, no fast-forward. | E-109 |
 | Never rewrite pushed history. Never force-push. Never skip hooks. | E-102 |
 | A commit subject is imperative and starts with `docs`, `feat`, `fix`, `test`, `chore` or `adr`. One purpose per commit. One commit per document. | E-95, E-100 |
-| Never commit `.env`, a secret, licensed data, a model artefact trained on it, or the workbook file | E-103 |
+| Never commit `.env`, a secret, licensed data, or a model artefact trained on it. Only `storyboard.xlsx` of the workbooks is committed, as a snapshot. | E-103 |
 
 ## Branches
 
@@ -37,7 +37,7 @@ From [doc 09 §12.1](../../docs/09-engineering-conventions.md#121-branches). The
 |---|---|
 | A doc in `/docs`, the README, CONTRIBUTING, CLAUDE.md | `docs` |
 | A new or changed ADR | `adr` |
-| The harness under `.claude/`, `.github/`, ignore rules, the storyboard export | `chore` |
+| The harness under `.claude/`, `.github/`, ignore rules, the storyboard files | `chore` |
 | Product code for a story | `feat` or `fix`, with the story ID |
 | Tests only | `test` |
 
@@ -45,13 +45,13 @@ From [doc 09 §12.1](../../docs/09-engineering-conventions.md#121-branches). The
 
 1. `git branch --show-current`. If it says `main`, stop: cut the branch first. Uncommitted work moves with you.
 2. Commit on the branch. One commit per document; one purpose per commit.
-3. Nothing ignored is staged: no `.env`, no `.xlsx`, nothing under `.claude/pending/` or `data/`. No secret is in the diff or the message.
+3. Nothing ignored is staged: no `.env`, no `.xlsx` other than `storyboard.xlsx`, nothing under `.claude/pending/` or `data/`. No secret is in the diff or the message.
 
 ## When the owner asks for a push
 
 1. `git status` and `git diff --stat origin/main...HEAD`. Read the list of files.
 2. The docs check passes.
-3. The storyboard export matches the workbook: run `-Action export` and see no change.
+3. A change to `storyboard/` passes the docs check, which guards the files.
 4. Push the branch, never `main`. Open its pull request at once, with the issue linked. If there is no issue, open one first.
 5. Merge only when the owner asks, with `--merge`. Never review your own change ([doc 08 §6](../../docs/08-delivery-loop.md#6-independence)).
 

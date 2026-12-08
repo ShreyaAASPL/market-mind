@@ -1,6 +1,6 @@
 ---
 name: dl-intake
-description: Stage 1 of the market-mind delivery loop - capture what a user needs and turn it into draft user stories in storyboard.xlsx. Use this skill whenever someone reports a need, complaint, question, feedback or bug from a retail reader, analyst, adviser, buyer, auditor or operator; whenever the owner asks to add, emulate or simulate user input, "think like a user", widen the storyboard, or draft, redraft or split a user story; and whenever a story needs a source intake record. The owner's own prompts are never intake, so use this skill to decide what is and is not an intake record.
+description: Stage 1 of the market-mind delivery loop - capture what a user needs and turn it into draft user stories in the storyboard CSV files. Use this skill whenever someone reports a need, complaint, question, feedback or bug from a retail reader, analyst, adviser, buyer, auditor or operator; whenever the owner asks to add, emulate or simulate user input, "think like a user", widen the storyboard, or draft, redraft or split a user story; and whenever a story needs a source intake record. The owner's own prompts are never intake, so use this skill to decide what is and is not an intake record.
 ---
 
 # Stage 1 · Intake and user stories
@@ -130,7 +130,7 @@ And one that is logged, then rejected:
 
 4. **Hand to the owner.** List the new and changed story IDs. The owner sets `Confirmed by owner` in Excel. Do not chase, and do not set it.
 
-5. **Record.** Run `check`, then `export`, then the docs check. Update the counts in state.md §2.2 and add the new stories to the transition log.
+5. **Record.** Run the docs check (the `board` category guards the files). Update the counts in state.md §2.2 and add the new stories to the transition log.
 
 ## Redrafting
 

@@ -12,7 +12,9 @@
            -Sheet <name> -Id <row id> -Column <header> -Value <text> [-Reconfirm]
     check  Recalculate and report counts and faults. Exit code 3 if a fault is found.
     export Write each sheet as a CSV file into the storyboard folder beside the workbook.
-           [-OutDir <folder>]   UTF-8, LF line ends, formulas as their values. The workbook is not changed.
+           [-OutDir <folder>] [-ForceOverwrite]   UTF-8, LF line ends, formulas as their values.
+           The workbook is not changed. The CSV files are the record (ADR-0015): export refuses to
+           overwrite an existing storyboard folder unless -ForceOverwrite is given.
 
   The workbook itself is never committed. The CSV export is what the repository holds.
 
@@ -41,7 +43,8 @@ param(
   [string]$Where,
   [string]$OutFile,
   [string]$OutDir,
-  [switch]$Reconfirm
+  [switch]$Reconfirm,
+  [switch]$ForceOverwrite
 )
 
 $ErrorActionPreference = 'Stop'
@@ -244,6 +247,14 @@ $locked = Test-Locked $Path
 if ($writing -and $locked) {
   Write-Output 'ERROR: the workbook is open in Excel (or locked). Nothing was changed. Close it and run again.'
   exit 2
+}
+if ($Action -eq 'export' -and -not $ForceOverwrite) {
+  $guardDir = $OutDir
+  if (-not $guardDir) { $guardDir = Join-Path (Split-Path -Parent $Path) 'storyboard' }
+  if (Test-Path -LiteralPath (Join-Path $guardDir 'stories.csv')) {
+    Write-Output 'ERROR: the CSV files are the record (ADR-0015). Export would overwrite them from the workbook. Nothing was changed. Use -ForceOverwrite only if the workbook is the newer copy.'
+    exit 4
+  }
 }
 
 $code = 0
