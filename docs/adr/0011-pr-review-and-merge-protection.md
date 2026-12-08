@@ -28,7 +28,7 @@ Findings, checked 2026-12-08:
 |---|---|---|
 | AI reviewer | (a) None; independent Claude sessions only. (b) Copilot code review as a commenter. (c) Copilot with approvals that count. | (b). A second model from another vendor catches some of what a Claude author and a Claude reviewer share. (c) gives a model a gate, which INV-027 forbids. |
 | Merge protection | (a) Classic branch protection. (b) A repository ruleset, kept as JSON in the repository. | (b). The ruleset is reviewable text and can be re-imported. |
-| Who approves | (a) Owner only; sessions commit as the owner, so nothing can be approved. (b) A machine account opens the pull requests; the owner approves as code owner. | (b), pending the owner (Q-16). (a) leaves required approval impossible, so it would have to be dropped. |
+| Who approves | (a) Owner only; sessions commit as the owner, so nothing can be approved. (b) A machine account opens the pull requests; the owner approves as code owner. | (b), pending the owner (Q-18). (a) leaves required approval impossible, so it would have to be dropped. |
 | Merge method | Merge commit, squash, rebase | Rebase. Squash breaks "one commit per document" (E-101). Linear history keeps the log readable. |
 
 These option judgements are ours, not sourced findings.
@@ -43,8 +43,8 @@ These option judgements are ours, not sourced findings.
 | D4 | Copilot reviews every pull request and every new push, as a commenter. **Copilot approvals stay off** at every level. Its comments are input to the independent review (doc 08 §6), never a substitute for it. | Proposed |
 | D5 | The owner is code owner of the High-tier paths: `.claude/`, `.github/`, `CLAUDE.md`, docs 01 and 02, and `docs/adr/`. Until a second person exists, the owner owns every path. | Proposed |
 | D6 | Rebase merge only. Auto-merge is off. | Proposed |
-| D7 | AI sessions push and open pull requests from a machine account with write access and no admin rights. The owner approves and merges. | Open, Q-16 |
-| D8 | Merge queue is not used while the repository is on a personal account. Moving it to an organisation is a separate decision. | Open, Q-17 |
+| D7 | AI sessions push and open pull requests from a machine account with write access and no admin rights. The owner approves and merges. | Open, Q-18 |
+| D8 | Merge queue is not used while the repository is on a personal account. Moving it to an organisation is a separate decision. | Open, Q-19 |
 
 The ruleset is kept in `.github/rulesets/main.json` and imported by the owner in the repository settings. The file is the record; the GitHub setting is a carrier of it.
 

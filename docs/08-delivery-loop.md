@@ -39,11 +39,12 @@ These terms describe how we build. They are not primitives. None of them appears
 | Epic | `EP-nn` | An outcome that groups stories | Storyboard, Epics |
 | Story | `ST-nnn`, `DL-nn` | One outcome a user can see or check, with acceptance criteria | Storyboard, Stories |
 | Sprint | `SP-nn` | A set of Ready stories the owner approved for one period | Session state file |
-| Change | Branch | One story's work: one branch, one pull request | git |
-| Release | – | A validated change put where pipelines run | Not defined yet |
+| Change | Branch | One story's work: one branch and one pull request, linked to an issue | git and the code host |
+| Release | Branch | Validated changes merged into `main`, the production branch. A sprint's changes go together on one release branch. | git. How a release is deployed is not designed. |
 
 - A product story mirrors one backlog item of doc 06 §2: `ST-104` is `BL-104`. Doc 06 holds the definition. The story holds its state.
 - A delivery-loop story (`DL-nn`) is about the loop itself. It has no backlog item and no component.
+- The owner's ground rules for code and git bind every change. The branch model, the pull request and issue rules and the rest are in [doc 09](09-engineering-conventions.md) §1.1 and §12.
 
 ## 3. Stages
 
@@ -153,6 +154,7 @@ flowchart LR
 | Only the owner sets `Confirmed by owner` and `Owner rank`. | They are the human guards of stages 1 and 2 |
 | The export is refreshed after every write. | It is the only other copy |
 | Nothing personal or confidential is stored. | The export is public |
+| An issue on the code host is a channel into intake, or the carrier a pull request links to. It is never the record. | The workbook holds the state of work |
 
 ### Intake is the users' voice
 
@@ -190,4 +192,6 @@ Human inputs on High-tier changes are not a cost to drive down. A lighter review
 | Risk tiers and review-slot weights | Proposals |
 | Guards on the moves into and out of coding and review | Held by the skills until CI exists (BL-101) |
 | The deployment pipeline and the release record | Not designed |
+| The branch model of doc 09 §12.1 | The owner's rules are decided. The names, bases and targets are proposals (Q-16). |
+| Protection of `main` on the code host | Switched on at the owner's request on 2026-12-07 (Q-17). It requires a pull request and allows merge commits only. It requires no review and no check yet. |
 | A second person | None (R-11) |

@@ -22,6 +22,10 @@ An ADR is the record of a decision. This file is an index of them. If the two di
 | Loop orchestration | None. A person starts each session; the skills and state.md carry the flow. | Open | Doc 08 §1; story DL-06 | No scheduler, no unattended agent |
 | Version control | git | Decided | Owner, prompt #1 | |
 | Code host | GitHub, one public repository | Decided | Owner, prompts #1, #2, #12 | ADR-0007 would also keep issues and CI there (Proposed) |
+| Branch model | `main` is production and protected; `feature/`, `bugfix/` and `release/` branches; a pull request for every pushed branch; merge commits only | Decided | Owner, prompt #16; ADR-0010 D12; doc 09 §12 | The names, bases and targets are a proposal (Q-16) |
+| Protection of `main` | GitHub branch protection and merge settings | In use | Owner, prompts #16 and #18; doc 09 E-106, E-109 | Switched on 2026-12-07 at the owner's request (Q-17). State.md §2.8 holds what is set. |
+| Link from a change to its reason | A GitHub issue, linked by every pull request | Decided | Owner, prompt #16; doc 09 E-108 | A carrier. The storyboard stays the record. |
+| Pull request text | `.github/pull_request_template.md` | In use | Owner, prompt #16; doc 09 E-108, E-111 | Asks for the issue, the trust boundaries and the STRIDE answers |
 | Diagrams | Mermaid in Markdown | Decided | Kickoff; CLAUDE.md | |
 
 ## 2. Engineering (stages 4 to 6)
@@ -30,14 +34,15 @@ An ADR is the record of a decision. This file is an index of them. If the two di
 |---|---|---|---|---|
 | Language and layout | Python; three packages: generation, evaluation, shared returns library | Proposed | ADR-0002 | |
 | CI | On GitHub; runs tests, lint, the import check and leak tests on every change | Proposed | ADR-0007 | Built by ST-101 |
-| Test runner, linter, formatter, type checker, import checker | Not named | Open | Q-14; ADR-0002, ADR-0007 | Doc 09 says what each must do. Name them in an ADR before ST-101 starts. |
-| Secret and data scan | Not named | Open | Q-14 | Needed by stage 5 |
+| Test runner, linter, formatter, type checker, import checker | Not named | Open | Q-14; ADR-0002, ADR-0007 | Doc 09 says what each must do. Name them in an ADR before ST-101 starts. The linter must hold the size and complexity limits for a unit (E-18). |
+| Commit-hook runner | Not named | Open | Q-14; doc 09 E-68 | Runs the checks before a commit. Shift left is the owner's rule (prompt #16); the tool is not chosen. |
+| Secret and data scan | Not named | Open | Q-14 | Needed by stage 5. It must also read commit messages and logs (E-75, E-76). |
 | Containers and infrastructure as code | "Everything is defined as code and runs in containers" | Proposed | ADR-0007 | Tool names open |
 | Cloud provider and region | Not chosen | Open | ADR-0007; OQ-013; Q-12 | May be constrained by the regulator (OQ-004) |
-| Secrets | A cloud secret store; `.env` locally, never committed | Proposed | ADR-0007; CLAUDE.md | |
+| Secrets | A secret store (the vault) where the system runs; `.env` locally, never committed | Proposed | ADR-0007; doc 09 E-75, E-76 | The rule is the owner's (prompt #16): two places only, never displayed. The product is not named (T-15). |
 | Deployment pipeline | Not designed | Open | Story DL-11 | |
-| AI code review on pull requests | GitHub Copilot code review, as a commenter. Approvals off. | Proposed | ADR-0011 D4; Q-16 | Added 2026-12-08 (prompt #19). Instructions in `.github/copilot-instructions.md`. Paid; nothing enabled until accepted. |
-| Merge protection for `main` | A GitHub repository ruleset, kept as `.github/rulesets/main.json`; `CODEOWNERS`; the `checks` workflow | Proposed | ADR-0011 D1 to D3, D5, D6; Q-16 | Added 2026-12-08. The file is the record; the GitHub setting carries it. No merge queue on a personal account (D8; Q-17). High tier. |
+| AI code review on pull requests | GitHub Copilot code review, as a commenter. Approvals off. | Proposed | ADR-0011 D4; Q-18 | Added 2026-12-08 (prompt #19). Instructions in `.github/copilot-instructions.md`. Paid; nothing enabled until accepted. |
+| Merge protection for `main` | A GitHub repository ruleset, kept as `.github/rulesets/main.json`; `CODEOWNERS`; the `checks` workflow | Proposed | ADR-0011 D1 to D3, D5, D6; Q-18 | Added 2026-12-08. The file is the record; the GitHub setting carries it. No merge queue on a personal account (D8; Q-19). High tier. |
 
 ## 3. Product
 
@@ -64,7 +69,8 @@ Facts about the working environment, not decisions about the product.
 |---|---|---|
 | Read or change the workbook | `storyboard.ps1` | Saving with openpyxl or pandas. Reading with them is fine. |
 | Read and edit repository files | The session's file tools | – |
-| GitHub actions on the remote | `gh` and `git`, only when the owner asks | Force-push; skipping hooks |
+| GitHub actions on the remote | `gh` and `git`, only when the owner asks. Merge with `gh pr merge --merge`. | A push to `main`; a force-push; a squash or rebase merge; skipping hooks |
+| Use a secret | By its name, from the environment. Read names from `.env.example`. | Opening or printing `.env`; a value on a command line, in a prompt or in a file |
 | Check a fact | Web search at the primary source, cited with URL and access date | Memory, for a licence, a price or a regulation |
 | Check cited IDs, links and the export | `python .claude/skills/dl-validate/scripts/check_docs.py` | Reading the diff and hoping |
 | Parse Mermaid blocks | The `mermaid` package for Node, in a temporary folder outside the repository | Committing `node_modules` or a lock file for it |

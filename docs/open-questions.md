@@ -18,11 +18,13 @@ Last updated: 2026-12-08. Covers docs 01 to 09 and ADR-0001 to 0011.
 | Q-10 | Accept the AI-central ML-Ops design. | ADR-0008 | **Accepted**, all four readings confirmed |
 | Q-11 | Set the top-N cap, retraining cadence, calibration tolerance and phase budgets. | OQ-014 | Open |
 | Q-12 | Choose cloud provider and region. | OQ-013 | Open |
-| Q-13 | Accept or reject the delivery loop, its risk tiers and the storyboard as tracker. D5 to D8 are already the owner's decisions; D1 to D4 and D9 to D11 are proposals. | ADR-0010; docs 08, 09 | Open |
-| Q-14 | Name the test runner, linter, formatter, type checker, import checker and secret scan, before BL-101 starts. | 09 §1; ADR-0002, 0007 | Open |
+| Q-13 | Accept or reject the delivery loop, its risk tiers and the storyboard as tracker. D5 to D8 and D12 are already the owner's decisions; D1 to D4 and D9 to D11 are proposals. | ADR-0010; docs 08, 09 | Open |
+| Q-14 | Name the test runner, linter, formatter, type checker, import checker, secret scan and commit-hook runner, before BL-101 starts. With them, set the size and complexity limits for a unit (T-16). | 09 §1; ADR-0002, 0007 | Open |
 | Q-15 | Say whether a real user's words may be published. The storyboard export and the prompt log are both public. | 08 §8; ADR-0010 | Open |
-| Q-16 | Accept or reject pull request review and merge protection for `main`, with Copilot as a commenter only. Say whether AI sessions get a machine account, so the owner can approve their pull requests. Without one, required approval must drop to zero. | ADR-0011 D1 to D7 | Open |
-| Q-17 | Say whether to move the repository into an organisation. It would enable merge queue and match prompt #12. | ADR-0011 D8; state.md §2.8 | Open |
+| Q-16 | Confirm the branch model a session drew from the git ground rules: the prefixes `feature/`, `bugfix/` and `release/`; one release branch per sprint; a sprint's stories merge into it and it merges into `main`; work outside a sprint goes to `main` through its own pull request. The other reading: every branch goes straight to `main`, and a release branch is cut only to batch. | 09 §12.1 | Open |
+| Q-17 | Switch on the code host's settings for `main`: require a pull request, refuse a direct push and a force-push, and allow merge commits only. A session can set them when asked. With one account, the host cannot also require an approving review (C-05). | 09 E-102, E-106, E-109 | **Done** on 2026-12-07, at the owner's request (prompt 18). No review and no check is required yet. |
+| Q-18 | Accept or reject pull request review and merge protection for `main`, with Copilot as a commenter only. Say whether AI sessions get a machine account, so the owner can approve their pull requests. Without one, required approval must drop to zero. | ADR-0011 D1 to D7 | Open |
+| Q-19 | Say whether to move the repository into an organisation. It would enable merge queue and match prompt #12. | ADR-0011 D8; state.md §2.8 | Open |
 
 Other open questions are listed in [01 §5](01-epistemics.md#5-open-questions).
 
@@ -55,6 +57,7 @@ Full texts were not read for any source. Search summaries of the source pages we
 | U-21 | Repeatable training of tree models | Assumed achievable with the right settings; not tested. | Verify at build (ADR-0009). |
 | U-22 | The intake records in the storyboard | All are emulated: written by us from the docs. No user was asked. | Buyer conversations (OQ-012); the reader test (BL-504). |
 | U-23 | The rules of doc 09 | No code exists, so no rule has been tried. The checks they name are not built. | BL-101 onwards. |
+| U-24 | The trust boundaries and the STRIDE table of doc 09 §13 | A session's reading of doc 05 §4, from general knowledge of the method. No source was read and nobody has reviewed it. | Owner review; a security review before P1 code crosses a boundary. |
 
 ## 3. Contradictions and tensions
 
@@ -79,7 +82,10 @@ Full texts were not read for any source. Search summaries of the source pages we
 | C-17 | INV-027, doc 04 and ADR-0008 speak of three human gates. Doc 05 §1.4 lists four. | Resolved in doc 05: three operating gates (G-1 to G-3) and the owner's gate on the rules (G-4). |
 | C-18 | The storyboard was to stay internal. Its export is now public. | Decided by the owner (ADR-0010, D6). Nothing personal or confidential may be logged. Real users' words wait for Q-15. |
 | C-19 | "Fewest human inputs" against a named person at every guard. | Held deliberately. Routine inputs are reduced; guards are not (doc 08 §9). |
-| C-20 | Doc 09 sets rules for code that does not exist, on stack ADRs that are Proposed. | Open. Doc 09 §2 to §10 bind only once each ADR is accepted (Q-06). |
+| C-20 | Doc 09 sets rules for code that does not exist, on stack ADRs that are Proposed. | Open. Doc 09 §2 to §10 and §13 bind only once each ADR is accepted (Q-06). |
+| C-21 | A pull request must link an issue (E-108), yet issues are not the tracker (ADR-0010). | Held deliberately. The issue carries the link. The workbook stays the record (E-82). |
+| C-22 | `main` is protected by rule (E-106), yet every commit through prompt 14 was made directly on `main`. | Resolved for later changes. The history stays as it is. Every later change goes through a pull request, and the host has required one since 2026-12-07 (Q-17). |
+| C-23 | Convention over configuration (E-07) against values that must be registered, never fixed in code (E-73). | Held deliberately. A convention fixes how code is laid out and run. A threshold, limit or cap stays a rule version with a named author. |
 
 ## 4. Undefined or loose terms
 
@@ -97,16 +103,18 @@ Full texts were not read for any source. Search summaries of the source pages we
 | T-10 | Event categories for LLM judgements | "A fixed schema" is required; the schema is not written. |
 | T-11 | "Tolerance" for reproducible training and for calibration | Required to be registered in advance; not valued. |
 | T-12 | "Conservative" cost for old periods and for missing final returns | Named in ADR-0006; not valued. |
-| T-13 | Release (in delivery) | Named in doc 08. Not defined until the deployment pipeline is designed. |
+| T-13 | Release (in delivery) | A release is a merge into `main`, the production branch (doc 09 E-105). How it is deployed and how it is numbered are not defined until the deployment pipeline is designed. |
 | T-14 | Review slot | Used to size a sprint. Its weights are a proposal with no measurements behind them. |
+| T-15 | The vault | The owner's word for the secret store of doc 05 §4. No product is chosen (ADR-0007; Q-12). |
+| T-16 | "Small" unit | E-18 asks for small units. The size and complexity limits are lint settings and are not valued (Q-14). |
 
 ## 5. Untraced items
 
-See [07 §6](07-traceability.md#6-flags-what-does-not-trace-cleanly), flags X-01 to X-13.
+See [07 §6](07-traceability.md#6-flags-what-does-not-trace-cleanly), flags X-01 to X-14.
 
 ## 6. Diagrams
 
-All 35 Mermaid diagrams in the repository parse without error under Mermaid 11.17 (checked 2026-12-07). Their layout was not viewed, and GitHub may run a different version. Check them on GitHub.
+All 38 Mermaid diagrams in the repository parse without error under Mermaid 12.4.1 (checked 2026-12-07, after three were added and three changed for the ground rules). The earlier check of 35 diagrams ran under Mermaid 11.17. Their layout was not viewed, and GitHub may run a different version. Check them on GitHub.
 
 The docs check counts the diagrams and tests the first line of each. It does not parse them. The parse was run from a temporary script.
 

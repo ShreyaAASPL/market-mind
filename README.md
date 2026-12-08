@@ -94,7 +94,7 @@ flowchart LR
 | 06 | [Project plan](docs/06-project-plan.md) | Phases, backlog, risks, definition of done | Draft |
 | 07 | [Traceability](docs/07-traceability.md) | Invariant → primitive → component → backlog | Draft |
 | 08 | [Delivery loop](docs/08-delivery-loop.md) | How a user's need becomes running software | Proposed |
-| 09 | [Engineering conventions](docs/09-engineering-conventions.md) | The rules for code, tests, docs and git | Proposed |
+| 09 | [Engineering conventions](docs/09-engineering-conventions.md) | The rules for code, tests, docs, git and threat boundaries; the owner's ground rules | Proposed |
 | – | [Open questions](docs/open-questions.md) | Decisions needed, unverified claims, tensions | Living |
 
 ### Decision records
@@ -124,6 +124,8 @@ A user's need moves through seven stages: intake, backlog, sprint, code, validat
 | [.claude/](.claude/) | Skills, rules, state and memory for AI coding sessions |
 | [CLAUDE.md](CLAUDE.md) | Standing rules for those sessions, and the log of every prompt |
 
+`main` is the production branch and is protected. Every change arrives on a `feature/`, `bugfix/` or `release/` branch, through a pull request that links an issue, and is merged with a merge commit. The ground rules for code and for git are in [doc 09](docs/09-engineering-conventions.md#11-the-owners-ground-rules) and [CONTRIBUTING.md](CONTRIBUTING.md#ground-rules).
+
 ## Repository layout
 
 ```text
@@ -136,6 +138,7 @@ A user's need moves through seven stages: intake, backlog, sprint, code, validat
 │   ├── rules/          Rules loaded by file path
 │   ├── state.md        Where things stand
 │   └── memory.md       What things are and where they live
+├── .github/            The pull request template
 ├── CLAUDE.md           Standing rules for AI sessions; prompt log
 ├── CONTRIBUTING.md     How to propose a change
 ├── kickoff.md          The original brief
@@ -155,7 +158,7 @@ There is nothing to install or run yet.
    python .claude/skills/dl-validate/scripts/check_docs.py
    ```
 
-When code arrives, copy `.env.example` to `.env`. Never commit `.env`.
+When code arrives, copy `.env.example` to `.env`. Never commit `.env`, and never print a value from it.
 
 ## Contributing
 

@@ -19,6 +19,12 @@ A summary of [doc 09 §8](../../docs/09-engineering-conventions.md#8-tests). If 
 | Fixtures are synthetic or public. No licensed data enters the repository. | E-64 |
 | A bug fix starts with a test that fails because of the bug | E-65 |
 | A check that did not run is reported as "not run", never as a pass | E-66 |
+| Every unit has unit tests, added in the same change. They are not the acceptance tests, and the author may write them. | E-67 |
+| Shift left: every check CI runs can be run locally with one command, and runs before a commit. CI is never the first place a fault is seen. | E-68 |
+| A story's acceptance criteria include its failure cases. A story that crosses a trust boundary names it before work starts. | E-69 |
+| Each control named in a STRIDE pass has a test that fails when the control is removed | E-114 |
+
+E-67 to E-69 and E-114 carry the owner's ground rules for code ([doc 09 §1.1](../../docs/09-engineering-conventions.md#11-the-owners-ground-rules)).
 
 ## When a test fails
 

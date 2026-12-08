@@ -69,10 +69,24 @@ ADR-0008 (AI at the centre, with human gates) is Accepted. Do not sign up for a 
 
 ## Engineering conventions (from docs/09-engineering-conventions.md)
 
-- Doc 09 is the rulebook for code, tests, SQL, docs and git. Its rules carry IDs (`E-nn`), and each names the check that guards it.
-- `.claude/rules/` holds short summaries of doc 09. They load when a session touches a matching file. If a summary and the doc disagree, the doc is right.
-- The tools (test runner, linter, formatter, type checker, import checker, secret scan) are not named yet. Do not pick one; use the `tool-picker` skill.
+- Doc 09 is the rulebook for code, tests, SQL, docs, git and threat boundaries. Its rules carry IDs (`E-nn`), and each names the check that guards it.
+- `.claude/rules/` holds short summaries of doc 09. They load when a session touches a matching file; `git.md` and `security.md` load in every session. If a summary and the doc disagree, the doc is right.
+- The tools (test runner, linter, formatter, type checker, import checker, secret scan, commit hooks) are not named yet. Do not pick one; use the `tool-picker` skill.
 - There is no application code yet. Do not write any until the `dl-code` skill's preconditions hold.
+
+## Ground rules (from docs/09-engineering-conventions.md §1.1)
+
+Set by the owner on 2026-12-07 (prompt #16). They bind every session and every contributor.
+
+| Code | Git |
+|---|---|
+| Small units that do one thing, each with a unit test (E-18, E-67) | `main` is the production branch (E-105) |
+| Convention over configuration (E-07) | `main` is protected. Never commit or push to it. (E-106) |
+| Secrets live in `.env` and the vault only, and are never displayed (E-75, E-76) | A branch is `feature/`, `bugfix/` or `release/` (E-101) |
+| Lint, format and docstrings are clean before a commit (E-12, E-19) | A pushed branch gets a pull request at once (E-107) |
+| Cross a boundary only through an interface and a schema (E-08, E-09) | Merge commits only. Never rewrite pushed history. (E-102, E-109) |
+| Shift left: check early, locally, before CI (E-68, E-69) | Every pull request links an issue (E-108) |
+| Name the trust boundary; do the STRIDE pass (E-110 to E-114) | Commit, push, open or merge only when the owner asks (E-104) |
 
 ## Repo conventions
 
@@ -83,7 +97,7 @@ ADR-0008 (AI at the centre, with human gates) is Accepted. Do not sign up for a 
 - Use the vocabulary in `docs/02-ontology.md`. Do not introduce a term that does not map to a primitive.
 - Plain language, short sentences, tables, Mermaid diagrams. Be concise.
 - Commit prefixes: `docs`, `feat`, `fix`, `test`, `chore`, `adr`.
-- Never commit `.env` or secrets. Keep `.env.example` in step with any new variable.
+- Never commit `.env` or secrets, and never print one. Keep `.env.example` in step with any new variable.
 - Put unresolved items in `docs/open-questions.md`.
 
 ## Delivery loop (from docs/08-delivery-loop.md)
@@ -100,7 +114,7 @@ The loop is defined in doc 08 and proposed by ADR-0010, which the owner has not 
 - Intake is the voice of the users we build for. The owner's prompts go to the prompt log below, never to intake.
 - A session proposes and does the work. It does not accept an ADR, confirm a story, approve a sprint or review its own change.
 - A change to this file or to `.claude/` is High tier. Make one only when the owner asks.
-- Commit and push only when the owner asks.
+- Commit, push, open a pull request or an issue, and merge only when the owner asks. Never commit on `main`.
 
 ## Prompt log
 
@@ -164,42 +178,48 @@ Newest last. Verbatim, with date.
 
 > now ensure docs are prestine make it prod grade, and the dev harness with rules of coding and conventions to following with well maintained skill files in .claude, ensure the readme is professional and the contributing is through - later we will add contributing rules and git rules to this and make the licence MIT then push everything including the workbook in a git friendly format
 
-### 2026-12-08 · #15
+### 2026-12-07 · #15
 
-> what does the project currently have?
+> based on the storuyboard xls, we want to begin our sprints -
 
-### 2026-12-08 · #16
+Interrupted by the owner before any work. Continued in #16.
 
-> to confirm, we are working on the dev-nm branch right?
+### 2026-12-07 · #16
 
-### 2026-12-08 · #17
+> to begin we first define our  ground rules -
+>
+> Ground rules for coding -
+>
+> 1. Small atomic units of code only (enables unit tests)
+> 2. convention over configuration
+> 3. environment variables, keys, secrets in env and vault secrets only / never display in output or terminal
+> 4. Linting, Formatting and commenting as a prod grade source code
+> 5. Abstractions, Interfaces / contracts / Schemas as hard guardrails
+> 6. Left shift thinking built in
+> 7. clear definition of threat boundaries / stride based methods built into codebase
+>
+> Git rules -
+>
+> 1. Main branch is the production branch
+> 2. Main branch is protected / no direct commits to main
+> 3. create branching and commit rules for devs and contributors
+> 4. When a new branch is created on remote - raising a PR is compulsory
+> 5. Always log and maintain merge history
+> 6. Always have feature, release, bugs as branch taxonomy
+> 7. Link PRs to Issues
+>
+> encode this ground rules in appropriate files like skill files and contributing files and ensure the project wide memory has full understanding of the rules. then stop
 
-> pull the latest commit from main
+### 2026-12-07 · #17
 
-### 2026-12-08 · #18
+> we want to begin the sprints based on the storyboard xls file - assuming EP-00 and EP-01 is done, how do we plan EP-02?
 
-> fetch the first 5 epics which are decided
+### 2026-12-07 · #18
 
-### 2026-12-08 · #19
+> main is not protected, and squash and rebase merges are allowed (Q-17). I can switch the settings on when you ask.
+> The remote branch dev-nm has no pull request and is none of the three kinds.
+> This change sits uncommitted on main. Under your rules it needs an issue, a feature/ branch and a pull request. fix this then push to main
 
-> okay now if i want to setup a code review and safe merge pipeline using Copilot for MRs to main, how should I do that?
+### 2026-12-07 · #19
 
-### 2026-12-08 · #20
-
-> sure you can do the changes and let's review it
-
-### 2026-12-08 · #21
-
-> check with main for merge conflicts, pull the latest main and then raise a PR with my updates adding me and copilot as a reviewer
-
-### 2026-12-08 · #22
-
-> use github mcp instead of the cli
-
-### 2026-12-08 · #23
-
-> add github mcp; here is my PAT: [token redacted: a secret is never logged, E-103]
-
-### 2026-12-08 · #24
-
-> okay now pull the latest main, check for safe merge and updates, see if my commit is reduntant with new changes on main, if not, finalise and raise a PR
+> how should we start development suggestions only no code

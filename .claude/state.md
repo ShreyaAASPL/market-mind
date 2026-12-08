@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-12-07 · after prompt #14
+Last updated: 2026-12-07 · after prompt #19
 
 This file says **where things stand**. [memory.md](memory.md) says what things are and where they live. The rules for moving between states are in §1. The current state is in §2. What moved, and when, is in §3.
 
@@ -87,7 +87,8 @@ Later work on a built component shows in the story's status. The component does 
 | Intake record | New → Converted, No story, Duplicate, Parked or Rejected | Workbook, Disposition | A session triages. The owner decides Parked. Rejected cites a rule. |
 | Epic | Open → Done, when every story is Done or Rejected | Workbook, by formula | Derived |
 | Sprint | Proposed → Approved → Running → Closed | §2.3 | A session proposes. **The owner** approves. |
-| Change | Branch → Pull request → Checked → Reviewed → Merged or Closed | git and GitHub | By risk tier (dl-validate) |
+| Change | Branch (`feature/` or `bugfix/`) → Pull request, linked to an issue → Checked → Reviewed → Merged with a merge commit, or Closed | git and GitHub | By risk tier (dl-validate). A session merges only when the owner asks. |
+| Release | Release branch cut → Pull request into `main` → Merged into `main` | git and GitHub | **The owner** makes the merge or asks for it (dl-ship) |
 | ADR | Proposed → Accepted, Rejected or Superseded | The ADR's status line | **The owner** |
 | Tool pick | Open → Proposed → Decided | tools.md | **The owner**, through an ADR |
 | Loop stage | Not enabled → Enabled | §2.1 | Enabled when its preconditions hold and **the owner** says start |
@@ -101,8 +102,8 @@ Later work on a built component shows in the story's status. The component does 
 |---|---|---|---|
 | 1 | Intake | **Enabled** | Started by the owner (prompt #8). Intake holds user voices only (prompt #13). No story is confirmed yet. One record waits for the owner (`IN-010`). |
 | 2 | Backlog | Not enabled | Its preconditions hold, but the owner has started stage 1 only. Epics and dependencies were drafted with the storyboard. `Owner rank` and `Size` are empty. |
-| 3 | Sprint | Not enabled | No story is Ready. ADR-0010 is Proposed (Q-13; DL-06). Epic order is undecided (DL-07). |
-| 4 | Code | Not enabled | Documentation phase. The stack ADRs are Proposed (Q-06). Tools are not named (Q-14). No repository skeleton or CI (ST-101). |
+| 3 | Sprint | Not enabled | No story is Ready. ADR-0010 is Proposed (Q-13; DL-06). Epic order is undecided (DL-07). The owner means to begin sprints (prompt #15) and set the ground rules first (prompt #16). Prompt #17 asked how to plan `EP-02` if `EP-00` and `EP-01` were done; the answer was given in the session as a plan on that assumption. No sprint was proposed or recorded, and no status moved. |
+| 4 | Code | Not enabled | Documentation phase. The stack ADRs are Proposed (Q-06). Tools are not named (Q-14). No repository skeleton or CI (ST-101). The ground rules for code are set (doc 09 §1.1). |
 | 5 | Validate | Not enabled | No CI. One check is built and runs by hand: the docs check. |
 | 6 | Ship | Not enabled | Hosting is Proposed; provider and region are open (Q-12). No deployment pipeline (DL-11). |
 | 7 | Observe | Not enabled | Nothing runs. Loop measures can start with the first sprint. |
@@ -131,9 +132,11 @@ Every story cites a user voice. The delivery-loop stories cite `IN-019`, `IN-028
 
 None. No sprint has been proposed.
 
-| Sprint | Dates | Goal | Stories | Approved by, on | State |
-|---|---|---|---|---|---|
-| – | – | – | – | – | – |
+| Sprint | Dates | Goal | Stories | Release branch | Approved by, on | State |
+|---|---|---|---|---|---|---|
+| – | – | – | – | – | – | – |
+
+A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut when the first story starts.
 
 ### 2.4 Decisions
 
@@ -149,7 +152,6 @@ None. No sprint has been proposed.
 | 0008 | AI at the centre, with human gates | Accepted |
 | 0009 | ML tooling | Proposed |
 | 0010 | Delivery loop, storyboard as tracker, session harness | Proposed |
-| 0011 | Pull request review and merge protection for `main` | Proposed |
 
 Docs 08 (delivery loop) and 09 (engineering conventions) are Proposed under ADR-0010.
 
@@ -162,9 +164,16 @@ Owner decisions that hold a stage shut:
 | Q-11 Caps and phase budgets | Any spend |
 | Q-12 Cloud provider and region | Stage 6 |
 | Q-13 Accept or reject ADR-0010 (stories DL-05, DL-06) | Stage 3 and later. Until then risk tiers are proposals and the owner reviews every change. |
-| Q-14 Name the test runner, linter, formatter, type checker, import checker and secret scan | Stage 4 (ST-101) |
+| Q-14 Name the test runner, linter, formatter, type checker, import checker, secret scan and commit-hook runner | Stage 4 (ST-101) |
 | Q-15 May a real user's words be published | The first commit that would carry them |
-| Q-16 Accept or reject ADR-0011; machine account for sessions | Enabling the ruleset and Copilot review. Pushing `.github/` starts the `checks` workflow. |
+
+An owner decision that holds nothing shut, but leaves a ground rule resting on a session's reading:
+
+| Decision | Until then |
+|---|---|
+| Q-16 Confirm the branch model: prefixes, one release branch per sprint, bases and targets | Sessions follow doc 09 §12.1 as written |
+
+Q-17 (switch on the host settings for `main`) was done on 2026-12-07 at the owner's request. §2.8 holds what is set.
 
 ### 2.5 Components
 
@@ -209,11 +218,11 @@ One person holds every role today (risk R-11, flag X-01).
 
 Writes that could not be made because the workbook was open in Excel. Apply them first, in order, when it is closed. Remove a row once it is applied.
 
-The workbook is not on the machine used on 2026-12-08, so this waits for the machine that holds it.
+None.
 
 | # | Since | What | How |
 |---|---|---|---|
-| 1 | 2026-12-08 | Draft story for ADR-0011 under `EP-00`: "As the owner, I want every change to `main` to pass required checks, a Copilot review and my approval, so that nothing merges unread." Acceptance: a direct push to `main` is refused; a pull request with a failing `docs-check` cannot merge; a Copilot review is requested on open and on each push; Copilot's review does not count as an approval. Risk tier High. Depends on DL-10. Source intake: IN-030, IN-032. | `-Action add -Sheet Stories`, `Epic ID` = `EP-00` (gets the next `DL-nn`); then `-Action export` |
+| – | – | – | – |
 
 `.claude/pending/` still holds a superseded spec from before prompt #13. It is git-ignored and safe to delete. Its script refuses to run on the migrated workbook. Do not replay it. A session was refused permission to delete the folder; the owner can remove it.
 
@@ -222,26 +231,53 @@ The workbook is not on the machine used on 2026-12-08, so this waits for the mac
 | | |
 |---|---|
 | Remote | `bc0de0/market-mind` on GitHub, public. Renamed from `hexdef` on 2026-12-06 (prompt #12). |
-| Open point | The prompt said to keep it in the `hexdef` organisation. It is on a personal account and was never in that organisation. A transfer is the owner's call and has not been made (Q-17). |
-| Protection of `main` | None today. Proposed in ADR-0011; files drafted in `.github/` on 2026-12-08, not committed. |
-| Committed and pushed | Everything through prompt #14, on 2026-12-07, at the owner's request: docs 08 and 09, ADR-0010, the harness in `.claude/`, and the storyboard export. |
+| Open point | The prompt said to keep it in the `hexdef` organisation. It is on a personal account and was never in that organisation. A transfer is the owner's call and has not been made. |
+| Committed and pushed | Everything through prompt #14 went straight to `main` on 2026-12-07, at the owner's request. The work of prompts #16 to #19 (the ground rules) went through issue #2, the branch `feature/2-ground-rules` and pull request #4, merged into `main` with a merge commit on 2026-12-07 at the owner's request (prompt #18). |
+| Not committed | Nothing |
 | Never committed | `storyboard.xlsx`, `.env`, `.claude/pending/`, `data/` |
 | Licence | MIT |
+
+The code host, read on 2026-12-07 with `gh`. The settings for `main` were switched on the same day, at the owner's request (prompt #18).
+
+| | State | The rule |
+|---|---|---|
+| Production branch | `main`, the default branch | E-105 |
+| Protection of `main` | **Switched on, 2026-12-07.** GitHub branch protection: a pull request is required; a force-push and a deletion are refused; administrators are included. No approving review and no check is required. There is no ruleset. | E-102, E-106; C-05 |
+| Merge methods allowed | Merge commit only. Squash and rebase were switched off on 2026-12-07. | E-109 |
+| Branches on the remote | `main`, `feature/2-ground-rules` (merged) and `dev-nm` | E-101 |
+| The branch `dev-nm` | Work by an author other than the owner. When fetched on 2026-12-07 it was 12 commits ahead of `main`. It holds a proposed ADR on pull request review and merge protection, a ruleset file, a code owners file, a `checks` workflow and edits to the harness. Issue #3 lists what it needs before it can merge. Its draft pull request was opened against that issue once #4 had merged. A session did not rename, rebase or change it. | E-107, E-108. Its name is none of the three kinds (E-101). Renaming it is for its author and the owner. |
+| Write access | The repository has two collaborators: the owner and one more | R-11 and C-05 assume one person. Whether that changes is the owner's call. |
+| Pull requests | #1, from a contributor's fork, closed. #4, the ground rules, merged. One draft, for `dev-nm`. | E-107 |
+| Issues | #2, the ground rules, closed by #4. #3, the `dev-nm` work, open. | E-108 |
+| Pull request template | `.github/pull_request_template.md` | E-108, E-111 |
+| History | Every commit through prompt #14 was made directly on `main`. Pull request #4 is the first merge commit. | Tension C-22 in open questions. The history stays. |
 
 ### 2.9 Known gaps
 
 | # | Gap | Covered by |
 |---|---|---|
 | 1 | ADR-0010 is Proposed. The loop, the risk tiers, the tracker and doc 09 rest on it. OQ-006 in doc 01 stays open until it is accepted. | Q-13; DL-05, DL-06 |
-| 2 | Review-slot weights and the branch naming rule are proposals with no measurements behind them | Q-13; T-14 |
+| 2 | Review-slot weights are a proposal with no measurements behind them | Q-13; T-14 |
 | 3 | Guards T5 to T8 are held by skills, not by code | ST-101, DL-09, DL-10 |
-| 4 | No rule of doc 09 has an automated check except E-93 and E-97 (the docs check). The tools are not named. | Q-14; ST-101; flag X-12 |
+| 4 | No rule of doc 09 has an automated check except E-93 and E-97 (the docs check). The tools are not named. That includes every rule that carries a ground rule. | Q-14; ST-101; flags X-12, X-14 |
 | 5 | The Mermaid parse runs from a temporary script. It is not in the repository. | tools.md §4 |
 | 6 | Every intake record is emulated. No real user has been asked. The owner will pass on real users' words as they arrive (prompt #13). | OQ-012; ST-504; U-22 |
 | 7 | The prompt log and the storyboard export are public. A real user's words would be published by either. | Q-15. Proposed: the log entry points to the intake ID in place of the quoted words, and the owner approves each record before it is exported. |
 | 8 | The helper accepts an intake record whose `From` is Owner or Operator, if it names a basis. The docs check now reports such a record after the fact. | A proposed guard in `storyboard.ps1`. High tier; the owner decides. |
 | 9 | One person holds every role. Independent review means a separate session, not a second person. | R-11; C-05 |
 | 10 | The export needs Windows and Excel, and one machine holds the working copy. | ADR-0010, Consequences |
+| 11 | The host requires a pull request into `main` and a merge commit. It requires no approving review and no passing check, so a pull request can be merged unread and unchecked. | C-05; ST-101; §2.8 |
+| 12 | The branch model's names, bases and targets are a session's reading of the owner's git rules | Q-16 |
+| 13 | The trust boundaries and the STRIDE table are a session's first reading of doc 05 §4. Nobody has reviewed them. | U-24; flag X-14 |
+| 14 | The 70 draft stories were written before E-69. None has been checked for failure cases or for the trust boundaries it crosses. | dl-sprint, when a sprint is proposed. A redraft clears the owner's confirmation. |
+| 15 | The size and complexity limits for a "small" unit, the hook runner and the vault product are not chosen | Q-14; T-15, T-16 |
+| 16 | The pull request template is outside the docs check. Nothing tests the IDs and section names it cites. | Keep it in step with doc 09 by hand. A proposed extension of the check; High tier. |
+| 17 | `EP-00` cannot be finished before `EP-02` starts. `DL-09` depends on `ST-101`, and `DL-10` to `DL-12` follow it. | Plan `EP-02` once `DL-01` to `DL-08` are Done. Found while answering prompt #17. |
+| 18 | `ST-101` was drafted before the ground rules. Its acceptance criteria name tests, lint, types and the import check. They do not name the format check, the secret scan, the one local command, the commit hook or the size limits (E-12, E-18, E-68, E-75). | Widen BL-101 in doc 06 first, or add a backlog item beside it. The owner decides. Then the story is redrafted before it is confirmed. |
+| 19 | Three decisions that `EP-02` needs have no story: the tool names (Q-14), the named Promoter for the gate of `ST-105` (Q-07), and whether `ST-211`, a P2 item, may be built in P1. | The owner; an ADR through tool-picker for Q-14 |
+| 20 | The branch `dev-nm` and `main` use the same numbers for different things: Q-16, Q-17 and prompts #15 onward. The branch also proposes rebase merges and a linear history, which E-109 rules out. | Issue #3. The branch that merges later renumbers. The merge method is the owner's ground rule. |
+| 21 | A session on `dev-nm` logs its user's prompts in the CLAUDE.md prompt log and records them as the owner's requests. The docs name one owner. | The owner says who may steer a session and whose prompts the log holds |
+| 22 | Pull request #4 was merged with no review on record. A High-tier change asks for an independent session's review and the owner's own reading (doc 08 §5). | The owner asked for the merge (prompt #18). The owner can still read #4 and ask for a fix on a `bugfix/` branch. |
 
 ### 2.10 Harness
 
@@ -252,11 +288,12 @@ What a session loads, and from where. A change to any of it is High tier ([rules
 | Standing rules and prompt log | `CLAUDE.md` |
 | State and memory | `.claude/state.md`, `.claude/memory.md` |
 | Skills (9) | `delivery-loop`, `dl-intake`, `dl-backlog`, `dl-sprint`, `dl-code`, `dl-validate`, `dl-ship`, `dl-observe`, `tool-picker` |
-| Rules by path (7) | `docs`, `python`, `data`, `tests`, `storyboard`, `harness`, and `git` (always loaded) |
+| Rules (8) | By path: `docs`, `python`, `data`, `tests`, `storyboard`, `harness`. In every session: `git`, `security`. |
 | Scripts (2) | `skills/delivery-loop/scripts/storyboard.ps1`; `skills/dl-validate/scripts/check_docs.py` |
 | Tool registry | `skills/tool-picker/tools.md` |
+| Ground rules | The owner's fourteen, in doc 09 §1.1. Mapped to the harness in memory.md §1.5. |
 
-Last run of the docs check: 2026-12-07, no findings. Last parse of the Mermaid blocks: 2026-12-07, 35 diagrams, none failed.
+Last run of the docs check: 2026-12-07, after prompt #19, no findings. Last parse of the Mermaid blocks: 2026-12-07, 38 diagrams under Mermaid 12.4.1, none failed.
 
 ## 3. Transition log
 
@@ -282,5 +319,18 @@ Append only. Newest last. One line per move, with who made it and the evidence.
 | 2026-12-07 | Helper script | Gained the `export` action. No guard changed. | Session, prompt #14 | `storyboard.ps1` |
 | 2026-12-07 | Docs check; rule files | – → first version | Session, prompt #14 | `check_docs.py`: no findings; `.claude/rules/` |
 | 2026-12-07 | Repository | Local only since prompt #6 → pushed to `origin/main` | Session, at the owner's request (prompt #14) | `git log origin/main` |
-| 2026-12-08 | `dev-nm` | Fast-forwarded to `origin/main` (`98aba21`) | Session, at the owner's request (prompt #17) | `git log` |
-| 2026-12-08 | ADR-0011; `.github/` files | – → Proposed; drafted, not committed | Session, at the owner's request (prompts #19, #20) | `docs/adr/0011-pr-review-and-merge-protection.md` |
+| 2026-12-07 | Ground rules for code and git | – → set by the owner. Encoded in doc 09 §1.1, §12 and §13, with new rules E-07 to E-09, E-18, E-19, E-67 to E-69, E-75, E-76 and E-105 to E-114; in ADR-0010 D12; in CONTRIBUTING.md, the rule files and the skills; and in memory.md §1.5. | Owner, prompt #16. Encoded by a session. | The files named; the docs check |
+| 2026-12-07 | Doc 09 rule E-101 | Branch `story/<ID>-<name>` → `feature/`, `bugfix/` or `release/` | Owner, prompt #16 (git rule 6). The names are a session's proposal (Q-16). | Doc 09 §12.1 |
+| 2026-12-07 | Doc 09 rules E-12, E-100, E-102, E-104 | Reworded to carry a ground rule. E-102 no longer covers `main` alone. | Session, prompt #16 | Doc 09 |
+| 2026-12-07 | Rule file `security.md` | – → first version, loaded in every session | Session, at the owner's request (prompt #16) | `.claude/rules/security.md` |
+| 2026-12-07 | Docs check | Gained a home for `TB` IDs. No check was loosened. | Session, prompt #16 | `check_docs.py`. Seen to fail: it reported a citation of a boundary that does not exist. |
+| 2026-12-07 | Pull request template | – → first version | Session, prompt #16 | `.github/pull_request_template.md` |
+| 2026-12-07 | Code host | Read, not changed: `main` unprotected; three merge methods allowed; branch `dev-nm` with no pull request | Session, prompt #16 | `gh api`, §2.8 |
+| 2026-12-07 | Sprint planning (prompt #15) | Asked for → stopped by the owner before any work | Owner | CLAUDE.md prompt log |
+| 2026-12-07 | Plan for `EP-02` (prompt #17) | Asked → answered in the session, on the owner's assumption that `EP-00` and `EP-01` are done. No story moved; all 70 are still Draft and none is confirmed. | Session | `check`: 70 stories, Draft 70, ready 0; §2.9 gaps 17 to 19 |
+| 2026-12-07 | Code host settings for `main` | Not protected, three merge methods → a pull request required, a force-push and a deletion refused, administrators included, merge commits only | Session, at the owner's request (prompt #18) | `gh api`, read back; §2.8 |
+| 2026-12-07 | Question Q-17 | Open → Done | Owner, prompt #18 | `docs/open-questions.md` |
+| 2026-12-07 | What a session said of `dev-nm` | "Not ahead of `main`" → corrected: 12 commits ahead. The first reading was made without a fetch and was wrong. The branch was not changed. | Session | `git fetch`; `git log origin/main..origin/dev-nm` |
+| 2026-12-07 | The ground-rules change (prompts #16 to #19) | Uncommitted on `main` → issue #2, branch `feature/2-ground-rules`, pull request #4, merged into `main` with a merge commit | Session, at the owner's request (prompt #18). No review is on record. | Pull request #4 |
+| 2026-12-07 | Branch `dev-nm` | No issue and no pull request → issue #3 and a draft pull request. Not renamed. | Session, at the owner's request (prompt #18) | Issue #3 |
+| 2026-12-07 | How to start development (prompt #19) | Asked → answered in the session, as suggestions only. Nothing changed. | Session | memory.md §2.1 |
