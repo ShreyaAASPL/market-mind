@@ -49,8 +49,13 @@ ST-005,EP-01,Foundations and decisions,Set phase budgets and cost caps,Owner,"a 
 Given the pipelines, then the spend report exists and totals cost per pipeline.",P0,Decision,High,Owner decision,ST-001,BL-005,–,–,–,IN-027,,Not ready,Draft,,Budgets are not set (OQ-014).
 ST-101,EP-02,Engineering base and guardrails,Repository skeleton and CI,Owner,"every change checked automatically for tests, style, types and forbidden imports",a change that breaks a rule cannot merge unnoticed,"Given an empty change, when CI runs, then it is green.
 Given a failing test, then CI is red.
-Given evaluation code that imports generation code, then CI is red.
-Given the repository, then it holds three packages: generation, evaluation and the shared returns library.",P1,Build,High,–,ST-001,BL-101,–,–,–,"IN-030, IN-031, IN-032",,Not ready,Draft,,ADR-0002 is still Proposed.
+Given evaluation code that imports generation code, or generation code that imports evaluation code other than the returns library, then CI is red.
+Given a lint fault, a format fault or a type error, then CI is red.
+Given a planted secret in a staged change, then the commit hook refuses it and CI is red.
+Given a function over the size or complexity limits of ADR-0011 D7, then lint fails.
+Given one command run on a developer machine, then it runs the same checks as CI.
+Given a hook that was skipped, then CI still fails on the same fault.
+Given the repository, then it holds three packages: generation, evaluation and the shared returns library, in the layout of ADR-0012.",P1,Build,High,–,ST-001,BL-101,–,INV-024,–,"IN-030, IN-031, IN-032",,Not ready,Draft,,"Crosses TB-7. STRIDE pass: tampering (a skipped hook is caught by CI), information disclosure (secret scan), elevation (no check is weakened to pass, E-62). ADR-0002, 0007 and 0011 are Accepted. One story: its checks share one skeleton."
 ST-102,EP-03,Point-in-time data,Observation and Source Document schema,Auditor,"every fact stored with when it happened and when it became knowable, and never overwritten",the past can be read exactly as it was known,"Given a stored observation, when an update or a delete is attempted, then the database refuses it.
 Given a new observation, then it carries event_at, knowable_at, a class and a bias flag.
 Given a restatement, then it is stored as a new record.",P1,Build,Medium,–,ST-101,BL-102,–,INV-010,C-02,"IN-026, IN-031",,Not ready,Draft,,ADR-0003 is still Proposed.
