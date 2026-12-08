@@ -163,3 +163,31 @@ Newest last. Verbatim, with date.
 ### 2026-12-07 · #14
 
 > now ensure docs are prestine make it prod grade, and the dev harness with rules of coding and conventions to following with well maintained skill files in .claude, ensure the readme is professional and the contributing is through - later we will add contributing rules and git rules to this and make the licence MIT then push everything including the workbook in a git friendly format
+
+### 2026-12-08 · #15
+
+> what does the project currently have?
+
+### 2026-12-08 · #16
+
+> to confirm, we are working on the dev-nm branch right?
+
+### 2026-12-08 · #17
+
+> pull the latest commit from main
+
+### 2026-12-08 · #18
+
+> fetch the first 5 epics which are decided
+
+### 2026-12-08 · #19
+
+> okay now if i want to setup a code review and safe merge pipeline using Copilot for MRs to main, how should I do that?
+
+### 2026-12-08 · #20
+
+> sure you can do the changes and let's review it
+
+### 2026-12-08 · #21
+
+> check with main for merge conflicts, pull the latest main and then raise a PR with my updates adding me and copilot as a reviewer
