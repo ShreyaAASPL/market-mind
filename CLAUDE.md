@@ -269,3 +269,7 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-07 · #29
 
 > stop focusing on the workbook we skip that for now finish the sprint
+
+### 2026-12-07 · #30
+
+> accept adr 0012 and 0013, then plan sprint 2 the src repo
