@@ -1,6 +1,6 @@
 # ADR-0010 · Delivery: a gated loop, the storyboard as tracker, and a session harness
 
-Status: **Proposed** · Date: 2026-12-07 · Each decision below says whether the owner has already decided it. The owner's words are in the prompt log of [CLAUDE.md](../../CLAUDE.md), prompts 7 to 14.
+Status: **Proposed** · Date: 2026-12-07 · Each decision below says whether the owner has already decided it. The owner's words are in the prompt log of [CLAUDE.md](../../CLAUDE.md), prompts 7 to 16.
 
 ## Context
 
@@ -11,6 +11,7 @@ The docs say what to build. They do not say how work moves from a user's need to
 - The tracker is undecided. OQ-006 leaves the PM tool to an ADR, and doc 06 §5 proposed GitHub Issues.
 - INV-027 gives a model no authority over the product. Nothing yet says the same for a session that writes the code.
 - **Finding F-026:** independent validation and effective challenge are the core of model-risk practice. We use it as a design reference for code as well.
+- Before the first sprint, the owner set fourteen ground rules for code and for git (prompt 16).
 
 ## Options considered
 
@@ -37,6 +38,7 @@ These are judgements, not sourced findings.
 | D9 | The loop moves code. It does not promote a model, approve a recommendation, dispose of an alert or change a rule. Gates G-1 to G-4 are unchanged. | Proposed |
 | D10 | Delivery terms (intake record, persona, epic, story, sprint, change, release) are defined in doc 08. They are not primitives and never appear in a product record. Doc 02 is unchanged. | Proposed |
 | D11 | Engineering conventions live in [doc 09](../09-engineering-conventions.md). They bind code once the stack ADR each one relies on is accepted. | Proposed |
+| D12 | Fourteen ground rules bind every change. **Code:** small units that can be unit-tested; convention over configuration; secrets in the environment and the vault only, never displayed; lint, format and comments at production grade; interfaces, contracts and schemas as guardrails; shift-left thinking; threat boundaries with STRIDE methods. **Git:** `main` is the production branch; `main` is protected, with no direct commits; branching and commit rules; a pull request for every branch on the remote; merge history kept; feature, release and bug branches; pull requests linked to issues. Doc 09 §1.1 maps each one to the rules that carry it. | Decided by the owner (prompt 16). The detail a session added is a proposal: the branch names, bases and targets (Q-16), and the trust boundaries (U-24). The host settings were switched on at the owner's request (Q-17). |
 
 ## Consequences
 
@@ -44,7 +46,8 @@ These are judgements, not sourced findings.
 - **The export is public.** Nothing personal or confidential belongs in the workbook. A real user's words are published when exported, so no name, employer, contact detail or finances are stored, and nothing said in confidence is logged.
 - **One machine holds the working copy.** The export is its only other copy. It is refreshed after every write.
 - **Writing needs Excel on Windows.** A contributor without it can read the export and cannot write the workbook. The CSV export is the way out if the tool is replaced.
-- **GitHub Issues become a channel into intake.** They are not the tracker.
+- **GitHub Issues become a channel into intake.** They are not the tracker. A pull request must link an issue (D12). That issue carries the link; the workbook stays the record.
+- **`main` is production and is protected (D12).** Every change, a doc change included, arrives through a branch and a pull request. The commits made directly on `main` before prompt 16 stay as they are.
 - **Some guards are held by text, not code.** Until CI exists (BL-101), the moves into and out of coding and review are enforced only by the skills.
 - **Independence is weaker than it looks.** A separate session is not a second person (R-11). The owner's review of High-tier changes is the only human check.
 
