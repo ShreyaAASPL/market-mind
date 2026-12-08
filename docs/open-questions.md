@@ -11,7 +11,7 @@ Last updated: 2026-12-07. Covers docs 01 to 09 and ADR-0001 to 0012.
 | Q-03 | Confirm `buy` as the only direction in v0. | 04 S-02 | Open |
 | Q-04 | Confirm Risk as two primitives, and INV-005. | ADR-0001 D2, D4 | Open |
 | Q-05 | Confirm the thresholds marked † (audit sample, 95 of 100, 20 readers, 80%, 200 gold items, missed days, 2-day alert disposal). | 03 §4, 06 §1 | Open |
-| Q-06 | Accept or reject each stack ADR. 0004 to 0007 were revised; 0009 is new. | ADR-0002 to 0007, 0009 | **Partly done.** 0002, 0007 and 0011 accepted 2026-12-07. 0003, 0004, 0005, 0006 and 0009 are open. |
+| Q-06 | Accept or reject each stack ADR. 0004 to 0007 were revised; 0009 is new. | ADR-0002 to 0007, 0009 | **Partly done.** 0002, 0003, 0007 and 0011 accepted 2026-12-07. 0004, 0005, 0006 and 0009 are open. |
 | Q-07 | Name the approver, promoter and disposer for the paper phase. | OQ-005 | Open |
 | Q-08 | Say who the "buyers" are. It decides whether a trained model can be handed over. | OQ-012 | Open |
 | Q-09 | Regulatory posture per market. Blocks any release. | OQ-004 | Open |
