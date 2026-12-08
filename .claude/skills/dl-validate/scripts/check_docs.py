@@ -9,7 +9,7 @@ It reads files and prints findings. It changes nothing and needs no network
 and no package outside the standard library.
 
 What it checks
-    ids       Every cited ID (INV-001, BL-104, ST-104, E-30 ...) is defined in its home.
+    ids       Every cited ID (INV-001, BL-104, ST-104, E-30, TB-2 ...) is defined in its home.
     links     Every relative Markdown link points at a file, and at a heading if it has an anchor.
     sections  Every section reference (05 §1.4, ADR-0006 §3, state.md §2.4) names a real section.
     register  The README lists every doc and ADR, with the status each ADR states.
@@ -58,6 +58,8 @@ HOMES = {
     "R": ["docs/06-project-plan.md"],
     "X": ["docs/07-traceability.md"],
     "E": ["docs/09-engineering-conventions.md"],
+    # TB-n is a trust boundary (doc 09, section 13.1). It is not a boundary rule (RB).
+    "TB": ["docs/09-engineering-conventions.md"],
     "Q": ["docs/open-questions.md"],
     "U": ["docs/open-questions.md"],
     "T": ["docs/open-questions.md"],
