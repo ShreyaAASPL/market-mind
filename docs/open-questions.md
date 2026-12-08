@@ -43,7 +43,7 @@ Full texts were not read for any source. Search summaries of the source pages we
 | U-08 | F-014, F-015: SEBI registration rules | Exact definitions not read; amended in 2024 and 2026. | Read the consolidated texts. |
 | U-09 | F-017: PaRRVA | The "verified-only" date is from press. | Read the circular. |
 | U-10 | F-018: finfluencer circulars | Commentary only. | Read both circulars. |
-| U-11 | F-020, F-035, F-036: data licence terms | Excerpts only. No full licence was read. BSE and US price sources unread. | BL-003. |
+| U-11 | F-020, F-035, F-036: data licence terms | Excerpts only. A first pass on 2026-12-07 read search summaries for SEC EDGAR, NSE and BSE (ADR-0006, "Licence reading"). No full licence was read. No vendor is chosen, so no vendor terms are read. US price sources are unread. | BL-003 stays open. |
 | U-12 | F-022: LLM reference | A cached copy, not the live documentation. No training cutoffs. Pinning of behaviour unknown. | Read the provider's model page at registration. |
 | U-13 | Option tables in ADR-0002 to 0004, 0007, 0009 and 0010 | Judgement from general knowledge, not sourced. | Owner review; challenge freely. |
 | U-14 | F-016: *Lowe v. SEC* | It concerned printed newsletters, not software. | Counsel. |
