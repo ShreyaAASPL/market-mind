@@ -1,6 +1,6 @@
 # Open questions and self-review
 
-Last updated: 2026-12-07. Covers docs 01 to 09 and ADR-0001 to 0010.
+Last updated: 2026-12-08. Covers docs 01 to 09 and ADR-0001 to 0011.
 
 ## 1. Decisions the owner needs to make
 
@@ -21,6 +21,8 @@ Last updated: 2026-12-07. Covers docs 01 to 09 and ADR-0001 to 0010.
 | Q-13 | Accept or reject the delivery loop, its risk tiers and the storyboard as tracker. D5 to D8 are already the owner's decisions; D1 to D4 and D9 to D11 are proposals. | ADR-0010; docs 08, 09 | Open |
 | Q-14 | Name the test runner, linter, formatter, type checker, import checker and secret scan, before BL-101 starts. | 09 §1; ADR-0002, 0007 | Open |
 | Q-15 | Say whether a real user's words may be published. The storyboard export and the prompt log are both public. | 08 §8; ADR-0010 | Open |
+| Q-16 | Accept or reject pull request review and merge protection for `main`, with Copilot as a commenter only. Say whether AI sessions get a machine account, so the owner can approve their pull requests. Without one, required approval must drop to zero. | ADR-0011 D1 to D7 | Open |
+| Q-17 | Say whether to move the repository into an organisation. It would enable merge queue and match prompt #12. | ADR-0011 D8; state.md §2.8 | Open |
 
 Other open questions are listed in [01 §5](01-epistemics.md#5-open-questions).
 
