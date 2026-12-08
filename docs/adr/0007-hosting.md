@@ -1,6 +1,6 @@
 # ADR-0007 · Hosting: an always-on managed host, GitHub for code and CI
 
-Status: **Proposed** (revised 2026-12-06 after ADR-0008; the earlier version chose one local machine) · No sign-up until accepted
+Status: **Accepted** (owner, 2026-12-07, prompt #24) (revised 2026-12-06 after ADR-0008; the earlier version chose one local machine). Acceptance does not choose a provider or region (Q-12) and does not authorise a sign-up or spend: those wait for Q-12 and the phase caps (Q-11, E-80).
 
 ## Context
 
