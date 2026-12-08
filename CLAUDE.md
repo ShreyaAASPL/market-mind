@@ -233,3 +233,15 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-07 · #21
 
 > commit and push the tools ADR with an issue and PR
+
+### 2026-12-07 · #22
+
+> accept adr - 011 and then the schema please
+>
+> and dir structure too
+
+### 2026-12-07 · #23
+
+> [The owner pasted the eight-step plan from the answer to prompt 19 a second time, with the two extra suggestions.]
+>
+> finish all this without stopping and merge to main - then report back what is done
