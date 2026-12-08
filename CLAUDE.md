@@ -191,3 +191,15 @@ Newest last. Verbatim, with date.
 ### 2026-12-08 · #21
 
 > check with main for merge conflicts, pull the latest main and then raise a PR with my updates adding me and copilot as a reviewer
+
+### 2026-12-08 · #22
+
+> use github mcp instead of the cli
+
+### 2026-12-08 · #23
+
+> add github mcp; here is my PAT: [token redacted: a secret is never logged, E-103]
+
+### 2026-12-08 · #24
+
+> okay now pull the latest main, check for safe merge and updates, see if my commit is reduntant with new changes on main, if not, finalise and raise a PR
