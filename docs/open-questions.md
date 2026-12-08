@@ -11,14 +11,14 @@ Last updated: 2026-12-07. Covers docs 01 to 09 and ADR-0001 to 0012.
 | Q-03 | Confirm `buy` as the only direction in v0. | 04 S-02 | Open |
 | Q-04 | Confirm Risk as two primitives, and INV-005. | ADR-0001 D2, D4 | Open |
 | Q-05 | Confirm the thresholds marked † (audit sample, 95 of 100, 20 readers, 80%, 200 gold items, missed days, 2-day alert disposal). | 03 §4, 06 §1 | Open |
-| Q-06 | Accept or reject each stack ADR. 0004 to 0007 were revised; 0009 is new. | ADR-0002 to 0007, 0009 | Open |
+| Q-06 | Accept or reject each stack ADR. 0004 to 0007 were revised; 0009 is new. | ADR-0002 to 0007, 0009 | **Partly done.** 0002, 0007 and 0011 accepted 2026-12-07. 0003, 0004, 0005, 0006 and 0009 are open. |
 | Q-07 | Name the approver, promoter and disposer for the paper phase. | OQ-005 | Open |
 | Q-08 | Say who the "buyers" are. It decides whether a trained model can be handed over. | OQ-012 | Open |
 | Q-09 | Regulatory posture per market. Blocks any release. | OQ-004 | Open |
 | Q-10 | Accept the AI-central ML-Ops design. | ADR-0008 | **Accepted**, all four readings confirmed |
 | Q-11 | Set the top-N cap, retraining cadence, calibration tolerance and phase budgets. | OQ-014 | Open |
 | Q-12 | Choose cloud provider and region. | OQ-013 | Open |
-| Q-13 | Accept or reject the delivery loop, its risk tiers and the storyboard as tracker. D5 to D8 and D12 are already the owner's decisions; D1 to D4 and D9 to D11 are proposals. | ADR-0010; docs 08, 09 | Open |
+| Q-13 | Accept or reject the delivery loop, its risk tiers and the storyboard as tracker. D5 to D8 and D12 are already the owner's decisions; D1 to D4 and D9 to D11 were proposals. | ADR-0010; docs 08, 09 | **Done** on 2026-12-07 (prompt 24): ADR-0010 accepted. |
 | Q-14 | Name the test runner, linter, formatter, type checker, import checker, secret scan and commit-hook runner, before BL-101 starts. With them, set the size and complexity limits for a unit (T-16). | 09 §1; ADR-0002, 0007; **ADR-0011 names the tools and sets the starting limits** | **Done** on 2026-12-07 (prompt 22). The licences are still to be read. |
 | Q-15 | Say whether a real user's words may be published. The storyboard export and the prompt log are both public. | 08 §8; ADR-0010 | Open |
 | Q-16 | Confirm the branch model a session drew from the git ground rules: the prefixes `feature/`, `bugfix/` and `release/`; one release branch per sprint; a sprint's stories merge into it and it merges into `main`; work outside a sprint goes to `main` through its own pull request. The other reading: every branch goes straight to `main`, and a release branch is cut only to batch. | 09 §12.1 | Open |
@@ -81,7 +81,7 @@ Full texts were not read for any source. Search summaries of the source pages we
 | C-17 | INV-027, doc 04 and ADR-0008 speak of three human gates. Doc 05 §1.4 lists four. | Resolved in doc 05: three operating gates (G-1 to G-3) and the owner's gate on the rules (G-4). |
 | C-18 | The storyboard was to stay internal. Its export is now public. | Decided by the owner (ADR-0010, D6). Nothing personal or confidential may be logged. Real users' words wait for Q-15. |
 | C-19 | "Fewest human inputs" against a named person at every guard. | Held deliberately. Routine inputs are reduced; guards are not (doc 08 §9). |
-| C-20 | Doc 09 sets rules for code that does not exist, on stack ADRs that are Proposed. | Open. Doc 09 §2 to §10 and §13 bind only once each ADR is accepted (Q-06). |
+| C-20 | Doc 09 sets rules for code that does not exist, on stack ADRs of which some are still Proposed. | Open. ADR-0002, 0007 and 0011 are accepted. Doc 09 §2 to §10 and §13 bind each rule once the ADR it relies on is accepted (Q-06). |
 | C-21 | A pull request must link an issue (E-108), yet issues are not the tracker (ADR-0010). | Held deliberately. The issue carries the link. The workbook stays the record (E-82). |
 | C-22 | `main` is protected by rule (E-106), yet every commit through prompt 14 was made directly on `main`. | Resolved for later changes. The history stays as it is. Every later change goes through a pull request, and the host has required one since 2026-12-07 (Q-17). |
 | C-23 | Convention over configuration (E-07) against values that must be registered, never fixed in code (E-73). | Held deliberately. A convention fixes how code is laid out and run. A threshold, limit or cap stays a rule version with a named author. |

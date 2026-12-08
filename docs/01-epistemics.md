@@ -167,7 +167,7 @@ Accessed 2026-12-06. Same levels as above.
 | OQ-003 | Recommendation horizon? | **Answered:** user-chosen. Read as "from a registered set" (ADR-0001, D3) | Owner |
 | OQ-004 | Regulatory posture? | **Open.** Blocks any external release (doc 04) | Owner, with counsel |
 | OQ-005 | Team and roles; who is the accountable human (INV-022)? | **Open.** Idea stage; no team. Proposed: the owner approves during paper trading | Owner |
-| OQ-006 | Constraints? | **Partly answered:** budget is not a constraint for now; baseline budgets are set later. Cloud, languages and PM tool proposed in ADRs | Owner |
+| OQ-006 | Constraints? | **Partly answered:** budget is not a constraint for now; baseline budgets are set later. Language answered by ADR-0002 and the PM tool by ADR-0010 (both Accepted 2026-12-07). Cloud and region still open (Q-12) | Owner |
 | OQ-007 | How do we establish a model's training cutoff when the stated date is vague (INV-014)? | Open | Tech lead |
 | OQ-008 | How are thresholds adjusted for trial count (INV-012)? | Open | Tech lead |
 | OQ-009 | Which horizons are in the registered set? Proposed: 1, 3, 6 and 12 months | Open | Owner |

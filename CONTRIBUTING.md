@@ -206,7 +206,7 @@ Review depends on what a change touches, not on its size ([doc 08 §5](docs/08-d
 | Medium | New behaviour or a schema | Checks, an independent review, and the owner's approval of the summary |
 | Low | Read-only reports and manual checks | Checks |
 
-The tiers are a proposal until ADR-0010 is accepted. Today the owner reviews every change.
+The tiers were accepted with ADR-0010. The owner reviews every High-tier change; no review is yet on record for the changes merged before 2026-12-07.
 
 ## The storyboard
 

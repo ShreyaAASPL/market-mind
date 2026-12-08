@@ -102,7 +102,7 @@ Set by the owner on 2026-12-07 (prompt #16). They bind every session and every c
 
 ## Delivery loop (from docs/08-delivery-loop.md)
 
-The loop is defined in doc 08 and proposed by ADR-0010, which the owner has not accepted yet. The skills in `.claude/` carry it out. Where a skill conflicts with a doc, the doc wins.
+The loop is defined in doc 08 and decided by ADR-0010, which the owner accepted on 2026-12-07. The skills in `.claude/` carry it out. Where a skill conflicts with a doc, the doc wins.
 
 - Start from the `delivery-loop` skill. It routes to one skill per stage: `dl-intake`, `dl-backlog`, `dl-sprint`, `dl-code`, `dl-validate`, `dl-ship`, `dl-observe`.
 - Read `.claude/state.md` (where things stand) and `.claude/memory.md` (what things are and where they live) at the start of a session. Leave `state.md` true at the end.
@@ -245,3 +245,11 @@ Interrupted by the owner before any work. Continued in #16.
 > [The owner pasted the eight-step plan from the answer to prompt 19 a second time, with the two extra suggestions.]
 >
 > finish all this without stopping and merge to main - then report back what is done
+
+### 2026-12-07 · #24
+
+> accept adrs 0002, 0007 and 0010
+
+### 2026-12-07 · #25
+
+> commit, push, PR and merge
