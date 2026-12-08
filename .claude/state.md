@@ -149,6 +149,7 @@ None. No sprint has been proposed.
 | 0008 | AI at the centre, with human gates | Accepted |
 | 0009 | ML tooling | Proposed |
 | 0010 | Delivery loop, storyboard as tracker, session harness | Proposed |
+| 0011 | Pull request review and merge protection for `main` | Proposed |
 
 Docs 08 (delivery loop) and 09 (engineering conventions) are Proposed under ADR-0010.
 
@@ -163,6 +164,7 @@ Owner decisions that hold a stage shut:
 | Q-13 Accept or reject ADR-0010 (stories DL-05, DL-06) | Stage 3 and later. Until then risk tiers are proposals and the owner reviews every change. |
 | Q-14 Name the test runner, linter, formatter, type checker, import checker and secret scan | Stage 4 (ST-101) |
 | Q-15 May a real user's words be published | The first commit that would carry them |
+| Q-16 Accept or reject ADR-0011; machine account for sessions | Enabling the ruleset and Copilot review. Pushing `.github/` starts the `checks` workflow. |
 
 ### 2.5 Components
 
@@ -207,11 +209,11 @@ One person holds every role today (risk R-11, flag X-01).
 
 Writes that could not be made because the workbook was open in Excel. Apply them first, in order, when it is closed. Remove a row once it is applied.
 
-None.
+The workbook is not on the machine used on 2026-12-08, so this waits for the machine that holds it.
 
 | # | Since | What | How |
 |---|---|---|---|
-| – | – | – | – |
+| 1 | 2026-12-08 | Draft story for ADR-0011 under `EP-00`: "As the owner, I want every change to `main` to pass required checks, a Copilot review and my approval, so that nothing merges unread." Acceptance: a direct push to `main` is refused; a pull request with a failing `docs-check` cannot merge; a Copilot review is requested on open and on each push; Copilot's review does not count as an approval. Risk tier High. Depends on DL-10. Source intake: IN-030, IN-032. | `-Action add -Sheet Stories`, `Epic ID` = `EP-00` (gets the next `DL-nn`); then `-Action export` |
 
 `.claude/pending/` still holds a superseded spec from before prompt #13. It is git-ignored and safe to delete. Its script refuses to run on the migrated workbook. Do not replay it. A session was refused permission to delete the folder; the owner can remove it.
 
@@ -220,7 +222,8 @@ None.
 | | |
 |---|---|
 | Remote | `bc0de0/market-mind` on GitHub, public. Renamed from `hexdef` on 2026-12-06 (prompt #12). |
-| Open point | The prompt said to keep it in the `hexdef` organisation. It is on a personal account and was never in that organisation. A transfer is the owner's call and has not been made. |
+| Open point | The prompt said to keep it in the `hexdef` organisation. It is on a personal account and was never in that organisation. A transfer is the owner's call and has not been made (Q-17). |
+| Protection of `main` | None today. Proposed in ADR-0011; files drafted in `.github/` on 2026-12-08, not committed. |
 | Committed and pushed | Everything through prompt #14, on 2026-12-07, at the owner's request: docs 08 and 09, ADR-0010, the harness in `.claude/`, and the storyboard export. |
 | Never committed | `storyboard.xlsx`, `.env`, `.claude/pending/`, `data/` |
 | Licence | MIT |
@@ -279,3 +282,5 @@ Append only. Newest last. One line per move, with who made it and the evidence.
 | 2026-12-07 | Helper script | Gained the `export` action. No guard changed. | Session, prompt #14 | `storyboard.ps1` |
 | 2026-12-07 | Docs check; rule files | – → first version | Session, prompt #14 | `check_docs.py`: no findings; `.claude/rules/` |
 | 2026-12-07 | Repository | Local only since prompt #6 → pushed to `origin/main` | Session, at the owner's request (prompt #14) | `git log origin/main` |
+| 2026-12-08 | `dev-nm` | Fast-forwarded to `origin/main` (`98aba21`) | Session, at the owner's request (prompt #17) | `git log` |
+| 2026-12-08 | ADR-0011; `.github/` files | – → Proposed; drafted, not committed | Session, at the owner's request (prompts #19, #20) | `docs/adr/0011-pr-review-and-merge-protection.md` |
