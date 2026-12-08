@@ -265,3 +265,7 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-07 · #28
 
 > fix the story and epic yourself - use operator as the profile for now full permission to run the sprint and begin the acceptance criteria for the next one
+
+### 2026-12-07 · #29
+
+> stop focusing on the workbook we skip that for now finish the sprint

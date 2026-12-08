@@ -1,0 +1,56 @@
+# The hooks of ADR-0011 D6. One command runs them all, here and in CI:
+#   uv run python -m pre_commit run --all-files
+# Install the commit hook once with: uv run python -m pre_commit install
+# Each tool runs as Python code (python -m ...), not through a generated launcher,
+# because some machines block the unsigned launchers a virtual environment makes.
+repos:
+  - repo: local
+    hooks:
+      - id: ruff-check
+        name: ruff check (lint and size limits)
+        entry: uv run python -m ruff check
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: ruff-format
+        name: ruff format (format check)
+        entry: uv run python -m ruff format --check
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: mypy
+        name: mypy (strict types)
+        entry: uv run python -m mypy
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: import-linter
+        name: import-linter (INV-024 contracts)
+        entry: uv run python -c "from importlinter.cli import lint_imports_command; lint_imports_command()"
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: pytest
+        name: pytest (unit and invariant tests)
+        entry: uv run python -m pytest -q
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: gitleaks-staged
+        name: gitleaks (staged changes)
+        entry: gitleaks git --pre-commit --staged --redact --no-banner
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: gitleaks-history
+        name: gitleaks (commit history and messages)
+        entry: gitleaks git --redact --no-banner
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: docs-check
+        name: docs check (IDs, links, sections, export)
+        entry: uv run python .claude/skills/dl-validate/scripts/check_docs.py
+        language: system
+        pass_filenames: false
+        always_run: true

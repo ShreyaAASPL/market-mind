@@ -113,6 +113,7 @@ flowchart LR
 | [0010](docs/adr/0010-delivery-loop-and-storyboard.md) | A gated delivery loop, the storyboard as tracker, a session harness | Accepted |
 | [0011](docs/adr/0011-engineering-tools.md) | Engineering tools: pytest, Ruff, mypy, import-linter, gitleaks, pre-commit | Accepted |
 | [0012](docs/adr/0012-data-schema-and-repository-layout.md) | Data schema (five schemas, append-only events) and the repository layout | Proposed |
+| [0013](docs/adr/0013-lock-file-and-one-command.md) | uv lock file, hatchling, the one local command and pinned CI | Proposed |
 
 ## How we work
 
