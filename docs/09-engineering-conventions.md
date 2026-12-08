@@ -1,6 +1,6 @@
 # 09 · Engineering conventions
 
-Status: Proposed under [ADR-0010](adr/0010-delivery-loop-and-storyboard.md) (D11). The ground rules of §1.1 are decided by the owner (D12). · Last updated: 2026-12-07 · Depends on: [01](01-epistemics.md)–[08](08-delivery-loop.md)
+Status: Accepted under [ADR-0010](adr/0010-delivery-loop-and-storyboard.md) (D11). The ground rules of §1.1 are decided by the owner (D12). · Last updated: 2026-12-07 · Depends on: [01](01-epistemics.md)–[08](08-delivery-loop.md)
 
 The rules for writing code, tests and docs in this repository. Each rule names what it protects and what checks it.
 
