@@ -1,6 +1,6 @@
 # ADR-0012 · Data schema and repository layout
 
-Status: **Proposed** · Date: 2026-12-07 · Asked for by the owner (CLAUDE.md prompt log, #22). Builds on the primitives of doc 02 §5, the components of doc 05 §1.3 and the data rules of doc 09 §5.
+Status: **Accepted** (owner, 2026-12-07, prompt #30) · Date: 2026-12-07 · Asked for by the owner (CLAUDE.md prompt log, #22). Builds on the primitives of doc 02 §5, the components of doc 05 §1.3 and the data rules of doc 09 §5.
 
 This is a logical design. It holds no SQL and no code. It is the input to BL-101 (layout) and BL-102 (the first tables). The branch `dev-nm` also proposes an ADR-0011 (issue #3); that ADR renumbers when it merges.
 
@@ -184,7 +184,7 @@ The package names `mm_generation`, `mm_evaluation` and `mm_returns` are proposal
 ## Consequences
 
 - BL-101 can create the layout and wire the import contracts. BL-102 can write the `pit` migration against D3.
-- Q-18 asks the owner to accept or amend this design. It binds nothing until then.
+- The owner accepted this design (Q-18). Its open points stay open, and open point 1 (where the gate commands live) must be settled before ST-105.
 - A change to D1, D3 or D4 is High tier. It touches a human gate or an access rule.
 - The user-facing surface reads only through the `reader` role, so no profile field can arrive by that route (E-38).
 

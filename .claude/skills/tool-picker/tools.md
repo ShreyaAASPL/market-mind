@@ -10,9 +10,9 @@ An ADR is the record of a decision. This file is an index of them. If the two di
 |---|---|---|---|---|
 | Prompt log | `CLAUDE.md`, section "Prompt log" | Decided | Owner, prompt #1 | Every prompt, word for word |
 | Decision record | ADRs in `docs/adr/` | Decided | Kickoff; CONTRIBUTING.md | Docs 01 and 02 change only through one |
-| Intake, epics, stories | Excel workbook `storyboard.xlsx`. The file is never committed. | Decided | Owner, prompt #8; ADR-0010 D5 (Accepted) | Doc 08 §8. OQ-006 answered for the tracker by ADR-0010 (Accepted). Story DL-05. |
-| Storyboard in git | CSV export in `storyboard/`, one file per sheet | Decided | Owner, prompt #14; ADR-0010 D6 (Accepted) | Public. Generated; never edited by hand. |
-| Workbook access and export | `storyboard.ps1`, through Excel on Windows | In use | ADR-0010 D5 (Accepted); story DL-03 | Enforces the story state machine. A change to it is High tier. |
+| Intake, epics, stories | The CSV files in `storyboard/`, edited by pull request | Decided | Owner, prompt #31; ADR-0015 (Proposed, in force) | Doc 08 §8. Amends ADR-0010 D5. The workbook is optional. |
+| Storyboard guards | The `board` category of the docs check | In use | ADR-0015 D3 | Lists, the Ready rule, epic counts. A change to it is High tier. |
+| Workbook access and export (optional) | `storyboard.ps1`, through Excel on Windows | In use | ADR-0010 D5; story DL-03; ADR-0015 D2 | Not the record. Export needs `-ForceOverwrite`. A change to it is High tier. |
 | Coding and drafting | Claude Code sessions, guided by the skills and rules in `.claude/` | In use | Owner, prompts #7, #9 and #14; ADR-0010 D8 (Accepted) | One person starts each session |
 | Engineering rules | Doc 09; summaries in `.claude/rules/`, loaded by file path | In use | Owner, prompt #14; ADR-0010 D11 (Accepted) | The doc outranks the summaries |
 | Docs check | `check_docs.py`, Python standard library | In use | Owner, prompt #14; doc 09 E-93, E-97 | IDs, links, section references, registers, the export. Read-only. |
@@ -35,6 +35,7 @@ An ADR is the record of a decision. This file is an index of them. If the two di
 | Language and layout | Python; three packages: generation, evaluation, shared returns library | Decided | ADR-0002 (Accepted) | |
 | CI | On GitHub; runs tests, lint, the import check and leak tests on every change | Decided | ADR-0007 (Accepted) | Built by ST-101 |
 | Test runner, linter, formatter, type checker, import checker | pytest; Ruff (lint and format); mypy strict; import-linter | In use | ADR-0011 (Accepted); built by ST-101 | Doc 09 says what each must do. The linter must hold the size and complexity limits for a unit (E-18). |
+| Lock file, workspace, the one local command | uv with `uv.lock`; hatchling; `uv run python -m pre_commit run --all-files` | In use | ADR-0013 (Accepted) | Built by ST-101. Tools run as `python -m` where a launcher is blocked. |
 | Commit-hook runner | pre-commit | Decided | ADR-0011 D6; Q-14; doc 09 E-68 | Runs the checks before a commit. Shift left is the owner's rule (prompt #16); the tool is chosen. |
 | Secret and data scan | gitleaks | Decided | ADR-0011 D5; Q-14 | Needed by stage 5. It must also read commit messages and logs (E-75, E-76). |
 | Containers and infrastructure as code | "Everything is defined as code and runs in containers" | Decided | ADR-0007 (Accepted) | Tool names open |
@@ -67,7 +68,7 @@ Facts about the working environment, not decisions about the product.
 
 | Need | Use | Do not use |
 |---|---|---|
-| Read or change the workbook | `storyboard.ps1` | Saving with openpyxl or pandas. Reading with them is fine. |
+| Change the storyboard | Edit `storyboard/*.csv` in a pull request; run the docs check | Saving a workbook with openpyxl or pandas |
 | Read and edit repository files | The session's file tools | – |
 | GitHub actions on the remote | `gh` and `git`, only when the owner asks. Merge with `gh pr merge --merge`. | A push to `main`; a force-push; a squash or rebase merge; skipping hooks |
 | Use a secret | By its name, from the environment. Read names from `.env.example`. | Opening or printing `.env`; a value on a command line, in a prompt or in a file |

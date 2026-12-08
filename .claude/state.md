@@ -4,7 +4,7 @@ Last updated: 2026-12-07 · after prompt #21
 
 This file says **where things stand**. [memory.md](memory.md) says what things are and where they live. The rules for moving between states are in §1. The current state is in §2. What moved, and when, is in §3.
 
-The workbook is the record for stories and intake. This file is the record for everything else in the delivery loop. If this file and the workbook disagree, the workbook is right; correct this file.
+The CSV files in `storyboard/` are the record for stories and intake (ADR-0015, prompt #31). This file is the record for everything else in the delivery loop. If this file and the CSV files disagree, the CSV files are right; correct this file.
 
 The story state machine in §1.1 is the working copy of [doc 08 §4](../docs/08-delivery-loop.md#4-life-of-a-story). If the two disagree, the doc is right.
 
@@ -130,13 +130,23 @@ Every story cites a user voice. The delivery-loop stories cite `IN-019`, `IN-028
 
 ### 2.3 Sprints
 
-One sprint is proposed. None is approved.
+One sprint is closed (SP-01) and one is proposed (SP-02).
 
 | Sprint | Dates | Goal | Stories | Release branch | Approved by, on | State |
 |---|---|---|---|---|---|---|
 | SP-01 | 2026-12-07 | A change can be checked by code before it merges: tests, style, types, imports and secrets, locally and in CI | `ST-101` (High tier; proposed size M; crosses TB-7) | `release/SP-01` (cut and pushed 2026-12-07) | Owner, 2026-12-07, by instruction (prompt #29: "finish the sprint"). The owner chose to skip the workbook. | **Closed 2026-12-07** by the owner's instruction. `ST-101` was built on `feature/ST-101-skeleton-ci` (pull request #34) and released by #35 (`2093435`). The workbook still reads Draft, with no valid confirmation, no size and no epic rank. The record of the sprint is this row, issue #21 and its pull requests. |
 
-The workbook, read on 2026-12-07 (left as it is by the owner's choice, prompt #29): `Confirmed by owner` holds the text "Confirmed " with a trailing space. The drop-down offers Yes or No, so the check does not count it and `Ready check` stays "Not ready". Only the owner sets that cell, so a session has not touched it.
+**Proposed, not approved: sprint SP-02.** Written 2026-12-07 from the storyboard export. The workbook was skipped (prompt #29), so no story is Ready there.
+
+| Sprint | Goal | Stories | Release branch |
+|---|---|---|---|
+| SP-02 | The first records can be stored and checked: the point-in-time schema is created by a numbered migration, the database refuses to change what was recorded, and the build refuses an outbound release path or a profile field | A new backlog item for the database and migration harness (size M, High tier, 3 slots, crosses TB-3); `ST-102` (M, Medium, 2 slots, crosses TB-3); `ST-211` (S, High, 2 slots, crosses TB-7). 7 slots in all; the owner has not stated how many are available. `ST-211` is the cut line. | `release/SP-02`, not cut |
+
+Left out: `ST-105` (needs a named Promoter, Q-07, and ADR-0012 open point 1, the place of the gate commands). `ST-103`, `ST-104` and `ST-106` (depend on `ST-102`). The data stories (`ST-003`, `ST-004`) are decisions and research, not code.
+
+What sprint 2 needs first: the machine has no PostgreSQL and no Docker. A new tool decision is needed before any database code (E-80): the driver, the migration runner and how tests get a database (a service container in CI; a local install on the developer machine). It would be proposed as a new ADR before the sprint starts.
+
+`ST-101`'s cell `Confirmed by owner` held the text "Confirmed " with a trailing space, which no list allows. A session blanked it on 2026-12-07 so the docs check passes (prompt #31). The owner sets it to `Yes` through a pull request. A session has not set it.
 
 A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut when the first story starts.
 
@@ -155,8 +165,9 @@ A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut wh
 | 0009 | ML tooling | Proposed |
 | 0010 | Delivery loop, storyboard as tracker, session harness | Accepted |
 | 0011 | Engineering tools (answers Q-14). The branch `dev-nm` also proposes an ADR-0011; the one that merges second renumbers. | Accepted |
-| 0012 | Data schema and repository layout (Q-18) | Proposed |
-| 0013 | Lock file, workspace layout and the one local command (Q-19) | Proposed |
+| 0012 | Data schema and repository layout (Q-18) | Accepted |
+| 0013 | Lock file, workspace layout and the one local command (Q-19) | Accepted |
+| 0015 | The storyboard CSV files are the record (Q-22). In force by the owner's instruction, prompt #31. | Proposed |
 
 Docs 08 (delivery loop) and 09 (engineering conventions) are Accepted under ADR-0010.
 
@@ -225,7 +236,7 @@ Writes that could not be made because the workbook was open in Excel. Apply them
 
 | # | Since | What | How |
 |---|---|---|---|
-| 1 | 2026-12-07 | `ST-105`, column `Notes`, set to: "Crosses TB-3 (processes to records) and TB-5 (people to gates). STRIDE pass: spoofing (a stage change names an active promoter), tampering (insert-only tables and roles, E-30 and E-31), repudiation (every stage event carries its actor and evidence), elevation (only the gate role writes stage events, E-06). Tables are those of ADR-0012 (Proposed; Q-18). Needs a named Promoter (Q-07) before it can be confirmed. Planned for sprint 2, after ST-101." | `-Action set -Sheet Stories -Id ST-105 -Column Notes -Value <text>`, then `check` and `export` |
+| – | – | None. The CSV files are edited directly now (ADR-0015); the ST-105 Notes write was applied on 2026-12-07. | – |
 
 `.claude/pending/` still holds a superseded spec from before prompt #13. It is git-ignored and safe to delete. Its script refuses to run on the migrated workbook. Do not replay it. A session was refused permission to delete the folder; the owner can remove it.
 
@@ -237,7 +248,7 @@ Writes that could not be made because the workbook was open in Excel. Apply them
 | Open point | The prompt said to keep it in the `hexdef` organisation. It is on a personal account and was never in that organisation. A transfer is the owner's call and has not been made. |
 | Committed and pushed | Everything through prompt #14 went straight to `main` on 2026-12-07, at the owner's request. The work of prompts #16 to #19 (the ground rules) went through issue #2, the branch `feature/2-ground-rules` and pull request #4, merged into `main` with a merge commit on 2026-12-07 at the owner's request (prompt #18). |
 | Not committed | Nothing |
-| Never committed | `storyboard.xlsx`, `.env`, `.claude/pending/`, `data/` |
+| Never committed | `.env`, `.claude/pending/`, `data/`, any workbook but `storyboard.xlsx` |
 | Licence | MIT |
 
 The code host, read on 2026-12-07 with `gh`. The settings for `main` were switched on the same day, at the owner's request (prompt #18).
@@ -350,3 +361,7 @@ Append only. Newest last. One line per move, with who made it and the evidence.
 | 2026-12-07 | Story `ST-101` | Built: packages, hooks, CI, invariant tests, ADR-0013 (Proposed). Acceptance tests were written by the building session, not a separate one; the owner said an independent reviewer sits outside the loop. | Session, prompt #29 | Pull request into `release/SP-01`; 32 tests pass; the one command is green |
 | 2026-12-07 | Sprint `SP-01` | Running → Closed. `ST-101` merged into `release/SP-01` (#34) and released into `main` (#35, `2093435`). The one command and CI are green. | Session, by the owner's instruction (prompt #29) | Pull requests #34, #35; CI run on both |
 | 2026-12-07 | Next | `ST-105` is redrafted and still Draft. It needs a named Promoter (Q-07) and ADR-0012 accepted (Q-18) before sprint 2. | – | §2.9 |
+| 2026-12-07 | ADR-0012, ADR-0013 | Proposed → Accepted | Owner, prompt #30. Recorded by a session. | The ADR status lines; README |
+| 2026-12-07 | Sprint `SP-02` | – → Proposed, not approved | Session, prompt #30 | §2.3 |
+
+| 2026-12-07 | Storyboard record | Workbook → CSV files in `storyboard/`, edited by pull request; guards moved into the docs check | Owner, prompt #31. ADR-0015 (Proposed, in force). | ADR-0015; doc 08 §8 |

@@ -2,11 +2,11 @@
 
 The state of the work: what users need, the outcomes we group it under, and the stories we build. [Doc 08 §8](../docs/08-delivery-loop.md#8-the-storyboard) has the rules.
 
-These files are **generated**. Do not edit them. The next export overwrites them.
+These files are **the record** ([ADR-0015](../docs/adr/0015-storyboard-csv-is-the-record.md)). Edit them directly, in a pull request. The docs check guards them: values come from `lists.csv`, `Ready check` follows the rule, an epic's counts equal its stories. Only the owner sets `Confirmed by owner` and `Owner rank`.
 
 ```mermaid
 flowchart LR
-    W[(storyboard.xlsx<br/>working copy, not committed)] -- export --> E[storyboard/*.csv<br/>committed]
+    P[Pull request] -- edits --> E[(storyboard/*.csv<br/>the record)]
     E --> R[Readers, reviewers,<br/>the docs check]
 ```
 
@@ -21,7 +21,7 @@ flowchart LR
 | [lists.csv](lists.csv) | Row of the allowed values. One column per list. | – |
 | [guide.csv](guide.csv) | Line of the workbook's own guide | – |
 
-The workbook's Board sheet is not exported. It holds only counts over the other sheets.
+The old workbook's Board sheet is not kept. It held only counts over the other sheets.
 
 ## How to read it
 
@@ -33,7 +33,7 @@ The workbook's Board sheet is not exported. It holds only counts over the other 
 | `Confirmed by owner`, `Owner rank` | Set only by the owner. Blank means not yet decided. |
 | `Ready check` | Computed, never typed. A story is Ready when it is complete and the owner has confirmed it. |
 | `Status` | Moves only along the transitions in [doc 08 §4](../docs/08-delivery-loop.md#4-life-of-a-story). |
-| Computed columns | `Stories citing this`, `Epic`, `Ready check` and the counts on epics are exported as values. |
+| Computed columns | `Stories citing this`, `Epic`, `Ready check` and the counts on epics are values kept true by hand. The docs check fails when they are wrong. |
 
 ## Every intake record is emulated
 
@@ -55,12 +55,8 @@ Open an issue and say what you need, in your own words. A maintainer logs it as 
 | Dates | `yyyy-MM-dd` |
 | Empty | An empty field. A dash (`–`) means "none, on purpose". |
 
-## To refresh it
+## To change it
 
-Maintainers only. It needs Windows and Excel, and the workbook on that machine.
+Edit the CSV in a branch, keep the computed columns true by hand, run `python .claude/skills/dl-validate/scripts/check_docs.py`, and open a pull request. Use plain CSV: UTF-8, no BOM, LF line ends, a trailing newline.
 
-```text
-powershell -NoProfile -ExecutionPolicy Bypass -File .claude/skills/delivery-loop/scripts/storyboard.ps1 -Action export
-```
-
-The export is refreshed after every write to the workbook. One commit carries the whole export.
+The optional workbook helper can still export. It refuses to overwrite these files unless given `-ForceOverwrite`.

@@ -1,6 +1,6 @@
 # ADR-0013 · Lock file, workspace layout and the one local command
 
-Status: **Proposed** · Date: 2026-12-07 · Settles the points ADR-0011 left open, so that story ST-101 can be built (CLAUDE.md prompt log, #29).
+Status: **Accepted** (owner, 2026-12-07, prompt #30) · Date: 2026-12-07 · Settles the points ADR-0011 left open, so that story ST-101 can be built (CLAUDE.md prompt log, #29).
 
 ## Context
 
@@ -24,12 +24,12 @@ Status: **Proposed** · Date: 2026-12-07 · Settles the points ADR-0011 left ope
 
 | ID | Decision | State |
 |---|---|---|
-| D1 | The workspace is managed with uv. `uv.lock` is committed and CI installs with `--locked`. | Proposed |
-| D2 | The three packages build with hatchling. | Proposed |
-| D3 | The one local command is `uv run python -m pre_commit run --all-files`. CI runs the same. | Proposed |
-| D4 | Each tool runs as `python -m ...` inside its hook. | Proposed |
-| D5 | Gitleaks 8.30.1 is installed from its release, with the checksum checked. | Proposed |
-| D6 | GitHub Actions are pinned to a commit. | Proposed |
+| D1 | The workspace is managed with uv. `uv.lock` is committed and CI installs with `--locked`. | Accepted |
+| D2 | The three packages build with hatchling. | Accepted |
+| D3 | The one local command is `uv run python -m pre_commit run --all-files`. CI runs the same. | Accepted |
+| D4 | Each tool runs as `python -m ...` inside its hook. | Accepted |
+| D5 | Gitleaks 8.30.1 is installed from its release, with the checksum checked. | Accepted |
+| D6 | GitHub Actions are pinned to a commit. | Accepted |
 
 ## Consequences
 

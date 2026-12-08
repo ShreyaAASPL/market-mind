@@ -28,9 +28,10 @@ build/
 # Node
 node_modules/
 
-# The storyboard workbook is the working copy and is never committed.
-# Its rows are committed as CSV in storyboard/, written by the helper's export action.
+# Workbooks are ignored, except the storyboard workbook, which the owner chose to commit (prompt #32).
+# The CSV files in storyboard/ are the record (ADR-0015); the committed workbook is a snapshot, never a source.
 *.xlsx
+!/storyboard.xlsx
 *.xlsm
 ~$*
 # Writes to the workbook that are waiting for it to be closed.

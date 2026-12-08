@@ -18,7 +18,7 @@ Validation answers two questions. Does the change do what the story says? Does i
 | 3 | CI exists (ST-101). Until it does, this stage is not enabled; see state.md §2.1. |
 | 4 | This session did not write the change |
 
-One check runs today, before the stage is enabled: the docs check. Run it after any change to a doc, a skill, a rule or the storyboard export. See [The docs check](#the-docs-check).
+One check runs today, before the stage is enabled: the docs check. Run it after any change to a doc, a skill, a rule or a storyboard file. See [The docs check](#the-docs-check).
 
 ## Checks
 
@@ -37,7 +37,7 @@ A check that did not run is not a pass. Report it as "not run", with the reason.
 | Cutoff guard | No evaluation at or before a model's cutoff | INV-014 | ST-207 |
 | Boundary checks | No outbound release path; no profile field | RB-1, RB-2, RB-3 | ST-211 |
 | Secret and data scan | No secret, licensed data or model artefact in the change, its commit messages, its pull request or its logs | RB-6; E-75, E-76 | Tool not chosen; see [tools.md](../tool-picker/tools.md) |
-| Docs check | Cited IDs exist; links and section references resolve; the README lists every doc and ADR with its status; the storyboard export agrees with doc 06 | E-93, E-97 | Built: `scripts/check_docs.py` |
+| Docs check | Cited IDs exist; links and section references resolve; the README lists every doc and ADR with its status; the storyboard files agree with doc 06, with their lists and with the Ready rule | E-93, E-97 | Built: `scripts/check_docs.py` |
 | Docs trace | Docs changed with the code; doc 07 still traces; each claim is true to its source | Doc 06 §4 | A reader. No script can do it. |
 
 A check exists only once its building story is Done. Before that, mark it "not built" in the report. Do not replace it with a judgement.
@@ -58,7 +58,7 @@ It needs Python 3 and nothing else. It reads files and changes nothing. Exit cod
 | `links` | A relative link to a missing file or a missing heading |
 | `sections` | A section reference, such as `05 §1.4`, to a section that does not exist |
 | `register` | A doc or ADR missing from the README; an ADR status that differs between the ADR, the README and state.md |
-| `board` | An export that disagrees with itself or with doc 06: a story without its backlog item, a wrong count, an intake record from the Owner or Operator |
+| `board` | A storyboard file that disagrees with itself, its lists or doc 06: a value off its list, a wrong `Ready check`, a story past Draft that is not Ready, a wrong epic count, a story without its backlog item, an intake record from the Owner or Operator |
 | `diagrams` | A Mermaid block that is not closed or starts with an unknown diagram type. It does not parse the diagram. |
 | `hygiene` | Trailing whitespace, a tab, a missing final newline |
 

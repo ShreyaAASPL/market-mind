@@ -21,11 +21,11 @@ This file says **what things are and where they live**. [state.md](state.md) say
 | Object | ID | Lives in | Made by | Its state is kept in |
 |---|---|---|---|---|
 | Owner prompt | `#n` | CLAUDE.md, "Prompt log" | Every session, first thing | – |
-| Persona | Name | Workbook, sheet Personas | Owner | – |
-| Intake record | `IN-nnn` | Workbook, sheet Intake | dl-intake | Column Disposition |
-| Epic | `EP-nn` | Workbook, sheet Epics | Owner, with a session | Formulas on the sheet |
-| Product story | `ST-nnn` | Workbook, sheet Stories | dl-intake | Columns Status and Ready check |
-| Delivery-loop story | `DL-nn` | Workbook, sheet Stories, epic EP-00 | dl-intake | Same |
+| Persona | Name | `storyboard/personas.csv` | Owner | – |
+| Intake record | `IN-nnn` | `storyboard/intake.csv` | dl-intake | Column Disposition |
+| Epic | `EP-nn` | `storyboard/epics.csv` | Owner, with a session | Counts kept true by hand; the docs check tests them |
+| Product story | `ST-nnn` | `storyboard/stories.csv` | dl-intake | Columns Status and Ready check |
+| Delivery-loop story | `DL-nn` | `storyboard/stories.csv`, epic EP-00 | dl-intake | Same |
 | Sprint | `SP-nn` | state.md §2.3. No sheet yet (DL-08). | dl-sprint; approved by the owner | state.md §2.3 |
 | Change | Branch `feature/<ID>-<name>` or `bugfix/<ID>-<name>`; one pull request; one linked issue | git and GitHub | dl-code | GitHub |
 | Release | Branch `release/<sprint ID>`; a merge into `main` | git and GitHub | dl-ship. The owner makes the merge or asks for it. | GitHub. Deployment is not designed (DL-11). |
@@ -36,10 +36,10 @@ This file says **what things are and where they live**. [state.md](state.md) say
 | Tool pick | A row | `skills/tool-picker/tools.md` | tool-picker | The row's status |
 | Loop stage | 1 to 7 | `skills/dl-*/SKILL.md` | – | state.md §2.1 |
 | Component state | `C-nn` | state.md §2.5 | Derived from stories | state.md §2.5 |
-| Storyboard export | One CSV file per sheet | `storyboard/` | The helper's `export` action, after every write | git |
+| Storyboard files | One CSV file per sheet | `storyboard/` | A pull request (ADR-0015); never the workbook export | git |
 | Rule file | Name | `.claude/rules/` | A session, when the owner asks | – |
 
-The workbook is `storyboard.xlsx` in the repository root. The file is never committed. Its rows are exported to `storyboard/` as CSV, and that export is committed and public (prompt #14; ADR-0010 D6).
+The CSV files in `storyboard/` are the record, edited directly by pull request (prompt #31; ADR-0015, which amends ADR-0010 D5 and D6). `storyboard.xlsx` is optional, committed as a snapshot by the owner's choice (prompt #32), and never a source.
 
 The delivery terms are defined in doc 08 §2. They are not primitives.
 
@@ -122,7 +122,7 @@ flowchart LR
 | Branch names, bases and targets; commits; pull requests; issues; merging | 09 §12; `rules/git.md`; CONTRIBUTING.md |
 | Secrets; trust boundaries; the STRIDE questions | 09 §9 and §13; `rules/security.md` |
 | What is switched on at the code host | state.md §2.8 |
-| The state of a story or an intake record | The workbook; or `storyboard/*.csv` without Excel |
+| The state of a story or an intake record | `storyboard/*.csv` |
 | What is undecided | open-questions.md; state.md §2.4 |
 | Which tool | skills/tool-picker/tools.md |
 | Whether the docs still hold together | `python .claude/skills/dl-validate/scripts/check_docs.py` |

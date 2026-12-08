@@ -112,9 +112,10 @@ flowchart LR
 | [0009](docs/adr/0009-ml-tooling.md) | ML libraries; our own registry as the record | Proposed |
 | [0010](docs/adr/0010-delivery-loop-and-storyboard.md) | A gated delivery loop, the storyboard as tracker, a session harness | Accepted |
 | [0011](docs/adr/0011-engineering-tools.md) | Engineering tools: pytest, Ruff, mypy, import-linter, gitleaks, pre-commit | Accepted |
-| [0012](docs/adr/0012-data-schema-and-repository-layout.md) | Data schema (five schemas, append-only events) and the repository layout | Proposed |
-| [0013](docs/adr/0013-lock-file-and-one-command.md) | uv lock file, hatchling, the one local command and pinned CI | Proposed |
+| [0012](docs/adr/0012-data-schema-and-repository-layout.md) | Data schema (five schemas, append-only events) and the repository layout | Accepted |
+| [0013](docs/adr/0013-lock-file-and-one-command.md) | uv lock file, hatchling, the one local command and pinned CI | Accepted |
 | [0014](docs/adr/0014-pr-review-and-merge-protection.md) | Pull request review and merge protection for `main`; Copilot comments, never approves | Proposed |
+| [0015](docs/adr/0015-storyboard-csv-is-the-record.md) | The storyboard CSV files are the record; amends ADR-0010 D5 and D6 | Proposed |
 
 ## How we work
 
@@ -122,7 +123,7 @@ A user's need moves through seven stages: intake, backlog, sprint, code, validat
 
 | Where | What |
 |---|---|
-| [storyboard/](storyboard/README.md) | User needs, epics and stories, exported as CSV from the working workbook |
+| [storyboard/](storyboard/README.md) | User needs, epics and stories as CSV files: the record, edited by pull request |
 | [docs/06-project-plan.md](docs/06-project-plan.md) | The definition of each backlog item |
 | [.claude/](.claude/) | Skills, rules, state and memory for AI coding sessions |
 | [CLAUDE.md](CLAUDE.md) | Standing rules for those sessions, and the log of every prompt |

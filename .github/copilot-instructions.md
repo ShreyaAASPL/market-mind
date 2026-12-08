@@ -17,7 +17,7 @@ The rules live in `/docs`. `CLAUDE.md` summarises them. When this file and a doc
 | A path that sends a recommendation outside the project | RB-1, RB-2 |
 | A field that stores a user's financial profile | RB-3 |
 | A random train/validation split, or no gap of one horizon | CLAUDE.md "AI rules" |
-| A secret, `.env`, `storyboard.xlsx`, licensed data or a model artefact in the diff | doc 09 E-103 |
+| A secret, `.env`, a workbook other than `storyboard.xlsx`, licensed data or a model artefact in the diff | doc 09 E-103 |
 | A backtest presented as performance, or a promise of returns | RB-4, INV-026 |
 
 ## Also check

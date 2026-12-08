@@ -1,6 +1,6 @@
 ---
 name: dl-backlog
-description: Stage 2 of the market-mind delivery loop - keep the backlog in storyboard.xlsx ordered and buildable. Use this skill whenever the request is about epics, grouping stories, the order of work, dependencies between stories, splitting a story that is too big, sizing, parking or rejecting a story, "what comes first", "what is blocked", or keeping the storyboard in step with the backlog in docs/06-project-plan.md.
+description: Stage 2 of the market-mind delivery loop - keep the backlog in storyboard/stories.csv ordered and buildable. Use this skill whenever the request is about epics, grouping stories, the order of work, dependencies between stories, splitting a story that is too big, sizing, parking or rejecting a story, "what comes first", "what is blocked", or keeping the storyboard in step with the backlog in docs/06-project-plan.md.
 ---
 
 # Stage 2 · Backlog
@@ -63,13 +63,13 @@ Size by how much a person must review, not by lines of code. That is the scarce 
 | M | A few sittings, or one High-tier part |
 | L | Too big to review well. Split it before it enters a sprint. |
 
-## Keeping doc 06 and the workbook in step
+## Keeping doc 06 and the storyboard in step
 
-Doc 06 §2 defines each backlog item. The workbook tracks the state of its story. ADR-0010 decides that split; the owner accepted it on 2026-12-07 (DL-05).
+Doc 06 §2 defines each backlog item. The storyboard CSV files track
 
 - A new or changed backlog item in doc 06 means a new or redrafted story here.
 - A story here never changes doc 06 by itself.
-- Run `check`, then `export`, then the docs check. Its `board` check compares every `ST-nnn` with its `BL-nnn` in doc 06, in both directions. Report any finding.
+- Run the docs check, no export needed. Its `board` check compares every `ST-nnn` with its `BL-nnn` in doc 06, in both directions. Report any finding.
 
 ## A new epic
 
@@ -80,7 +80,7 @@ The helper refuses to add an epic. The Epics sheet has a totals row and the Boar
 - Epic ranks are missing and the order matters.
 - A dependency cycle appears.
 - A story should be parked, rejected or split across doc 06.
-- The workbook and doc 06 disagree.
+- The storyboard and doc 06 disagree.
 
 ## Record
 

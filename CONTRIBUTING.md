@@ -223,11 +223,11 @@ The tiers were accepted with ADR-0010. The owner reviews every High-tier change;
 
 ## The storyboard
 
-User needs, epics and stories live in a workbook on the owner's machine. Its rows are exported to [storyboard/](storyboard/README.md) as CSV.
+User needs, epics and stories live in [storyboard/](storyboard/README.md) as CSV files. They are the record.
 
-- Read the export freely. Cite rows by ID (`IN-…`, `EP-…`, `ST-…`, `DL-…`).
-- Do not edit the CSV files. They are generated, and the next export overwrites them.
-- To add a need, open an issue. A maintainer logs it as an intake record in your words. Do not include anything personal or confidential: the export is public.
+- Read the files freely. Cite rows by ID (`IN-…`, `EP-…`, `ST-…`, `DL-…`).
+- You may edit the CSV files in a pull request. Values come from `lists.csv`; computed columns stay true; the docs check must pass. Never set `Confirmed by owner` or `Owner rank`: only the owner does.
+- To add a need, open an issue or add an intake row in your own words. Do not include anything personal or confidential: the files are public.
 - A product story mirrors one backlog item in [doc 06](docs/06-project-plan.md). A new item is added to doc 06 first.
 - An issue is a way in and a link target. It is not the tracker.
 
