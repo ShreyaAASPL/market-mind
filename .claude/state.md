@@ -144,7 +144,7 @@ A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut wh
 |---|---|---|
 | 0001 | Review outcomes for docs 01 and 02 | Accepted |
 | 0002 | Language: Python | Accepted |
-| 0003 | Storage: PostgreSQL | Proposed |
+| 0003 | Storage: PostgreSQL | Accepted |
 | 0004 | Orchestration | Proposed |
 | 0005 | Model provider | Proposed |
 | 0006 | Data sources | Proposed |
@@ -220,11 +220,9 @@ One person holds every role today (risk R-11, flag X-01).
 
 Writes that could not be made because the workbook was open in Excel. Apply them first, in order, when it is closed. Remove a row once it is applied.
 
-None.
-
 | # | Since | What | How |
 |---|---|---|---|
-| – | – | – | – |
+| 1 | 2026-12-07 | Redraft `ST-101` (Draft; not confirmed) for ADR-0011, ADR-0012 and the widened BL-101. Acceptance criteria, one per line: (1) Given an empty change, when CI runs, then it is green. (2) Given a failing test, then CI is red. (3) Given evaluation code that imports generation code, or generation code that imports evaluation code other than the returns library, then CI is red. (4) Given a lint fault, a format fault or a type error, then CI is red. (5) Given a planted secret in a staged change, then the commit hook refuses it and CI is red. (6) Given a function over the size or complexity limits of ADR-0011 D7, then lint fails. (7) Given one command run on a developer machine, then it runs the same checks as CI. (8) Given a hook that was skipped, then CI still fails on the same fault. (9) Given the repository, then it holds three packages: generation, evaluation and the shared returns library, in the layout of ADR-0012. Also `Invariants` = `INV-024`; `Notes` = "Crosses TB-7. STRIDE pass: tampering (a skipped hook is caught by CI), information disclosure (secret scan), elevation (no check is weakened to pass, E-62). ADR-0002, 0007 and 0011 are Accepted. One story: its checks share one skeleton." The story still needs the owner's confirmation. No new story is needed. | `-Action set -Sheet Stories -Id ST-101 -Column <header> -Value <text>` for each of the three columns, then `-Action check` and `-Action export` |
 
 `.claude/pending/` still holds a superseded spec from before prompt #13. It is git-ignored and safe to delete. Its script refuses to run on the migrated workbook. Do not replay it. A session was refused permission to delete the folder; the owner can remove it.
 
@@ -338,3 +336,5 @@ Append only. Newest last. One line per move, with who made it and the evidence.
 | 2026-12-07 | How to start development (prompt #19) | Asked → answered in the session, as suggestions only. Nothing changed. | Session | memory.md §2.1 |
 | 2026-12-07 | ADR-0002, ADR-0007, ADR-0010; docs 08 and 09 | Proposed → Accepted | Owner, prompt #24. Recorded by a session. | The ADR status lines; README |
 | 2026-12-07 | Doc 01, OQ-006 | Partly answered → language and PM tool answered. Cloud still open. | Session, as ADR-0010 provides | `docs/01-epistemics.md` |
+| 2026-12-07 | ADR-0003 | Proposed → Accepted | Owner, prompt #26. Recorded by a session. | `docs/adr/0003-storage-postgresql.md` |
+| 2026-12-07 | Story `ST-101` redraft | Asked (prompt #26) → refused by the helper: the workbook was open in Excel. Nothing was changed. The redraft is recorded as pending write 1 in §2.7. | Session | Helper output, exit 2 |
