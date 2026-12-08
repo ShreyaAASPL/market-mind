@@ -1,0 +1,12 @@
+# ADR-0011 D5 (Proposed). The owner reviews these paths themselves (doc 08 §5, High tier).
+# Until a second person exists, the owner owns every path (R-11).
+# Later lines win, so the catch-all comes first.
+
+*                     @bc0de0
+
+/.claude/             @bc0de0
+/.github/             @bc0de0
+/CLAUDE.md            @bc0de0
+/docs/01-epistemics.md @bc0de0
+/docs/02-ontology.md  @bc0de0
+/docs/adr/            @bc0de0
