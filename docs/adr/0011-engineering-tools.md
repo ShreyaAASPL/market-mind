@@ -1,6 +1,6 @@
 # ADR-0011 · Engineering tools: test, lint, format, types, imports, secrets, hooks
 
-Status: **Proposed** · Date: 2026-12-07 · Answers Q-14. Prompted by the owner's request to start development (CLAUDE.md prompt log, #20).
+Status: **Accepted** (owner, 2026-12-07, prompt #22) · Date: 2026-12-07 · Answers Q-14. Licences, versions and maintenance were not read at source when it was accepted; check each before the dependency is added (E-80). Prompted by the owner's request to start development (CLAUDE.md prompt log, #20).
 
 The branch `dev-nm` also proposes an ADR-0011 (issue #3). The docs check allows no gap in ADR numbers, so whichever branch merges second renumbers.
 
@@ -30,14 +30,14 @@ All judgements below are ours, not sourced findings.
 
 | ID | Decision | State |
 |---|---|---|
-| D1 | The test runner is pytest. | Proposed |
-| D2 | Ruff lints and formats. | Proposed |
-| D3 | mypy runs in strict mode. | Proposed |
-| D4 | import-linter holds the package contracts of E-01 and E-02. | Proposed |
-| D5 | gitleaks scans staged changes before a commit and the full history in CI. | Proposed |
-| D6 | pre-commit runs the hooks. CI runs the same checks again. | Proposed |
-| D7 | Starting limits for a "small" unit (T-16), as lint settings: cyclomatic complexity 10, 5 arguments, 30 statements per function. They are the owner's to set. They change only by a pull request that names the reason. | Proposed |
-| D8 | A new tool, or a change of tool, is a new Proposed ADR (E-80). | Proposed |
+| D1 | The test runner is pytest. | Accepted |
+| D2 | Ruff lints and formats. | Accepted |
+| D3 | mypy runs in strict mode. | Accepted |
+| D4 | import-linter holds the package contracts of E-01 and E-02. | Accepted |
+| D5 | gitleaks scans staged changes before a commit and the full history in CI. | Accepted |
+| D6 | pre-commit runs the hooks. CI runs the same checks again. | Accepted |
+| D7 | Starting limits for a "small" unit (T-16), as lint settings: cyclomatic complexity 10, 5 arguments, 30 statements per function. They are the owner's to set. They change only by a pull request that names the reason. | Accepted |
+| D8 | A new tool, or a change of tool, is a new Proposed ADR (E-80). | Accepted |
 
 D7 values come from nothing sourced. They are a start. The owner may set others.
 
