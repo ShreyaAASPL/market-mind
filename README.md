@@ -103,7 +103,7 @@ flowchart LR
 |---|---|---|
 | [0001](docs/adr/0001-review-outcomes-01-02.md) | Review outcomes for 01 and 02 | Accepted |
 | [0002](docs/adr/0002-language-python.md) | Python | Accepted |
-| [0003](docs/adr/0003-storage-postgresql.md) | PostgreSQL plus content-addressed objects | Proposed |
+| [0003](docs/adr/0003-storage-postgresql.md) | PostgreSQL plus content-addressed objects | Accepted |
 | [0004](docs/adr/0004-orchestration.md) | A workflow orchestrator, no agent loop | Proposed |
 | [0005](docs/adr/0005-model-provider.md) | Claude behind a thin interface, for reading and watching | Proposed |
 | [0006](docs/adr/0006-data-sources.md) | Licensed point-in-time history plus forward collection; the reasoning on historical data | Proposed |

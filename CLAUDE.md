@@ -253,3 +253,7 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-07 · #25
 
 > commit, push, PR and merge
+
+### 2026-12-07 · #26
+
+> accept adr 0003 and redraft ST-101 propose a story if needed lets finish end to end - we have a independent reviewer outside of the loop so dont worry about AD or acceptance

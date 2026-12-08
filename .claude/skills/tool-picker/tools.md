@@ -46,7 +46,7 @@ An ADR is the record of a decision. This file is an index of them. If the two di
 
 | Process | Tool | Status | Record | Notes |
 |---|---|---|---|---|
-| Storage | PostgreSQL; documents and model artefacts as objects named by content hash | Proposed | ADR-0003 | |
+| Storage | PostgreSQL; documents and model artefacts as objects named by content hash | Decided | ADR-0003 (Accepted) | |
 | Pipeline orchestration | One workflow orchestrator with date-partitioned runs | Proposed | ADR-0004 | Candidate open. ADR-0004 gives Dagster, Airflow and Prefect as examples and picks by a short trial against three needs. |
 | LLM calls | Claude, `claude-opus-5-5`, official SDK, behind one internal interface | Proposed | ADR-0005 | No sign-up or spend until accepted |
 | Data sources | Licensed point-in-time history plus forward collection | Proposed | ADR-0006 | Vendors open. Licence terms first (ST-003), then the admission test (ST-004). |

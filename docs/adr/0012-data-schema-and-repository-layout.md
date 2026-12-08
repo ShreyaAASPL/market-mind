@@ -8,7 +8,7 @@ This is a logical design. It holds no SQL and no code. It is the input to BL-101
 
 - Three stores must be insert-only by database permission, and the two sides (generation and evaluation) meet only in the database under separate roles (E-03, E-30, E-31).
 - Every observation has two clocks (`event_at`, `knowable_at`). Every read takes `as_of` (E-33).
-- ADR-0003 (PostgreSQL) and ADR-0002 (three packages) are still Proposed. This design rests on both. If either is rejected, this one changes.
+- ADR-0003 (PostgreSQL) and ADR-0002 (three packages) are Accepted (2026-12-07). This design rests on both. If either is reopened, this one changes.
 - The tools are fixed by ADR-0011 (Accepted).
 
 ## Options considered
