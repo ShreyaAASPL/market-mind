@@ -102,15 +102,15 @@ flowchart LR
 | ADR | Decision | Status |
 |---|---|---|
 | [0001](docs/adr/0001-review-outcomes-01-02.md) | Review outcomes for 01 and 02 | Accepted |
-| [0002](docs/adr/0002-language-python.md) | Python | Proposed |
+| [0002](docs/adr/0002-language-python.md) | Python | Accepted |
 | [0003](docs/adr/0003-storage-postgresql.md) | PostgreSQL plus content-addressed objects | Proposed |
 | [0004](docs/adr/0004-orchestration.md) | A workflow orchestrator, no agent loop | Proposed |
 | [0005](docs/adr/0005-model-provider.md) | Claude behind a thin interface, for reading and watching | Proposed |
 | [0006](docs/adr/0006-data-sources.md) | Licensed point-in-time history plus forward collection; the reasoning on historical data | Proposed |
-| [0007](docs/adr/0007-hosting.md) | An always-on managed host | Proposed |
+| [0007](docs/adr/0007-hosting.md) | An always-on managed host | Accepted |
 | [0008](docs/adr/0008-ai-central-mlops.md) | AI at the centre, with human gates | Accepted |
 | [0009](docs/adr/0009-ml-tooling.md) | ML libraries; our own registry as the record | Proposed |
-| [0010](docs/adr/0010-delivery-loop-and-storyboard.md) | A gated delivery loop, the storyboard as tracker, a session harness | Proposed |
+| [0010](docs/adr/0010-delivery-loop-and-storyboard.md) | A gated delivery loop, the storyboard as tracker, a session harness | Accepted |
 | [0011](docs/adr/0011-engineering-tools.md) | Engineering tools: pytest, Ruff, mypy, import-linter, gitleaks, pre-commit | Accepted |
 | [0012](docs/adr/0012-data-schema-and-repository-layout.md) | Data schema (five schemas, append-only events) and the repository layout | Proposed |
 
