@@ -104,7 +104,7 @@ Later work on a built component shows in the story's status. The component does 
 | 2 | Backlog | Not enabled | Its preconditions hold, but the owner has started stage 1 only. Epics and dependencies were drafted with the storyboard. `Owner rank` and `Size` are empty. |
 | 3 | Sprint | Not enabled | No story is Ready. ADR-0010 is Accepted (2026-12-07). Epic order is undecided (DL-07). The owner means to begin sprints (prompt #15) and set the ground rules first (prompt #16). Prompt #17 asked how to plan `EP-02` if `EP-00` and `EP-01` were done; the answer was given in the session as a plan on that assumption. No sprint was proposed or recorded, and no status moved. |
 | 4 | Code | Not enabled | Documentation phase. The stack ADRs are Proposed (Q-06). Tools are not named (Q-14). No repository skeleton or CI (ST-101). The ground rules for code are set (doc 09 §1.1). |
-| 5 | Validate | Not enabled | No CI. One check is built and runs by hand: the docs check. |
+| 5 | Validate | Not enabled | CI exists since 2026-12-07 (the `checks` workflow, ST-101). Review by an independent session is not yet in place. The owner says an independent reviewer sits outside the loop. |
 | 6 | Ship | Not enabled | Hosting is Proposed; provider and region are open (Q-12). No deployment pipeline (DL-11). |
 | 7 | Observe | Not enabled | Nothing runs. Loop measures can start with the first sprint. |
 
@@ -134,7 +134,7 @@ One sprint is proposed. None is approved.
 
 | Sprint | Dates | Goal | Stories | Release branch | Approved by, on | State |
 |---|---|---|---|---|---|---|
-| SP-01 | 2026-12-07 | A change can be checked by code before it merges: tests, style, types, imports and secrets, locally and in CI | `ST-101` (High tier; proposed size M; crosses TB-7) | `release/SP-01` (cut and pushed 2026-12-07) | Owner, 2026-12-07, by instruction (prompt #29: "finish the sprint"). The owner chose to skip the workbook. | **Running.** `ST-101` is built on `feature/21-st-101-skeleton-ci`. The workbook still reads Draft, with no valid confirmation, no size and no epic rank. The record of the sprint is this row, issue #21 and its pull requests. |
+| SP-01 | 2026-12-07 | A change can be checked by code before it merges: tests, style, types, imports and secrets, locally and in CI | `ST-101` (High tier; proposed size M; crosses TB-7) | `release/SP-01` (cut and pushed 2026-12-07) | Owner, 2026-12-07, by instruction (prompt #29: "finish the sprint"). The owner chose to skip the workbook. | **Closed 2026-12-07** by the owner's instruction. `ST-101` was built on `feature/ST-101-skeleton-ci` (pull request #34) and released by #35 (`2093435`). The workbook still reads Draft, with no valid confirmation, no size and no epic rank. The record of the sprint is this row, issue #21 and its pull requests. |
 
 The workbook, read on 2026-12-07 (left as it is by the owner's choice, prompt #29): `Confirmed by owner` holds the text "Confirmed " with a trailing space. The drop-down offers Yes or No, so the check does not count it and `Ready check` stays "Not ready". Only the owner sets that cell, so a session has not touched it.
 
@@ -348,3 +348,5 @@ Append only. Newest last. One line per move, with who made it and the evidence.
 | 2026-12-07 | Sprint `SP-01` | Proposed → Running, by the owner's instruction. The workbook was not used: `ST-101` stays Draft there. | Owner, prompt #29 | §2.3; issue #21 |
 | 2026-12-07 | Branch `release/SP-01` | – → cut from `main` and pushed | Session, as the owner asked (prompt #29) | `git branch -r` |
 | 2026-12-07 | Story `ST-101` | Built: packages, hooks, CI, invariant tests, ADR-0013 (Proposed). Acceptance tests were written by the building session, not a separate one; the owner said an independent reviewer sits outside the loop. | Session, prompt #29 | Pull request into `release/SP-01`; 32 tests pass; the one command is green |
+| 2026-12-07 | Sprint `SP-01` | Running → Closed. `ST-101` merged into `release/SP-01` (#34) and released into `main` (#35, `2093435`). The one command and CI are green. | Session, by the owner's instruction (prompt #29) | Pull requests #34, #35; CI run on both |
+| 2026-12-07 | Next | `ST-105` is redrafted and still Draft. It needs a named Promoter (Q-07) and ADR-0012 accepted (Q-18) before sprint 2. | – | §2.9 |
