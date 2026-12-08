@@ -55,7 +55,7 @@ Given a planted secret in a staged change, then the commit hook refuses it and C
 Given a function over the size or complexity limits of ADR-0011 D7, then lint fails.
 Given one command run on a developer machine, then it runs the same checks as CI.
 Given a hook that was skipped, then CI still fails on the same fault.
-Given the repository, then it holds three packages: generation, evaluation and the shared returns library, in the layout of ADR-0012.",P1,Build,High,–,ST-001,BL-101,–,INV-024,–,"IN-030, IN-031, IN-032",,Not ready,Draft,,"Crosses TB-7. STRIDE pass: tampering (a skipped hook is caught by CI), information disclosure (secret scan), elevation (no check is weakened to pass, E-62). ADR-0002, 0007 and 0011 are Accepted. One story: its checks share one skeleton."
+Given the repository, then it holds three packages: generation, evaluation and the shared returns library, in the layout of ADR-0012.",P1,Build,High,Owner decision,ST-001,BL-101,–,INV-024,–,"IN-030, IN-031, IN-032","Confirmed ",Not ready,Draft,,"Crosses TB-7. STRIDE pass: tampering (a skipped hook is caught by CI), information disclosure (secret scan), elevation (no check is weakened to pass, E-62). ADR-0002, 0007 and 0011 are Accepted. One story: its checks share one skeleton."
 ST-102,EP-03,Point-in-time data,Observation and Source Document schema,Auditor,"every fact stored with when it happened and when it became knowable, and never overwritten",the past can be read exactly as it was known,"Given a stored observation, when an update or a delete is attempted, then the database refuses it.
 Given a new observation, then it carries event_at, knowable_at, a class and a bias flag.
 Given a restatement, then it is stored as a new record.",P1,Build,Medium,–,ST-101,BL-102,–,INV-010,C-02,"IN-026, IN-031",,Not ready,Draft,,ADR-0003 is still Proposed.
@@ -64,8 +64,13 @@ ST-104,EP-03,Point-in-time data,as_of reads and leak test,Buyer,"every read to s
 Given a read that returns the later fact, then CI fails.
 Given any read of the store, then it takes as_of.",P1,Build,High,–,ST-102,BL-104,SC-1,INV-010,C-02,"IN-022, IN-026",,Not ready,Draft,,
 ST-105,EP-02,Engineering base and guardrails,Run log and model registry,Auditor,"every run and every model version recorded with its inputs, versions, seed, cutoff and artefact hash",any result can be replayed and no model is used without a known cutoff,"Given a model version without a training cutoff, when it is registered, then it is refused.
+Given a predictive model version without an artefact hash, a training run, a data snapshot or a label definition, then it is refused.
 Given a stage change without a named Actor, then it is refused.
-Given a run, then its inputs, versions and seed are logged.",P1,Build,High,G-1,ST-101,BL-105,–,"INV-014, INV-025, INV-027",C-12,"IN-023, IN-031",,Not ready,Draft,,
+Given a stage change by an Actor who is not an active promoter, then it is refused.
+Given the generation database role, when it inserts a stage event, then the database refuses it. Only the gate role may.
+Given a stage event or a run row, when an update or a delete is attempted, then the database refuses it.
+Given a run, then its pipeline, code version, as_of, seed, model versions and input snapshot are logged.
+Given the same pipeline and as_of run again, then nothing new is written.",P1,Build,High,G-1,ST-101,BL-105,–,"INV-014, INV-021, INV-025, INV-027",C-12,"IN-023, IN-031",,Not ready,Draft,,
 ST-106,EP-03,Point-in-time data,Data admission tests,Promoter,every dataset tested before it enters the store,biased or broken data is refused or flagged before any model sees it,"Given each of the eight tests in ADR-0006 §5, when it runs on a seeded bad dataset, then it rejects or flags it.",P1,Build,High,–,"ST-102, ST-103",BL-106,–,"INV-010, INV-011",C-18,IN-026,,Not ready,Draft,,
 ST-107,EP-03,Point-in-time data,Historical load,Promoter,"licensed history loaded through admission, dated by when each fact became knowable","models are trained on the past as it was known, dead companies included","Given loaded history, then knowable_at comes from the vendor's vintage.
 Given rows flagged at admission, when an evaluation query runs, then they are excluded.
