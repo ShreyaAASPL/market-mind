@@ -11,7 +11,7 @@ The rules for writing code, tests and docs in this repository. Each rule names w
 | A rule is a consequence | Each one follows from an invariant, a boundary rule, an ADR, a doc section or one of the owner's ground rules, named under "From". "Owner, coding 3" is the third coding rule in §1.1. If the source changes, the rule changes with it. A rule marked – is plain engineering practice that we adopt. This doc adds no new invariant. |
 | When a rule binds | §11, §12 and the secret rules E-75 and E-76 are in force now. §2 to §10 and §13 bind code once the stack ADR each relies on is accepted (ADR-0002 to 0005, 0009). There is no application code yet. |
 | "Checked by" | The automated check, with the backlog item that builds it. "Review" means only a reader can catch it. "Host" means a setting on the code host. One check is built today: the docs check (E-93, E-97). Two host settings are switched on for `main`: a pull request is required, and only merge commits are allowed (Q-17). |
-| Tool names | The test runner, linter, formatter, type checker, import checker, secret scan and commit-hook runner are not chosen (Q-14). The rules say what each must do. |
+| Tool names | The test runner, linter, formatter, type checker, import checker, secret scan and commit-hook runner are chosen in [ADR-0011](adr/0011-engineering-tools.md). The rules say what each must do. |
 
 ```mermaid
 flowchart LR
@@ -32,12 +32,12 @@ The tables show which rules carry each one. The last column says what a session 
 
 | # | The owner's rule | Carried by | Added by a session |
 |---|---|---|---|
-| 1 | Small atomic units of code only, so that each can be unit-tested | E-14, E-18, E-67 | The size limits are lint settings. They are not valued (Q-14). |
+| 1 | Small atomic units of code only, so that each can be unit-tested | E-14, E-18, E-67 | The size limits are lint settings, valued in ADR-0011 D7. |
 | 2 | Convention over configuration | E-07 | – |
 | 3 | Environment variables, keys and secrets live in the environment and the vault only. They are never displayed in output or in a terminal. | E-71, E-72, E-75, E-76 | "The vault" is read as the secret store of doc 05 §4. No product is chosen (ADR-0007). |
 | 4 | Linting, formatting and commenting as in production-grade source code | E-11, E-12, E-16, E-17, E-19 | – |
 | 5 | Abstractions, interfaces, contracts and schemas as hard guardrails | E-05, E-08, E-09, E-40, E-41 | – |
-| 6 | Shift-left thinking is built in | E-60, E-65, E-68, E-69, E-111 | Checks before a commit need a hook runner. It is not chosen (Q-14). |
+| 6 | Shift-left thinking is built in | E-60, E-65, E-68, E-69, E-111 | Checks before a commit need a hook runner: pre-commit (ADR-0011 D6). |
 | 7 | A clear definition of threat boundaries, with STRIDE-based methods built into the codebase | §13: E-110 to E-114 | The seven boundaries and the STRIDE table are a first reading of doc 05 §4 (U-24) |
 
 **Git**

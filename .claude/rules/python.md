@@ -97,4 +97,4 @@ The full summary is in [security.md](security.md).
 
 ## Before a commit
 
-Shift left (E-68): run the checks locally first. CI is the second check, not the first. The one command and the hook that runs it come with the repository skeleton (BL-101); the tools are not named yet (Q-14).
+Shift left (E-68): run the checks locally first. CI is the second check, not the first. The one command and the hook that runs it come with the repository skeleton (BL-101); the tools are named in ADR-0011 (pytest, Ruff, mypy strict, import-linter, gitleaks, pre-commit).
