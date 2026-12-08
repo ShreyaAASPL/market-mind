@@ -102,7 +102,7 @@ Later work on a built component shows in the story's status. The component does 
 |---|---|---|---|
 | 1 | Intake | **Enabled** | Started by the owner (prompt #8). Intake holds user voices only (prompt #13). No story is confirmed yet. One record waits for the owner (`IN-010`). |
 | 2 | Backlog | Not enabled | Its preconditions hold, but the owner has started stage 1 only. Epics and dependencies were drafted with the storyboard. `Owner rank` and `Size` are empty. |
-| 3 | Sprint | Not enabled | No story is Ready. ADR-0010 is Proposed (Q-13; DL-06). Epic order is undecided (DL-07). The owner means to begin sprints (prompt #15) and set the ground rules first (prompt #16). Prompt #17 asked how to plan `EP-02` if `EP-00` and `EP-01` were done; the answer was given in the session as a plan on that assumption. No sprint was proposed or recorded, and no status moved. |
+| 3 | Sprint | Not enabled | No story is Ready. ADR-0010 is Accepted (2026-12-07). Epic order is undecided (DL-07). The owner means to begin sprints (prompt #15) and set the ground rules first (prompt #16). Prompt #17 asked how to plan `EP-02` if `EP-00` and `EP-01` were done; the answer was given in the session as a plan on that assumption. No sprint was proposed or recorded, and no status moved. |
 | 4 | Code | Not enabled | Documentation phase. The stack ADRs are Proposed (Q-06). Tools are not named (Q-14). No repository skeleton or CI (ST-101). The ground rules for code are set (doc 09 §1.1). |
 | 5 | Validate | Not enabled | No CI. One check is built and runs by hand: the docs check. |
 | 6 | Ship | Not enabled | Hosting is Proposed; provider and region are open (Q-12). No deployment pipeline (DL-11). |
@@ -143,19 +143,19 @@ A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut wh
 | ADR | Subject | Status |
 |---|---|---|
 | 0001 | Review outcomes for docs 01 and 02 | Accepted |
-| 0002 | Language: Python | Proposed |
+| 0002 | Language: Python | Accepted |
 | 0003 | Storage: PostgreSQL | Proposed |
 | 0004 | Orchestration | Proposed |
 | 0005 | Model provider | Proposed |
 | 0006 | Data sources | Proposed |
-| 0007 | Hosting | Proposed |
+| 0007 | Hosting | Accepted |
 | 0008 | AI at the centre, with human gates | Accepted |
 | 0009 | ML tooling | Proposed |
-| 0010 | Delivery loop, storyboard as tracker, session harness | Proposed |
+| 0010 | Delivery loop, storyboard as tracker, session harness | Accepted |
 | 0011 | Engineering tools (answers Q-14). The branch `dev-nm` also proposes an ADR-0011; the one that merges second renumbers. | Accepted |
 | 0012 | Data schema and repository layout (Q-18) | Proposed |
 
-Docs 08 (delivery loop) and 09 (engineering conventions) are Proposed under ADR-0010.
+Docs 08 (delivery loop) and 09 (engineering conventions) are Accepted under ADR-0010.
 
 Owner decisions that hold a stage shut:
 
@@ -165,7 +165,7 @@ Owner decisions that hold a stage shut:
 | Q-07 Name the approver, promoter and disposer | High-tier stories that pass a product gate |
 | Q-11 Caps and phase budgets | Any spend |
 | Q-12 Cloud provider and region | Stage 6 |
-| Q-13 Accept or reject ADR-0010 (stories DL-05, DL-06) | Stage 3 and later. Until then risk tiers are proposals and the owner reviews every change. |
+| Q-13 Accept or reject ADR-0010 (stories DL-05, DL-06): **done**, accepted 2026-12-07. The stories `DL-05` and `DL-06` are still Draft in the workbook and wait for the owner to confirm them. | Nothing |
 | Q-14 Name the test runner, linter, formatter, type checker, import checker, secret scan and commit-hook runner. **Done:** ADR-0011, accepted 2026-12-07. | Nothing. Stage 4 still waits for Q-06 and a Ready story. |
 | Q-15 May a real user's words be published | The first commit that would carry them |
 
@@ -258,7 +258,7 @@ The code host, read on 2026-12-07 with `gh`. The settings for `main` were switch
 
 | # | Gap | Covered by |
 |---|---|---|
-| 1 | ADR-0010 is Proposed. The loop, the risk tiers, the tracker and doc 09 rest on it. OQ-006 in doc 01 stays open until it is accepted. | Q-13; DL-05, DL-06 |
+| 1 | ADR-0010 is Accepted. `DL-05` and `DL-06` still show Draft in the workbook. The review-slot weights are unmeasured (T-14). | DL-05, DL-06 are the owner's to confirm |
 | 2 | Review-slot weights are a proposal with no measurements behind them | Q-13; T-14 |
 | 3 | Guards T5 to T8 are held by skills, not by code | ST-101, DL-09, DL-10 |
 | 4 | No rule of doc 09 has an automated check except E-93 and E-97 (the docs check). The tools are not named. That includes every rule that carries a ground rule. | Q-14; ST-101; flags X-12, X-14 |
@@ -336,3 +336,5 @@ Append only. Newest last. One line per move, with who made it and the evidence.
 | 2026-12-07 | The ground-rules change (prompts #16 to #19) | Uncommitted on `main` → issue #2, branch `feature/2-ground-rules`, pull request #4, merged into `main` with a merge commit | Session, at the owner's request (prompt #18). No review is on record. | Pull request #4 |
 | 2026-12-07 | Branch `dev-nm` | No issue and no pull request → issue #3 and a draft pull request. Not renamed. | Session, at the owner's request (prompt #18) | Issue #3 |
 | 2026-12-07 | How to start development (prompt #19) | Asked → answered in the session, as suggestions only. Nothing changed. | Session | memory.md §2.1 |
+| 2026-12-07 | ADR-0002, ADR-0007, ADR-0010; docs 08 and 09 | Proposed → Accepted | Owner, prompt #24. Recorded by a session. | The ADR status lines; README |
+| 2026-12-07 | Doc 01, OQ-006 | Partly answered → language and PM tool answered. Cloud still open. | Session, as ADR-0010 provides | `docs/01-epistemics.md` |
