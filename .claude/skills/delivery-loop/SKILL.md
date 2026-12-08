@@ -9,7 +9,7 @@ description: Entry point for the market-mind delivery loop, the gated path from 
 
 The loop is a state machine, not a swarm of agents. A story moves one step at a time. Every step has a guard. Some guards are code. Some are a named person. A session does the work of a step. It never opens a guard.
 
-> Status: the loop is defined in [doc 08](../../../docs/08-delivery-loop.md) and proposed by [ADR-0010](../../../docs/adr/0010-delivery-loop-and-storyboard.md). The owner has not accepted the ADR yet (Q-13; story DL-06). These skills carry out doc 08. Where a skill conflicts with a doc, the doc wins. Stop and say so.
+> Status: the loop is defined in [doc 08](../../../docs/08-delivery-loop.md) and decided by [ADR-0010](../../../docs/adr/0010-delivery-loop-and-storyboard.md), which the owner accepted on 2026-12-07 (Q-13). These skills carry out doc 08. Where a skill conflicts with a doc, the doc wins. Stop and say so.
 
 ## Start of a session
 
@@ -105,7 +105,7 @@ Shipping code that contains a new model does not make that model Shadow or Champ
 
 ### Risk tiers
 
-From [doc 08 §5](../../../docs/08-delivery-loop.md#5-risk-tiers-and-review). They are proposals until the owner accepts ADR-0010. Until then the owner reviews every change.
+From [doc 08 §5](../../../docs/08-delivery-loop.md#5-risk-tiers-and-review). The owner accepted them with ADR-0010 on 2026-12-07. The owner reads every High-tier change.
 
 | Tier | A change is this tier when it touches | Review |
 |---|---|---|
