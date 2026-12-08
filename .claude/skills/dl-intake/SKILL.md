@@ -48,6 +48,8 @@ The owner said on 2026-12-07 (prompt #13) that real inputs will be pasted into t
 
 A need raised as a GitHub issue is already public. Log it with channel `Issue` and the issue number. The other rules still hold.
 
+An issue has two uses, and neither makes it the tracker. A user's issue is a channel into intake. A story's issue, titled with the story ID, is what its pull request links to (E-108). The workbook stays the record.
+
 ## Two kinds of record
 
 | | Real | Emulated |
@@ -117,7 +119,7 @@ And one that is logged, then rejected:
    | `Epic ID` | One existing epic. If none fits, go to dl-backlog. |
    | `As a` | A persona from the Personas sheet, exactly as written |
    | `I want` / `So that` | Their need and their reason, not our design |
-   | `Acceptance criteria (Given / When / Then)` | One per line. Each must be checkable by a test or by a named person. |
+   | `Acceptance criteria (Given / When / Then)` | One per line. Each must be checkable by a test or by a named person. Include the failure cases: what must be refused, and what happens when an input is wrong, late or missing (E-69). |
    | `Phase`, `Type` | From the lists. A product story takes the phase of its backlog item. |
    | `Risk tier` | By what it will touch (delivery-loop, risk tiers). When unsure, higher. |
    | `Human gate` | G-1 to G-4, "Owner decision", or "–" |
