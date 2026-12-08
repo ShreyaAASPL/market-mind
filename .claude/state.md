@@ -130,11 +130,13 @@ Every story cites a user voice. The delivery-loop stories cite `IN-019`, `IN-028
 
 ### 2.3 Sprints
 
-None. No sprint has been proposed.
+One sprint is proposed. None is approved.
 
 | Sprint | Dates | Goal | Stories | Release branch | Approved by, on | State |
 |---|---|---|---|---|---|---|
-| – | – | – | – | – | – | – |
+| SP-01 | Not set | A change can be checked by code before it merges: tests, style, types, imports and secrets, locally and in CI | `ST-101` (High tier; proposed size M; 3 review slots: 2 for size M, 1 for High; crosses TB-7) | `release/SP-01`, not cut | – | **Proposed.** Waits for the owner: `ST-101` is not Ready (see below), `EP-02` has no `Owner rank`, `Size` is empty and the owner has not stated the review slots available. |
+
+What holds `ST-101` back, read on 2026-12-07: `Confirmed by owner` holds the text "Confirmed " with a trailing space. The drop-down offers Yes or No, so the check does not count it and `Ready check` stays "Not ready". Only the owner sets that cell, so a session has not touched it.
 
 A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut when the first story starts.
 
@@ -220,11 +222,9 @@ One person holds every role today (risk R-11, flag X-01).
 
 Writes that could not be made because the workbook was open in Excel. Apply them first, in order, when it is closed. Remove a row once it is applied.
 
-None.
-
 | # | Since | What | How |
 |---|---|---|---|
-| – | – | – | – |
+| 1 | 2026-12-07 | `ST-105`, column `Notes`, set to: "Crosses TB-3 (processes to records) and TB-5 (people to gates). STRIDE pass: spoofing (a stage change names an active promoter), tampering (insert-only tables and roles, E-30 and E-31), repudiation (every stage event carries its actor and evidence), elevation (only the gate role writes stage events, E-06). Tables are those of ADR-0012 (Proposed; Q-18). Needs a named Promoter (Q-07) before it can be confirmed. Planned for sprint 2, after ST-101." | `-Action set -Sheet Stories -Id ST-105 -Column Notes -Value <text>`, then `check` and `export` |
 
 `.claude/pending/` still holds a superseded spec from before prompt #13. It is git-ignored and safe to delete. Its script refuses to run on the migrated workbook. Do not replay it. A session was refused permission to delete the folder; the owner can remove it.
 
@@ -341,3 +341,5 @@ Append only. Newest last. One line per move, with who made it and the evidence.
 | 2026-12-07 | ADR-0003 | Proposed → Accepted | Owner, prompt #26. Recorded by a session. | `docs/adr/0003-storage-postgresql.md` |
 | 2026-12-07 | Story `ST-101` redraft | Asked (prompt #26) → refused by the helper: the workbook was open in Excel. Nothing was changed. The redraft is recorded as pending write 1 in §2.7. | Session | Helper output, exit 2 |
 | 2026-12-07 | Story `ST-101` | Draft → Draft, redrafted (nine acceptance criteria, `INV-024`, notes with the STRIDE pass). Not confirmed. Pending write 1 applied. | Session, at the owner's request (prompt #27) | `check`: 70 stories, Draft 70, ready 0, no faults; `export` changed `storyboard/stories.csv` only |
+| 2026-12-07 | Story `ST-105` | Draft → Draft, redrafted: eight acceptance criteria with failure cases, and `Invariants` now includes `INV-021`. The `Notes` write was refused when Excel was opened again, and is pending write 1. | Session, at the owner's request (prompt #28) | Helper output; `export` changed `storyboard/stories.csv` |
+| 2026-12-07 | Sprint `SP-01` | – → Proposed, not approved | Session | §2.3 |
