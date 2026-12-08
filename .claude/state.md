@@ -4,7 +4,7 @@ Last updated: 2026-12-07 · after prompt #21
 
 This file says **where things stand**. [memory.md](memory.md) says what things are and where they live. The rules for moving between states are in §1. The current state is in §2. What moved, and when, is in §3.
 
-The workbook is the record for stories and intake. This file is the record for everything else in the delivery loop. If this file and the workbook disagree, the workbook is right; correct this file.
+The CSV files in `storyboard/` are the record for stories and intake (ADR-0015, prompt #31). This file is the record for everything else in the delivery loop. If this file and the CSV files disagree, the CSV files are right; correct this file.
 
 The story state machine in §1.1 is the working copy of [doc 08 §4](../docs/08-delivery-loop.md#4-life-of-a-story). If the two disagree, the doc is right.
 
@@ -146,7 +146,7 @@ Left out: `ST-105` (needs a named Promoter, Q-07, and ADR-0012 open point 1, the
 
 What sprint 2 needs first: the machine has no PostgreSQL and no Docker. A new tool decision is needed before any database code (E-80): the driver, the migration runner and how tests get a database (a service container in CI; a local install on the developer machine). It would be proposed as a new ADR before the sprint starts.
 
-The workbook, read on 2026-12-07 (left as it is by the owner's choice, prompt #29): `Confirmed by owner` holds the text "Confirmed " with a trailing space. The drop-down offers Yes or No, so the check does not count it and `Ready check` stays "Not ready". Only the owner sets that cell, so a session has not touched it.
+`ST-101`'s cell `Confirmed by owner` held the text "Confirmed " with a trailing space, which no list allows. A session blanked it on 2026-12-07 so the docs check passes (prompt #31). The owner sets it to `Yes` through a pull request. A session has not set it.
 
 A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut when the first story starts.
 
@@ -167,6 +167,7 @@ A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut wh
 | 0011 | Engineering tools (answers Q-14). The branch `dev-nm` also proposes an ADR-0011; the one that merges second renumbers. | Accepted |
 | 0012 | Data schema and repository layout (Q-18) | Accepted |
 | 0013 | Lock file, workspace layout and the one local command (Q-19) | Accepted |
+| 0015 | The storyboard CSV files are the record (Q-22). In force by the owner's instruction, prompt #31. | Proposed |
 
 Docs 08 (delivery loop) and 09 (engineering conventions) are Accepted under ADR-0010.
 
@@ -235,7 +236,7 @@ Writes that could not be made because the workbook was open in Excel. Apply them
 
 | # | Since | What | How |
 |---|---|---|---|
-| 1 | 2026-12-07 | `ST-105`, column `Notes`, set to: "Crosses TB-3 (processes to records) and TB-5 (people to gates). STRIDE pass: spoofing (a stage change names an active promoter), tampering (insert-only tables and roles, E-30 and E-31), repudiation (every stage event carries its actor and evidence), elevation (only the gate role writes stage events, E-06). Tables are those of ADR-0012 (Proposed; Q-18). Needs a named Promoter (Q-07) before it can be confirmed. Planned for sprint 2, after ST-101." | `-Action set -Sheet Stories -Id ST-105 -Column Notes -Value <text>`, then `check` and `export` |
+| – | – | None. The CSV files are edited directly now (ADR-0015); the ST-105 Notes write was applied on 2026-12-07. | – |
 
 `.claude/pending/` still holds a superseded spec from before prompt #13. It is git-ignored and safe to delete. Its script refuses to run on the migrated workbook. Do not replay it. A session was refused permission to delete the folder; the owner can remove it.
 
@@ -247,7 +248,7 @@ Writes that could not be made because the workbook was open in Excel. Apply them
 | Open point | The prompt said to keep it in the `hexdef` organisation. It is on a personal account and was never in that organisation. A transfer is the owner's call and has not been made. |
 | Committed and pushed | Everything through prompt #14 went straight to `main` on 2026-12-07, at the owner's request. The work of prompts #16 to #19 (the ground rules) went through issue #2, the branch `feature/2-ground-rules` and pull request #4, merged into `main` with a merge commit on 2026-12-07 at the owner's request (prompt #18). |
 | Not committed | Nothing |
-| Never committed | `storyboard.xlsx`, `.env`, `.claude/pending/`, `data/` |
+| Never committed | `.env`, `.claude/pending/`, `data/`, any workbook but `storyboard.xlsx` |
 | Licence | MIT |
 
 The code host, read on 2026-12-07 with `gh`. The settings for `main` were switched on the same day, at the owner's request (prompt #18).
@@ -362,3 +363,5 @@ Append only. Newest last. One line per move, with who made it and the evidence.
 | 2026-12-07 | Next | `ST-105` is redrafted and still Draft. It needs a named Promoter (Q-07) and ADR-0012 accepted (Q-18) before sprint 2. | – | §2.9 |
 | 2026-12-07 | ADR-0012, ADR-0013 | Proposed → Accepted | Owner, prompt #30. Recorded by a session. | The ADR status lines; README |
 | 2026-12-07 | Sprint `SP-02` | – → Proposed, not approved | Session, prompt #30 | §2.3 |
+
+| 2026-12-07 | Storyboard record | Workbook → CSV files in `storyboard/`, edited by pull request; guards moved into the docs check | Owner, prompt #31. ADR-0015 (Proposed, in force). | ADR-0015; doc 08 §8 |

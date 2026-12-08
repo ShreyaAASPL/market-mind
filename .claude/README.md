@@ -11,7 +11,7 @@ flowchart LR
     M --> K[A stage skill<br/>how to do the work]
     K --> R[Rule files<br/>loaded by file path]
     R --> W[The work]
-    W --> V[Docs check,<br/>workbook check]
+    W --> V[Docs check,<br/>incl. storyboard guards]
     V --> S
 ```
 
@@ -36,5 +36,5 @@ The full list of skills, rules and scripts is in [state.md §2.10](state.md#210-
 
 | Script | Does | Needs |
 |---|---|---|
-| [`storyboard.ps1`](skills/delivery-loop/scripts/storyboard.ps1) | Reads, writes, checks and exports the storyboard workbook. Enforces the story state machine. | Windows, Excel |
-| [`check_docs.py`](skills/dl-validate/scripts/check_docs.py) | Finds broken IDs, links and section references across the docs, this folder and the storyboard export. Read-only. | Python 3 |
+| [`storyboard.ps1`](skills/delivery-loop/scripts/storyboard.ps1) | Optional. Reads, writes and checks a local workbook. Its `export` will not overwrite the CSV record without `-ForceOverwrite`. | Windows, Excel |
+| [`check_docs.py`](skills/dl-validate/scripts/check_docs.py) | Finds broken IDs, links and section references across the docs, this folder and the storyboard files. Guards the storyboard lists, the Ready rule and the epic counts. Read-only. | Python 3 |

@@ -141,20 +141,21 @@ Shipping code that contains a new model does not make that model Shadow or Champ
 
 ```mermaid
 flowchart LR
-    W[(storyboard.xlsx<br/>working copy, not committed)] -- export --> E[storyboard/*.csv<br/>committed]
-    O[Owner] -- confirms, ranks --> W
-    S[Session] -- helper script --> W
+    E[(storyboard/*.csv<br/>the record, committed)]
+    O[Owner] -- confirms, ranks --> E
+    S[Session] -- pull request --> E
+    C[Docs check] -- guards --> E
     I[GitHub issue, call, email,<br/>interview, monitoring] -- a user's words --> S
 ```
 
 | Rule | Why |
 |---|---|
-| The workbook is the record for intake, epics and stories. The CSV export is its public mirror. | One place holds the state of work |
-| The workbook is written only through the helper script. The export is never edited by hand. | The helper enforces §4 and keeps the drop-down lists |
+| The CSV files in `storyboard/` are the record for intake, epics and stories. They are edited directly, by a pull request into `main` ([ADR-0015](adr/0015-storyboard-csv-is-the-record.md)). | One place holds the state of work, and any contributor can change it |
+| The docs check guards the files: values come from `lists.csv`, `Ready check` follows §4, a story past Draft was Ready, an epic's counts equal its stories. | The guards the workbook held now travel with the files |
 | Only the owner sets `Confirmed by owner` and `Owner rank`. | They are the human guards of stages 1 and 2 |
-| The export is refreshed after every write. | It is the only other copy |
-| Nothing personal or confidential is stored. | The export is public |
-| An issue on the code host is a channel into intake, or the carrier a pull request links to. It is never the record. | The workbook holds the state of work |
+| `storyboard.xlsx` is optional and never a source. It is committed as a snapshot (prompt #32) and may be stale. The helper's `export` refuses to overwrite the files without `-ForceOverwrite`. | A stale workbook must not undo a merged change |
+| Nothing personal or confidential is stored. | The files are public |
+| An issue on the code host is a channel into intake, or the carrier a pull request links to. It is never the record. | The CSV files hold the state of work |
 
 ### Intake is the users' voice
 

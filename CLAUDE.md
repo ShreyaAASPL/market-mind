@@ -7,7 +7,7 @@ Standing instructions for AI coding sessions in this repository.
 1. Read `/docs` in order (see [README.md](README.md)) before writing code.
 2. If a task conflicts with a doc, stop and say so. Fix the doc first, through an ADR if it is 01 or 02.
 3. Append the user's prompt to the **Prompt log** at the bottom of this file. Do this for every prompt.
-4. After changing a doc, a skill, a rule or the storyboard export, run `python .claude/skills/dl-validate/scripts/check_docs.py`. Fix every finding.
+4. After changing a doc, a skill, a rule or a storyboard file, run `python .claude/skills/dl-validate/scripts/check_docs.py`. Fix every finding.
 
 ## Standing rules (from docs/01-epistemics.md)
 
@@ -107,9 +107,9 @@ The loop is defined in doc 08 and decided by ADR-0010, which the owner accepted 
 - Start from the `delivery-loop` skill. It routes to one skill per stage: `dl-intake`, `dl-backlog`, `dl-sprint`, `dl-code`, `dl-validate`, `dl-ship`, `dl-observe`.
 - Read `.claude/state.md` (where things stand) and `.claude/memory.md` (what things are and where they live) at the start of a session. Leave `state.md` true at the end.
 - Pick tools with the `tool-picker` skill. Its registry is `.claude/skills/tool-picker/tools.md`.
-- `storyboard.xlsx` is the record for intake, epics and stories. Never commit the file. Write it only through `.claude/skills/delivery-loop/scripts/storyboard.ps1`.
-- After a write, run the helper's `export` action. The CSV export in `storyboard/` is committed. Never edit it by hand.
-- Store nothing personal or confidential in the workbook. The export is public.
+- The CSV files in `storyboard/` are the record for intake, epics and stories (ADR-0015, prompt #31). Edit them directly, by pull request. The docs check guards them.
+- `storyboard.xlsx` is optional and never a source. It is committed as a snapshot at the owner's choice (prompt #32), so it can be stale; the CSV files win. The helper's `export` refuses to overwrite the CSV files without `-ForceOverwrite`.
+- Store nothing personal or confidential in the storyboard files. They are public.
 - Only the owner sets `Confirmed by owner` and `Owner rank`.
 - Intake is the voice of the users we build for. The owner's prompts go to the prompt log below, never to intake.
 - A session proposes and does the work. It does not accept an ADR, confirm a story, approve a sprint or review its own change.
@@ -273,3 +273,11 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-07 · #30
 
 > accept adr 0012 and 0013, then plan sprint 2 the src repo
+
+### 2026-12-07 · #31
+
+> also keep the storyboard csv directly updatable on main push or merge and not rely on the xls file, later we will redesign the adr and the csvs for a more practicle sprint execution
+
+### 2026-12-08 · #32
+
+> commit, push, PR and merge but also before that remove storyboard from gitignore and then push it to remote too

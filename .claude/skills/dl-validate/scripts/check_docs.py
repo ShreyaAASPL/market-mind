@@ -13,7 +13,7 @@ What it checks
     links     Every relative Markdown link points at a file, and at a heading if it has an anchor.
     sections  Every section reference (05 §1.4, ADR-0006 §3, state.md §2.4) names a real section.
     register  The README lists every doc and ADR, with the status each ADR states.
-    board     The storyboard export agrees with itself and with the backlog in doc 06.
+    board     The storyboard files agree with themselves, their lists and the backlog in doc 06.
     diagrams  Every Mermaid block is closed and starts with a known diagram type.
     hygiene   No trailing whitespace, no tab, one newline at the end of a file.
 
@@ -576,6 +576,81 @@ def check_board(docs, board, defined, out: Findings, root: Path) -> None:
         if any(speaker == p or speaker.startswith(p + " (") for p in NOT_A_VOICE):
             out.add("board", rel, line, "%s is from the %s. Intake is the users' voice; the owner's prompts go to the prompt log"
                     % (iid, speaker.split(" (")[0]))
+    lists = list_values(board)
+    check_listed(stories, STORY_LISTED, lists, "storyboard/stories.csv", "Story ID", out)
+    check_listed(intake, INTAKE_LISTED, lists, "storyboard/intake.csv", "Intake ID", out)
+    check_ready(stories, out)
+    check_epic_counts(stories, epics, out)
+
+
+# The storyboard CSV files are the record (ADR-0015). These are the guards that the
+# workbook's helper used to hold, now applied to the files themselves.
+# Column -> the list in lists.csv that its values must come from.
+STORY_LISTED = (
+    ("Status", "Status"),
+    ("Risk tier", "Risk tier"),
+    ("Type", "Type"),
+    ("Phase", "Phase"),
+    ("Size", "Size"),
+    ("Confirmed by owner", "Yes / No"),
+)
+INTAKE_LISTED = (("Type", "Intake type"), ("Disposition", "Disposition"))
+# A story is Ready when these are filled and the owner confirmed it (doc 08 section 4).
+READY_NEEDS = (
+    "Epic ID", "Title", "As a", "I want", "So that",
+    "Acceptance criteria (Given / When / Then)", "Risk tier", "Source intake",
+)
+# A story that has left Draft must have been Ready. Parked and Rejected may leave from Draft.
+NEEDS_READY = {"In sprint", "In progress", "In review", "Done"}
+
+
+def list_values(board) -> dict[str, set[str]]:
+    """Return each column of lists.csv as the set of values its drop-down allowed."""
+    rows = board.get("lists", [])
+    return {col: {r[col] for r in rows if r.get(col)} for col in (rows[0] if rows else {})}
+
+
+def check_listed(rows, columns, lists, rel: str, id_col: str, out: Findings) -> None:
+    """Flag a cell whose value is not on its list. An empty cell is allowed."""
+    for i, row in enumerate(rows):
+        for col, list_name in columns:
+            value = row.get(col, "")
+            if value and list_name in lists and value not in lists[list_name]:
+                out.add("board", rel, i + 2, "%s: '%s' is not a value of '%s' in lists.csv" % (row.get(id_col, ""), value, col))
+
+
+def computed_ready(row: dict[str, str]) -> str:
+    """Return Ready or Not ready for a story by the rule of doc 08 section 4."""
+    filled = all((row.get(c) or "").strip() for c in READY_NEEDS)
+    return "Ready" if filled and row.get("Confirmed by owner") == "Yes" else "Not ready"
+
+
+def check_ready(stories, out: Findings) -> None:
+    """The Ready check is derived, not typed. A story past Draft must have been Ready."""
+    rel = "storyboard/stories.csv"
+    for i, row in enumerate(stories):
+        sid, want = row.get("Story ID", ""), computed_ready(row)
+        if row.get("Ready check") != want:
+            out.add("board", rel, i + 2, "%s: Ready check is '%s' but the rule gives '%s'" % (sid, row.get("Ready check"), want))
+        if row.get("Status") in NEEDS_READY and want != "Ready":
+            out.add("board", rel, i + 2, "%s is '%s' but is not Ready (it needs the owner's Yes and every field)" % (sid, row.get("Status")))
+
+
+def check_epic_counts(stories, epics, out: Findings) -> None:
+    """The counts on an epic are derived from its stories and must agree with them."""
+    rel = "storyboard/epics.csv"
+    for i, epic in enumerate(epics):
+        mine = [s for s in stories if s.get("Epic ID") == epic.get("Epic ID")]
+        want = {
+            "Stories": len(mine),
+            "Confirmed": sum(1 for s in mine if s.get("Confirmed by owner") == "Yes"),
+            "Ready": sum(1 for s in mine if s.get("Ready check") == "Ready"),
+            "Done": sum(1 for s in mine if s.get("Status") == "Done"),
+        }
+        for col, n in want.items():
+            have = (epic.get(col) or "0").strip()
+            if not have.isdigit() or int(have) != n:
+                out.add("board", rel, i + 2, "%s: '%s' says %s but its stories give %d" % (epic.get("Epic ID"), col, have, n))
 
 
 def check_diagrams(docs, out: Findings) -> int:

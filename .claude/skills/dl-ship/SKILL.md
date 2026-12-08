@@ -80,13 +80,13 @@ The repository is public. A push publishes. So does a pull request, an issue and
 
 - Push, open and merge only when the owner asks. An earlier "push" does not cover later commits.
 - Check the branch first: `git branch --show-current`. If it says `main`, stop. Cut a `feature/`, `bugfix/` or `release/` branch from the right base and commit there. Uncommitted work moves with you.
-- Before pushing, run the docs check and the workbook check. Both must be clean.
-- Run the export. If `storyboard/` changes, the export was stale: commit it before the push.
+- Before pushing, run the docs check. It guards `storyboard/`. It must be clean.
+- A storyboard change is an ordinary file change in the pull request. Do not run the workbook export over it.
 - Look at what will go: `git status`, `git log origin/main..HEAD`, and `git diff --stat origin/main...HEAD`.
 - Never push the workbook file, `.env`, licensed data, a model artefact trained on it, or anything under an ignored path. If one appears in the list, stop.
 - No secret is in the diff, a commit message, the pull request text or an issue. Refer to a secret by its name (E-76).
-- The storyboard export is pushed. Read it before the first push after an intake change: it must hold nothing personal or confidential. A real user's words wait for the owner's answer to Q-15.
-- One commit per document. The whole export is one commit. Prefixes are in [rules/git.md](../../rules/git.md) and doc 09 §12.
+- The storyboard files are pushed.
+- One commit per document. The whole storyboard change
 - Push the branch, never `main`: `git push -u origin <branch>`. Then open its pull request at once, as a draft if it is not ready, with the issue linked.
 - Never force-push. Never skip hooks.
 

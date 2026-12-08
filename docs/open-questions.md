@@ -1,6 +1,6 @@
 # Open questions and self-review
 
-Last updated: 2026-12-08. Covers docs 01 to 09 and ADR-0001 to 0014.
+Last updated: 2026-12-08. Covers docs 01 to 09 and ADR-0001 to 0015.
 
 ## 1. Decisions the owner needs to make
 
@@ -27,6 +27,7 @@ Last updated: 2026-12-08. Covers docs 01 to 09 and ADR-0001 to 0014.
 | Q-19 | Accept or amend ADR-0013: uv and `uv.lock`, hatchling, the one command `uv run python -m pre_commit run --all-files`, tools run as `python -m`, a pinned gitleaks and CI actions pinned to a commit. Story ST-101 was built on it before acceptance, by the owner's instruction (prompt 29). | ADR-0013; ADR-0011 | **Done**: accepted 2026-12-07 (prompt 30). |
 | Q-20 | Accept or reject pull request review and merge protection for `main`, with Copilot as a commenter only. Say whether AI sessions get a machine account, so the owner can approve their pull requests. Without one, required approval must drop to zero. | ADR-0014 D1 to D7 | Open |
 | Q-21 | Say whether to move the repository into an organisation. It would enable merge queue and match prompt #12. | ADR-0014 D8; state.md §2.8 | Open |
+| Q-22 | Accept or amend ADR-0015: the storyboard CSV files are the record, edited by pull request, with the guards in the docs check. The owner plans to redesign the storyboard for sprint execution. | ADR-0015 | Open |
 
 Other open questions are listed in [01 §5](01-epistemics.md#5-open-questions).
 
