@@ -111,6 +111,7 @@ flowchart LR
 | [0008](docs/adr/0008-ai-central-mlops.md) | AI at the centre, with human gates | Accepted |
 | [0009](docs/adr/0009-ml-tooling.md) | ML libraries; our own registry as the record | Proposed |
 | [0010](docs/adr/0010-delivery-loop-and-storyboard.md) | A gated delivery loop, the storyboard as tracker, a session harness | Proposed |
+| [0011](docs/adr/0011-pr-review-and-merge-protection.md) | Pull request review and merge protection for `main`; Copilot comments, never approves | Proposed |
 
 ## How we work
 
