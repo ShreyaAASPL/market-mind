@@ -5,7 +5,7 @@ id	kind	home	label	links
 04	doc	docs/04-scope.md	Scope	cites:01,02,03,ADR-0008 defines:RB=6,S=12
 05	doc	docs/05-architecture.md	Architecture	cites:01,04,08,ADR-0006,ADR-0008 defines:C=18,G=4,L=6,P=12
 06	doc	docs/06-project-plan.md	Project plan	cites:01,02,05,07,08,09,ADR-0002,ADR-0006,ADR-0007,ADR-0008,ADR-0009,ADR-0010,ADR-0011 defines:BL=58,R=16
-07	doc	docs/07-traceability.md	Traceability	cites:01,02,05,06,08,09,ADR-0006,ADR-0008,ADR-0010,ADR-0014 defines:X=14
+07	doc	docs/07-traceability.md	Traceability	cites:01,02,05,06,08,09,ADR-0006,ADR-0008,ADR-0010,ADR-0014,ADR-0016 defines:X=14
 08	doc	docs/08-delivery-loop.md	Delivery loop: how work flows	cites:01,02,04,05,06,07,09,ADR-0007,ADR-0010,ADR-0015
 09	doc	docs/09-engineering-conventions.md	Engineering conventions	cites:01,02,04,05,06,07,08,ADR-0002,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0007,ADR-0009,ADR-0010,ADR-0011,ADR-0016 defines:E=97,TB=7
 ADR-0001	adr	docs/adr/0001-review-outcomes-01-02.md	Review outcomes for 01 and 02	cites:01,03,04,05,open-questions
