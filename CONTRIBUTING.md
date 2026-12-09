@@ -112,10 +112,12 @@ The owner's seven rules for git. The sections below give the detail.
 | 3. Update traceability | [Doc 07](docs/07-traceability.md) must still trace after your change |
 | 4. Keep the status line true | Each doc opens with its status, the date it was last updated and what it depends on |
 | 5. Cite only IDs that exist | A new ID is defined once, in its home doc |
-| 6. Run the docs check | `python .claude/skills/dl-validate/scripts/check_docs.py` |
+| 6. Regenerate the object maps, then run the docs check | `python .claude/skills/dl-validate/scripts/object_map.py`, then `python .claude/skills/dl-validate/scripts/check_docs.py` |
 | 7. Put what you could not resolve in open questions | Do not leave it silent |
 
 The docs check verifies cited IDs, relative links and ADR statuses. It does not judge whether a claim is true. That is the reviewer's job.
+
+The files under [.claude/map/](.claude/map/README.md) are generated from the docs, the storyboard and the source tree ([ADR-0016](docs/adr/0016-generated-object-maps.md)). Never edit one by hand. The docs check fails when one is stale.
 
 ## Proposing a decision
 
@@ -156,6 +158,7 @@ The tools are those of [ADR-0011](docs/adr/0011-engineering-tools.md); the lock 
 | Install [uv](https://docs.astral.sh/uv/) and [gitleaks](https://github.com/gitleaks/gitleaks) (version 8.30.1) | See their pages. Check that `gitleaks version` runs. |
 | Install the locked dependencies | `uv sync --locked` |
 | Install the commit hook, once | `uv run python -m pre_commit install` |
+| After adding, moving or renaming a file, regenerate the object maps | `git add` the file, then `python .claude/skills/dl-validate/scripts/object_map.py` |
 | Run every check, as CI does | `uv run python -m pre_commit run --all-files` |
 
 The one command runs lint and the size limits, the format check, strict types, the import contracts, the tests, two secret scans and the docs check. CI runs it unchanged, so a skipped hook is caught there. If a tool will not start, report it. Do not skip the check.
@@ -235,8 +238,8 @@ User needs, epics and stories live in [storyboard/](storyboard/README.md) as CSV
 
 Much of this repository is written by AI coding sessions under the owner's direction.
 
-- [CLAUDE.md](CLAUDE.md) holds the standing rules for a session and a log of every prompt the owner gives.
-- [.claude/](.claude/) holds one skill per delivery stage, path rules, and the state and memory files a session reads first.
+- [CLAUDE.md](CLAUDE.md) holds the standing rules for a session. Every prompt the owner gives is logged word for word in [.claude/prompt-log.md](.claude/prompt-log.md).
+- [.claude/](.claude/) holds one skill per delivery stage, path rules, the state and memory files, and the generated object maps a session reads first.
 - A session proposes and does the work. It does not accept an ADR, confirm a story, approve a sprint or review its own change.
 - A session follows the same branch, pull request and issue rules as a person. It never commits on `main`, and it never displays a secret.
 - A change under `.claude/` or to `CLAUDE.md` is High tier.

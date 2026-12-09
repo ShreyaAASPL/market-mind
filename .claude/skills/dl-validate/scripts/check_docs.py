@@ -6,7 +6,7 @@ Usage (from anywhere):
     python .claude/skills/dl-validate/scripts/check_docs.py [--root DIR] [--quiet]
 
 It reads files and prints findings. It changes nothing and needs no network
-and no package outside the standard library.
+and no package outside the standard library. The map check also reads the git index.
 
 What it checks
     ids       Every cited ID (INV-001, BL-104, ST-104, E-30, TB-2 ...) is defined in its home.
@@ -16,6 +16,7 @@ What it checks
     board     The storyboard files agree with themselves, their lists and the backlog in doc 06.
     diagrams  Every Mermaid block is closed and starts with a known diagram type.
     hygiene   No trailing whitespace, no tab, one newline at the end of a file.
+    map       Each object map under .claude/map/ equals a freshly built one (ADR-0016).
 
 What it does not check
     Whether a claim is true, whether a source says what we say it says, whether a
@@ -78,6 +79,11 @@ BOARD_FILES = ["intake", "epics", "stories", "personas", "lists", "guide"]
 
 # Personas who build the product. They do not speak in intake (doc 08, section 8).
 NOT_A_VOICE = ("Owner", "Operator")
+
+# The prompt log holds the owner's words as given (ADR-0016 D7). Nothing below its
+# "## Log" heading is checked. Until 2026-12-08 the log was the end of CLAUDE.md.
+PROMPT_LOG = ".claude/prompt-log.md"
+PROMPT_LOG_START = "## Log"
 
 # Citations that are known not to resolve, each with its reason. Keep this list short.
 # A new entry is a decision: say why the text cannot simply be corrected.
@@ -188,6 +194,11 @@ def slugify(heading: str) -> str:
     return text.replace(" ", "-")
 
 
+def log_starts(rel: str, line: str) -> bool:
+    """Say whether this line opens the owner's words in the prompt log."""
+    return rel == PROMPT_LOG and line.startswith(PROMPT_LOG_START)
+
+
 def strip_link_targets(line: str) -> str:
     """Remove URLs and link targets, so an ID-like string in a URL is not read as an ID."""
     line = re.sub(r"\]\([^)]*\)", "]", line)
@@ -293,7 +304,7 @@ def check_ids(docs, board, defined, out: Findings, root: Path) -> None:
         if rel == "kickoff.md":
             continue  # the brief is quoted as given
         for line_no, line in doc.prose(keep=("mermaid",)):
-            if rel == "CLAUDE.md" and line.startswith("## Prompt log"):
+            if log_starts(rel, line):
                 break  # the owner's words, logged verbatim
             for prefix, ident in cited_ids(strip_link_targets(line)):
                 test(prefix, ident, rel, line_no)
@@ -309,7 +320,7 @@ def check_ids(docs, board, defined, out: Findings, root: Path) -> None:
 def check_links(docs, out: Findings, root: Path) -> None:
     for rel, doc in docs.items():
         for line_no, line in doc.prose():
-            if rel == "CLAUDE.md" and line.startswith("## Prompt log"):
+            if log_starts(rel, line):
                 break
             for m in LINK_RE.finditer(strip_code_spans(line)):
                 target = m.group(2).strip("<>")
@@ -402,7 +413,7 @@ def check_sections(docs, board, out: Findings) -> None:
         if rel == "kickoff.md":
             continue
         for line_no, line in doc.prose():
-            if rel == "CLAUDE.md" and line.startswith("## Prompt log"):
+            if log_starts(rel, line):
                 break
             scan(line, doc, rel, line_no)
     for name, rows in board.items():
@@ -680,12 +691,23 @@ def check_hygiene(docs, out: Findings) -> None:
         elif raw.endswith("\n\n"):
             out.add("hygiene", rel, len(doc.lines), "the file ends with blank lines")
         for i, line in enumerate(doc.lines):
-            if rel == "CLAUDE.md" and line.startswith("## Prompt log"):
+            if log_starts(rel, line):
                 break
             if line != line.rstrip():
                 out.add("hygiene", rel, i + 1, "trailing whitespace")
             if "\t" in line and doc.fence[i] is None:
                 out.add("hygiene", rel, i + 1, "a tab character")
+
+
+def check_maps(root: Path, out: Findings) -> None:
+    """The object maps are generated, never typed (ADR-0016). A committed map must equal a fresh one."""
+    import object_map  # beside this file; imported here because it imports this module
+
+    try:
+        for rel, problem in object_map.stale(root):
+            out.add("map", rel, 1, problem)
+    except object_map.MapError as error:
+        out.add("map", object_map.MAP_DIR, 1, "the maps cannot be built: %s" % error)
 
 
 # --------------------------------------------------------------------------
@@ -716,8 +738,9 @@ def main(argv: list[str]) -> int:
     check_board(docs, board, defined, out, root)
     diagrams = check_diagrams(docs, out)
     check_hygiene(docs, out)
+    check_maps(root, out)
 
-    order = ["ids", "links", "sections", "register", "board", "diagrams", "hygiene"]
+    order = ["ids", "links", "sections", "register", "board", "diagrams", "hygiene", "map"]
     for check in order:
         for c, path, line, message in sorted(i for i in out.items if i[0] == check):
             print("%s:%d: [%s] %s" % (path, line, c, message))

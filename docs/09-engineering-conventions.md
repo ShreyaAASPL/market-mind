@@ -1,6 +1,6 @@
 # 09 · Engineering conventions
 
-Status: Accepted under [ADR-0010](adr/0010-delivery-loop-and-storyboard.md) (D11). The ground rules of §1.1 are decided by the owner (D12). · Last updated: 2026-12-07 · Depends on: [01](01-epistemics.md)–[08](08-delivery-loop.md)
+Status: Accepted under [ADR-0010](adr/0010-delivery-loop-and-storyboard.md) (D11). The ground rules of §1.1 are decided by the owner (D12). · Last updated: 2026-12-08 · Depends on: [01](01-epistemics.md)–[08](08-delivery-loop.md)
 
 The rules for writing code, tests and docs in this repository. Each rule names what it protects and what checks it.
 
@@ -10,7 +10,7 @@ The rules for writing code, tests and docs in this repository. Each rule names w
 |---|---|
 | A rule is a consequence | Each one follows from an invariant, a boundary rule, an ADR, a doc section or one of the owner's ground rules, named under "From". "Owner, coding 3" is the third coding rule in §1.1. If the source changes, the rule changes with it. A rule marked – is plain engineering practice that we adopt. This doc adds no new invariant. |
 | When a rule binds | §11, §12 and the secret rules E-75 and E-76 are in force now. §2 to §10 and §13 bind code once the stack ADR each relies on is accepted (ADR-0002 to 0005, 0009). There is no application code yet. |
-| "Checked by" | The automated check, with the backlog item that builds it. "Review" means only a reader can catch it. "Host" means a setting on the code host. One check is built today: the docs check (E-93, E-97). Two host settings are switched on for `main`: a pull request is required, and only merge commits are allowed (Q-17). |
+| "Checked by" | The automated check, with the backlog item that builds it. "Review" means only a reader can catch it. "Host" means a setting on the code host. One check is built today: the docs check (E-93, E-97, E-98). Two host settings are switched on for `main`: a pull request is required, and only merge commits are allowed (Q-17). |
 | Tool names | The test runner, linter, formatter, type checker, import checker, secret scan and commit-hook runner are chosen in [ADR-0011](adr/0011-engineering-tools.md). The rules say what each must do. |
 
 ```mermaid
@@ -24,7 +24,7 @@ flowchart LR
 
 ### 1.1 The owner's ground rules
 
-The owner set fourteen ground rules on 2026-12-07, before the first sprint. Their exact words are prompt 16 in the [prompt log](../CLAUDE.md#prompt-log). They are decisions, not proposals (ADR-0010, D12).
+The owner set fourteen ground rules on 2026-12-07, before the first sprint. Their exact words are prompt 16 in the [prompt log](../.claude/prompt-log.md). They are decisions, not proposals (ADR-0010, D12).
 
 The tables show which rules carry each one. The last column says what a session added that the owner did not state. Those details are proposals, and the owner may change them.
 
@@ -182,8 +182,9 @@ The tables show which rules carry each one. The last column says what a session 
 | E-95 | One commit per document. Each doc opens with a status line: status, last updated, what it depends on. | Doc 06 §5 | Review |
 | E-96 | An ADR has Status, Context, Options considered, Decision and Consequences. It is Proposed until the owner accepts it. | Doc 06 §5 | Docs check (status lines) |
 | E-97 | Relative links resolve, and the README lists every doc and ADR with its true status. | – | Docs check |
+| E-98 | The object maps under `.claude/map/` are generated from the tree. Nobody edits one by hand, and every commit carries fresh ones. A map holds pointers and labels. It is never a rule and never a record. | ADR-0016 | Docs check (category `map`) |
 
-The docs check is `.claude/skills/dl-validate/scripts/check_docs.py`. It verifies cited IDs, links, section references, ADR statuses and the storyboard export. It does not judge whether a claim is true.
+The docs check is `.claude/skills/dl-validate/scripts/check_docs.py`. It verifies cited IDs, links, section references, ADR statuses and the storyboard export, and that each object map equals a freshly built one. It does not judge whether a claim is true. The maps are written by `.claude/skills/dl-validate/scripts/object_map.py`.
 
 ## 12. Git
 

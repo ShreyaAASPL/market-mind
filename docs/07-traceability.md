@@ -1,6 +1,6 @@
 # 07 · Traceability
 
-Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md) · Last updated: 2026-12-07 · Depends on: [01](01-epistemics.md)–[06](06-project-plan.md)
+Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md) · Last updated: 2026-12-08 · Depends on: [01](01-epistemics.md)–[06](06-project-plan.md)
 
 Sections 1 to 6 trace the product. Section 7 says how docs 08 and 09, which come after this one, trace back.
 
@@ -139,3 +139,4 @@ Docs 08 and 09 add no invariant, primitive or component. They trace as follows.
 | Intake records (`IN-nnn`) | The docs each record names as its basis. They are assumptions (A-001, A-008). |
 | Doc 09 rules E-01 to E-114 | The source in each rule's "From" column: an invariant, a boundary rule, an ADR, a doc section, or one of the owner's ground rules (doc 09 §1.1; ADR-0010 D12) |
 | Trust boundaries (`TB-n`) | The roles and the access diagram of doc 05 §4 (X-14) |
+| ADR-0016, the object maps | They add no invariant, primitive or component. The docs map reads its `trace` links from §1 to §5 of this doc; nothing writes this doc from a map. Kept fresh by the docs check (E-98). Pending Q-29. |

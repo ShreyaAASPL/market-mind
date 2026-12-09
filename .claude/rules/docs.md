@@ -29,6 +29,7 @@ A summary of [doc 09 §11](../../docs/09-engineering-conventions.md#11-docs). If
 | Plain language. Short sentences. Tables for structure. Mermaid for diagrams. No marketing language. | E-94 |
 | Keep the status line true: status, last updated, depends on | E-95 |
 | An ADR has Status, Context, Options considered, Decision, Consequences. It is Proposed until the owner accepts it. | E-96 |
+| The object maps under `.claude/map/` are generated. Never edit one. | E-98 |
 | Never state a backtest as performance, and promise no return | RB-4, INV-026 |
 
 ## After you edit
@@ -37,9 +38,10 @@ A summary of [doc 09 §11](../../docs/09-engineering-conventions.md#11-docs). If
 2. Update [07 traceability](../../docs/07-traceability.md) so it still traces.
 3. Put what you could not resolve in [open questions](../../docs/open-questions.md).
 4. If you added a doc or an ADR, or an ADR's status changed, update the README tables and `.claude/state.md` §2.4.
-5. Run the docs check. Fix every finding. Do not add an exception to make it pass.
+5. Regenerate the object maps, then run the docs check (E-98). Fix every finding. Do not add an exception to make it pass.
 
    ```text
+   python .claude/skills/dl-validate/scripts/object_map.py
    python .claude/skills/dl-validate/scripts/check_docs.py
    ```
 

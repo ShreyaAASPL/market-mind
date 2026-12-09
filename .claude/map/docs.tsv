@@ -1,0 +1,501 @@
+id	kind	home	label	links
+01	doc	docs/01-epistemics.md	Epistemics: what we know	cites:03,04,05,ADR-0001,ADR-0002,ADR-0005,ADR-0006,ADR-0007,ADR-0008,ADR-0009,ADR-0010,open-questions defines:A=12,F=36,INV=18,OQ=14
+02	doc	docs/02-ontology.md	Ontology: what exists	cites:01,04,ADR-0001,ADR-0008 defines:PRIM=19
+03	doc	docs/03-problem-statement.md	Problem statement	cites:01,02,ADR-0008 defines:NC=10,SC=12
+04	doc	docs/04-scope.md	Scope	cites:01,02,03,ADR-0008 defines:RB=6,S=12
+05	doc	docs/05-architecture.md	Architecture	cites:01,04,08,ADR-0006,ADR-0008 defines:C=18,G=4,L=6,P=12
+06	doc	docs/06-project-plan.md	Project plan	cites:01,02,05,07,08,09,ADR-0002,ADR-0006,ADR-0007,ADR-0008,ADR-0009,ADR-0010,ADR-0011 defines:BL=58,R=16
+07	doc	docs/07-traceability.md	Traceability	cites:01,02,05,06,08,09,ADR-0006,ADR-0008,ADR-0010,ADR-0014,ADR-0016 defines:X=14
+08	doc	docs/08-delivery-loop.md	Delivery loop: how work flows	cites:01,02,04,05,06,07,09,ADR-0007,ADR-0010,ADR-0015
+09	doc	docs/09-engineering-conventions.md	Engineering conventions	cites:01,02,04,05,06,07,08,ADR-0002,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0007,ADR-0009,ADR-0010,ADR-0011,ADR-0016 defines:E=97,TB=7
+ADR-0001	adr	docs/adr/0001-review-outcomes-01-02.md	Review outcomes for 01 and 02	cites:01,03,04,05,open-questions
+ADR-0002	adr	docs/adr/0002-language-python.md	Language: Python	cites:05,09
+ADR-0003	adr	docs/adr/0003-storage-postgresql.md	Storage: PostgreSQL plus content-addressed files	cites:05,ADR-0008
+ADR-0004	adr	docs/adr/0004-orchestration.md	Orchestration: a workflow orchestrator, no agent loop	cites:05,ADR-0007,ADR-0008
+ADR-0005	adr	docs/adr/0005-model-provider.md	LLM provider: Claude behind a thin interface	cites:05,ADR-0006,ADR-0008
+ADR-0006	adr	docs/adr/0006-data-sources.md	Data: licensed point-in-time history plus forward collection	cites:ADR-0008 defines:H=7
+ADR-0007	adr	docs/adr/0007-hosting.md	Hosting: an always-on managed host, GitHub for code and CI	cites:04,ADR-0004,ADR-0008
+ADR-0008	adr	docs/adr/0008-ai-central-mlops.md	AI at the centre: an ML-Ops design with human gates	cites:01,02,06,ADR-0002,ADR-0006,ADR-0007,ADR-0009
+ADR-0009	adr	docs/adr/0009-ml-tooling.md	ML tooling: boring libraries, our own registry as the record	cites:02,ADR-0008
+ADR-0010	adr	docs/adr/0010-delivery-loop-and-storyboard.md	Delivery: a gated loop, the storyboard as tracker, and a…	cites:01,02,06,08,09,ADR-0015
+ADR-0011	adr	docs/adr/0011-engineering-tools.md	Engineering tools: test, lint, format, types, imports, secrets…	cites:09,ADR-0007
+ADR-0012	adr	docs/adr/0012-data-schema-and-repository-layout.md	Data schema and repository layout	cites:02,05,09,ADR-0002,ADR-0003,ADR-0006,ADR-0011
+ADR-0013	adr	docs/adr/0013-lock-file-and-one-command.md	Lock file, workspace layout and the one local command	cites:08,09,ADR-0011,ADR-0012
+ADR-0014	adr	docs/adr/0014-pr-review-and-merge-protection.md	Pull request review and merge protection for main	cites:01,08,09,ADR-0010,ADR-0013
+ADR-0015	adr	docs/adr/0015-storyboard-csv-is-the-record.md	The storyboard CSV files are the record	cites:06,08,ADR-0010
+ADR-0016	adr	docs/adr/0016-generated-object-maps.md	Generated object maps: three graphs a session reads first	cites:01,05,07,09,ADR-0010,ADR-0014,ADR-0015
+open-questions	doc	docs/open-questions.md	Open questions and self-review	cites:01,02,03,04,05,06,07,08,09,ADR-0001,ADR-0002,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0007,ADR-0008,ADR-0009,ADR-0010,ADR-0011,ADR-0012,ADR-0013,ADR-0014,ADR-0015,ADR-0016,research-qualitative-sources defines:C=23,Q=30,T=16,U=26
+research-qualitative-sources	doc	docs/research-qualitative-sources.md	Research note: qualitative sources, timestamps, event…	cites:01,02,05,08,ADR-0005,ADR-0006,ADR-0008,ADR-0012,open-questions
+A-001	assumption	01§4	Benchmark-relative return over a fixed horizon is a useful…	-
+A-002	assumption	01§4	Point-in-time history with dead names is obtainable for both…	cites:ADR-0006,F-035
+A-003	assumption	01§4	LLMs extract facts from filings and news more accurately than…	-
+A-004	assumption	01§4	A small team can run the approval gate on the top-N per market…	-
+A-005	assumption	01§4	Forward (post-cutoff) evaluation yields enough samples to judge…	-
+A-006	assumption	01§4	Whoever operates the system for real users will be, or will…	-
+A-007	assumption	01§4	A small registered set of horizons serves users who want to…	-
+A-008	assumption	01§4	A buyer values an auditable forward record more than a backtest.	-
+A-009	assumption	01§4	A model trained on history ranks usefully on forward data.	-
+A-010	assumption	01§4	The nonlinear model adds enough over the linear one to justify…	-
+A-011	assumption	01§4	LLM judgements add predictive value beyond prices and…	-
+A-012	assumption	01§4	An approver shown a model score still exercises independent…	-
+BL-001	backlog-item	06§2	Owner review of docs and ADRs	cites:ADR-0002,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0007,ADR-0009
+BL-002	backlog-item	06§2	Close unverified claims	-
+BL-003	backlog-item	06§2	Read data licence terms	cites:ADR-0006
+BL-004	backlog-item	06§2	Select history vendors by admission test	cites:ADR-0006,BL-003
+BL-005	backlog-item	06§2	Set phase budgets and cost caps	cites:BL-001
+BL-101	backlog-item	06§2	Repository skeleton and CI	cites:ADR-0011,BL-001
+BL-102	backlog-item	06§2	Observation and Source Document schema	cites:BL-101
+BL-103	backlog-item	06§2	Issuer and Instrument ID map	cites:BL-102
+BL-104	backlog-item	06§2	as_of reads and leak test	cites:BL-102
+BL-105	backlog-item	06§2	Run log and model registry	cites:BL-101
+BL-106	backlog-item	06§2	Data admission tests	cites:ADR-0006,BL-102,BL-103
+BL-107	backlog-item	06§2	Historical load	cites:BL-004,BL-106
+BL-108	backlog-item	06§2	Collector: filings and disclosures	cites:BL-003,BL-102
+BL-109	backlog-item	06§2	Collector: prices and corporate actions	cites:BL-003,BL-103
+BL-110	backlog-item	06§2	Point-in-time universe builder	cites:BL-103,BL-107
+BL-111	backlog-item	06§2	Gold sets	cites:BL-108
+BL-112	backlog-item	06§2	AI ingestion: transcribed facts	cites:BL-105,BL-111,L-1
+BL-113	backlog-item	06§2	AI ingestion: judgements	cites:BL-105,BL-111,L-2
+BL-114	backlog-item	06§2	AI ingestion: name matching	cites:BL-103,BL-111,L-3
+BL-115	backlog-item	06§2	Alert queue	cites:BL-101
+BL-116	backlog-item	06§2	Data-quality watchers	cites:BL-109,BL-115
+BL-201	backlog-item	06§2	Recommendation ledger	cites:BL-102
+BL-202	backlog-item	06§2	Rule registry	cites:BL-101
+BL-203	backlog-item	06§2	Shared returns library	cites:BL-104,BL-202
+BL-204	backlog-item	06§2	Evaluation harness	cites:BL-201,BL-203
+BL-205	backlog-item	06§2	Naive baselines	cites:BL-110,BL-204
+BL-206	backlog-item	06§2	Trial registry and threshold policy	cites:BL-101
+BL-207	backlog-item	06§2	Cutoff guard	cites:BL-105,BL-204
+BL-208	backlog-item	06§2	Validation gate	cites:BL-204,BL-206
+BL-209	backlog-item	06§2	Replay audit	cites:BL-105
+BL-210	backlog-item	06§2	Completeness reconciliation	cites:BL-115,BL-204
+BL-211	backlog-item	06§2	Boundary checks	cites:BL-101
+BL-301	backlog-item	06§2	Feature builder	cites:BL-104,BL-112,BL-113
+BL-302	backlog-item	06§2	Label builder	cites:BL-203
+BL-303	backlog-item	06§2	Training pipeline	cites:BL-003,BL-206,BL-301,BL-302,RB-6
+BL-304	backlog-item	06§2	Rung 1: linear models	cites:BL-208,BL-303
+BL-305	backlog-item	06§2	Rung 2: tree classifier	cites:BL-304
+BL-306	backlog-item	06§2	Scoring and ranking	cites:BL-201,BL-303
+BL-307	backlog-item	06§2	Risk assessment and top-N cap	cites:BL-202,BL-306
+BL-308	backlog-item	06§2	Attributions to claims	cites:BL-306
+BL-309	backlog-item	06§2	Promotion gate	cites:BL-105,BL-208
+BL-310	backlog-item	06§2	Approval gate	cites:BL-201,BL-308
+BL-401	backlog-item	06§2	Orchestrated daily operation	cites:BL-205,BL-310
+BL-402	backlog-item	06§2	Shadow scoring	cites:BL-306,BL-401
+BL-403	backlog-item	06§2	Drift and decay watchers	cites:BL-115,BL-401
+BL-404	backlog-item	06§2	Thesis watch	cites:BL-113,BL-401,L-5
+BL-405	backlog-item	06§2	Operations digest	cites:BL-401,L-6
+BL-406	backlog-item	06§2	Integrity monitor	cites:BL-209,BL-210,BL-401
+BL-407	backlog-item	06§2	Scheduled retraining	cites:BL-303,BL-309,P-11,P-12
+BL-408	backlog-item	06§2	Approver-value report	cites:BL-402,SC-12
+BL-409	backlog-item	06§2	Paper record and calibration report	cites:BL-402
+BL-410	backlog-item	06§2	Quarterly evidence-link audit	cites:BL-401,SC-3
+BL-411	backlog-item	06§2	Assumption review	cites:BL-409
+BL-501	backlog-item	06§2	Posture decision and counsel review	cites:BL-409,OQ-004
+BL-502	backlog-item	06§2	Retail view	cites:BL-501
+BL-503	backlog-item	06§2	Analyst workbench	cites:BL-501
+BL-504	backlog-item	06§2	Reader understanding test	cites:BL-502,SC-7
+BL-505	backlog-item	06§2	Public-claims checklist and evidence pack	cites:BL-409
+C-01	component	05§1.3	Collectors	cites:INV-010,INV-025,PRIM-002 trace:BL-107,BL-108,BL-109
+C-01	tension	open-questions§3	INV-020 to INV-027 are invariants by our choice, not by nature.	cites:INV-020,INV-021,INV-022,INV-023,INV-024,INV-025,INV-026,INV-027
+C-02	component	05§1.3	Point-in-time store	cites:INV-010,INV-011,PRIM-001,PRIM-003,PRIM-004,PRIM-005 trace:BL-102,BL-103,BL-104,BL-110
+C-02	tension	open-questions§3	Replay (INV-025) against non-repeatable LLM output.	cites:INV-025
+C-03	component	05§1.3	AI ingestion	cites:INV-014,INV-020,INV-023,INV-025,INV-027,PRIM-001,PRIM-002,PRIM-009 trace:BL-111,BL-112,BL-113,BL-114
+C-03	tension	open-questions§3	Retail readers are a primary user, yet RB-1 forbids any release…	cites:RB-1
+C-04	component	05§1.3	Trial registry	cites:INV-012,PRIM-007 trace:BL-206
+C-04	tension	open-questions§3	"AI system" against a design that kept AI at the edge.	cites:ADR-0008
+C-05	component	05§1.3	Feature and label builder	cites:INV-003,INV-004,INV-010,INV-020,PRIM-008 trace:BL-301,BL-302
+C-05	tension	open-questions§3	Three human gates, one human (R-11).	cites:R-11
+C-06	component	05§1.3	Scoring and ranking	cites:INV-013,INV-020,PRIM-005,PRIM-008,PRIM-009 trace:BL-306
+C-06	tension	open-questions§3	"User can choose" the horizon against INV-013.	cites:ADR-0001,INV-013,Q-01
+C-07	component	05§1.3	Risk layer	cites:INV-005,INV-020,PRIM-017,PRIM-018 trace:BL-202,BL-307
+C-07	tension	open-questions§3	One commit per document against a single commit 0.	-
+C-08	component	05§1.3	Drafting	cites:INV-020,INV-023,PRIM-011,PRIM-016 trace:BL-308
+C-08	tension	open-questions§3	The README calls the project market-mind; the remote repository…	-
+C-09	component	05§1.3	Approval gate	cites:INV-022,INV-027,PRIM-015 trace:BL-310
+C-09	tension	open-questions§3	A-008 (buyers value a forward record) against R-06 (the record…	cites:A-008,R-06
+C-10	component	05§1.3	Recommendation ledger	cites:INV-013,INV-021,INV-022,INV-023,PRIM-011,PRIM-012,PRIM-016,PRIM-018 trace:BL-201
+C-10	tension	open-questions§3	"AI central" against INV-027 (no model has authority).	cites:INV-022,INV-027
+C-11	component	05§1.3	Evaluation harness	cites:INV-001,INV-002,INV-012,INV-014,INV-024,PRIM-006,PRIM-013,PRIM-014 trace:BL-203,BL-204,BL-205,BL-207,BL-208
+C-11	tension	open-questions§3	History is needed to train, yet history proves nothing…	cites:ADR-0006
+C-12	component	05§1.3	Run log and model registry	cites:INV-014,INV-025,PRIM-009,PRIM-010 trace:BL-105
+C-12	tension	open-questions§3	A human approver shown a model score may simply agree (R-10).	cites:R-10,SC-12
+C-13	component	05§1.3	Monitor	cites:INV-003,INV-004,INV-021,INV-024,INV-025,INV-027,PRIM-019 trace:BL-116,BL-209,BL-210,BL-403,BL-404,BL-405,BL-406
+C-13	tension	open-questions§3	Budget is "no constraint" yet baselines come later.	cites:R-15
+C-14	component	05§1.3	User surface	cites:INV-026,PRIM-012,PRIM-013 trace:BL-409,BL-502,BL-503,BL-505
+C-14	tension	open-questions§3	The independent harness and the label builder share one returns…	cites:X-04
+C-15	component	05§1.3	Training pipeline	cites:INV-010,INV-012,INV-014,INV-025,PRIM-009,PRIM-010 trace:BL-303,BL-304,BL-305,BL-407
+C-15	tension	open-questions§3	Kickoff rule "no vendor sign-ups, no data pulls" against a plan…	cites:ADR-0006
+C-16	component	05§1.3	Promotion gate	cites:INV-024,INV-027,PRIM-009,PRIM-015 trace:BL-309
+C-16	tension	open-questions§3	Doc 02 §7 says every term maps to a primitive. Doc 08 adds…	cites:ADR-0010,Q-13
+C-17	component	05§1.3	Alert queue	cites:INV-027,PRIM-015,PRIM-019 trace:BL-115
+C-17	tension	open-questions§3	INV-027, doc 04 and ADR-0008 speak of three human gates. Doc 05…	cites:ADR-0008,G-1,G-2,G-3,G-4,INV-027
+C-18	component	05§1.3	Data admission	cites:INV-010,INV-011,PRIM-001,PRIM-002,PRIM-004 trace:BL-106
+C-18	tension	open-questions§3	The storyboard was to stay internal. Its export is now public.	cites:ADR-0010,Q-15
+C-19	tension	open-questions§3	"Fewest human inputs" against a named person at every guard.	-
+C-20	tension	open-questions§3	Doc 09 sets rules for code that does not exist, on stack ADRs…	cites:ADR-0002,ADR-0007,ADR-0011,Q-06
+C-21	tension	open-questions§3	A pull request must link an issue (E-108), yet issues are not…	cites:ADR-0010,E-82,E-108
+C-22	tension	open-questions§3	main is protected by rule (E-106), yet every commit through…	cites:E-106,Q-17
+C-23	tension	open-questions§3	Convention over configuration (E-07) against values that must…	cites:E-07,E-73
+E-01	eng-rule	09§2	One repository, three installable packages: generation…	cites:ADR-0002,BL-101
+E-02	eng-rule	09§2	Evaluation never imports generation. Generation imports nothing…	cites:BL-101,INV-024
+E-03	eng-rule	09§2	The two sides meet only in the database, under separate roles.…	cites:INV-024
+E-04	eng-rule	09§2	A pipeline is one command. It takes as_of, is safe to rerun…	cites:ADR-0004
+E-05	eng-rule	09§2	Schema changes are numbered migration files. Prompts and output…	cites:INV-025
+E-06	eng-rule	09§2	No code path writes an approval, a stage change, a disposition…	cites:BL-105,BL-115,BL-202,BL-310,INV-027
+E-07	eng-rule	09§2	Convention over configuration. There is one layout, one naming…	cites:E-73
+E-08	eng-rule	09§2	Code crosses a boundary only through a declared interface…	cites:BL-101,INV-024
+E-09	eng-rule	09§2	Data that crosses a boundary fits a versioned schema, checked…	-
+E-10	eng-rule	09§3	One pinned Python version and one lock file for the repository.	cites:ADR-0009,INV-025
+E-11	eng-rule	09§3	Every function has type hints. The type checker runs in strict…	cites:ADR-0002,BL-101
+E-12	eng-rule	09§3	Formatting and import order belong to the formatter. They are…	cites:ADR-0002,BL-101
+E-13	eng-rule	09§3	Names use the terms of doc 02: observation, instrument…	-
+E-14	eng-rule	09§3	Computation is pure: values in, value out. The database, the…	cites:INV-025
+E-15	eng-rule	09§3	A step fails closed. No handler catches every exception and…	cites:ADR-0004
+E-16	eng-rule	09§3	Comments say why, not what. Where it is not obvious, a line…	cites:INV-010
+E-17	eng-rule	09§3	No dead code, no commented-out code, and no TODO without a…	-
+E-18	eng-rule	09§3	A unit does one thing. A function is small, takes what it needs…	-
+E-19	eng-rule	09§3	Every module, class and public function has a docstring that…	-
+E-20	eng-rule	09§4	Stored times are UTC and timezone-aware. A venue's calendar…	-
+E-21	eng-rule	09§4	Code never reads the clock to decide which data to use. as_of…	cites:BL-104,INV-010
+E-22	eng-rule	09§4	knowable_at is the real retrieval or publication time, never…	cites:BL-109
+E-23	eng-rule	09§4	A recorded amount of money or a recorded return is an exact…	cites:ADR-0002,BL-203
+E-24	eng-rule	09§4	All randomness is seeded, and the seed is logged with the run.	cites:BL-209,INV-025
+E-25	eng-rule	09§4	A horizon is a value from the registered set, never a free…	cites:BL-201,BL-306,INV-013
+E-30	eng-rule	09§5	Record tables are insert-only. No update, delete or truncate on…	cites:BL-102,BL-201,INV-010,INV-021
+E-31	eng-rule	09§5	Append-only is enforced by database permissions per role, not…	cites:ADR-0003
+E-32	eng-rule	09§5	A migration adds. It never rewrites or drops recorded data.	cites:INV-021
+E-33	eng-rule	09§5	Every read of observations, universes, features or labels…	cites:BL-104,INV-010
+E-34	eng-rule	09§5	Instruments are joined on internal IDs, never on tickers.	cites:BL-103,INV-011,PRIM-004
+E-35	eng-rule	09§5	A universe is built as of a date and includes names that later…	cites:BL-110,INV-011
+E-36	eng-rule	09§5	Rows flagged as biased are excluded from every validation and…	cites:ADR-0006,BL-106,BL-107
+E-37	eng-rule	09§5	Raw documents and model artefacts are stored by content hash.…	cites:ADR-0003,BL-108
+E-38	eng-rule	09§5	No table or field stores a user's financial profile. No path…	cites:BL-211,RB-1,RB-3
+E-39	eng-rule	09§5	Values reach SQL as bound parameters, never by building a…	-
+E-40	eng-rule	09§6	One step is one call through the one internal interface: a…	cites:ADR-0005
+E-41	eng-rule	09§6	Output is accepted only if it fits the schema and every cited…	cites:BL-112,BL-113,BL-114
+E-42	eng-rule	09§6	A transcribed value appears verbatim in its cited span. Code…	cites:BL-112,INV-020,INV-023
+E-43	eng-rule	09§6	A judgement is categorical and carries its model version and…	cites:BL-113,INV-014
+E-44	eng-rule	09§6	No LLM output puts a figure into an output. Code fills…	cites:BL-308,INV-020
+E-45	eng-rule	09§6	Retry only on a transport error or schema-invalid output, at…	cites:INV-012
+E-46	eng-rule	09§6	Each call logs model version, full prompt and its hash, raw…	cites:BL-209,INV-025
+E-47	eng-rule	09§6	A model version without a recorded training cutoff cannot be…	cites:BL-105,INV-014
+E-48	eng-rule	09§6	Reaching a cost cap stops the step. Only public documents and…	cites:BL-406
+E-50	eng-rule	09§7	Register the trial before the run. An unregistered run is…	cites:BL-206,BL-303,INV-012
+E-51	eng-rule	09§7	Split by time, with a gap of at least one horizon between…	cites:BL-208,F-024,INV-010
+E-52	eng-rule	09§7	Labels exist only for matured horizons and come from the…	cites:BL-302,INV-010,INV-014
+E-53	eng-rule	09§7	One code path builds features for training and for serving.	cites:BL-301,INV-010
+E-54	eng-rule	09§7	Training is seeded and runs on a recorded snapshot. The…	cites:BL-303,INV-025
+E-55	eng-rule	09§7	Training code does not grade itself. The harness computes every…	cites:INV-024
+E-56	eng-rule	09§7	A model in service is frozen. Nothing learns online, and no…	cites:BL-105,BL-407,INV-020,INV-027
+E-57	eng-rule	09§7	No dataset trains a model unless its licence is recorded as…	cites:BL-303,RB-6
+E-58	eng-rule	09§7	A walk-forward or backtest result is never named, stored or…	cites:INV-026,RB-4
+E-60	eng-rule	09§8	Acceptance tests are written from the story's Given / When /…	-
+E-61	eng-rule	09§8	One test per acceptance line. The test fails if the behaviour…	-
+E-62	eng-rule	09§8	The invariant tests (leak, insert-only, import, cutoff…	-
+E-63	eng-rule	09§8	Tests are deterministic: no network, no real clock, no unseeded…	cites:INV-025
+E-64	eng-rule	09§8	Fixtures are synthetic or public. No licensed data enters the…	cites:ADR-0007,RB-6
+E-65	eng-rule	09§8	A bug fix starts with a test that fails because of the bug.	-
+E-66	eng-rule	09§8	A check that did not run is reported as "not run", never as a…	-
+E-67	eng-rule	09§8	Every unit has unit tests, added in the same change as the…	cites:BL-101,E-60
+E-68	eng-rule	09§8	Shift left: a check runs at the earliest point it can. Every…	cites:BL-101
+E-69	eng-rule	09§8	A fault is designed out before code is written. A story's…	-
+E-70	eng-rule	09§9	Every run logs run ID, pipeline, code version, as_of, snapshot…	cites:BL-105
+E-71	eng-rule	09§9	Logs are structured and carry the run ID. No secret, key or…	-
+E-72	eng-rule	09§9	Configuration comes from the environment. Every variable is…	-
+E-73	eng-rule	09§9	A threshold, limit, cap or the horizon set is a rule version…	cites:BL-202,BL-206,G-4,INV-027
+E-74	eng-rule	09§9	A late or missed run is recorded as late or missed. Nothing…	cites:ADR-0004,BL-401
+E-75	eng-rule	09§9	A secret, key or token lives in two places only: .env on a…	-
+E-76	eng-rule	09§9	A secret's value is never displayed: not in a terminal, a log…	-
+E-80	eng-rule	09§10	A new dependency, service or tool starts as a Proposed ADR. No…	cites:ADR-0005,ADR-0006
+E-81	eng-rule	09§10	Versions are pinned in the lock file. An upgrade is its own…	cites:INV-025
+E-82	eng-rule	09§10	A tool that schedules, displays or mirrors is a carrier. It…	-
+E-90	eng-rule	09§11	Docs govern code. A change that conflicts with a doc waits…	-
+E-91	eng-rule	09§11	01 and 02 change only through an accepted ADR. After any doc…	-
+E-92	eng-rule	09§11	Every statement is labelled: Invariant, Finding, Assumption or…	-
+E-93	eng-rule	09§11	Cite only IDs that exist. A new ID is defined once, in its home…	-
+E-94	eng-rule	09§11	Use the terms of doc 02. Plain language, short sentences…	-
+E-95	eng-rule	09§11	One commit per document. Each doc opens with a status line…	-
+E-96	eng-rule	09§11	An ADR has Status, Context, Options considered, Decision and…	-
+E-97	eng-rule	09§11	Relative links resolve, and the README lists every doc and ADR…	-
+E-98	eng-rule	09§11	The object maps under .claude/map/ are generated from the tree.…	cites:ADR-0016
+E-100	eng-rule	09§12.2	Commit subjects are imperative and start with a prefix: docs…	-
+E-101	eng-rule	09§12.2	A branch is one of three kinds, feature/, bugfix/ or release/…	-
+E-102	eng-rule	09§12.2	Pushed history is never rewritten. No branch on the remote is…	-
+E-103	eng-rule	09§12.2	Never commit .env, a secret, licensed data, or a model artefact…	cites:ADR-0010,RB-6
+E-104	eng-rule	09§12.2	A session commits, pushes, opens a pull request or an issue…	-
+E-105	eng-rule	09§12.2	main is the production branch. What is on main is what is…	-
+E-106	eng-rule	09§12.2	main is protected. Nobody commits or pushes to it directly: not…	-
+E-107	eng-rule	09§12.2	A branch pushed to the remote has a pull request, opened in the…	-
+E-108	eng-rule	09§12.2	Every pull request links an issue. A story's issue names the…	cites:ADR-0010,E-82
+E-109	eng-rule	09§12.2	A pull request is merged with a merge commit. No squash, no…	-
+E-110	eng-rule	09§13.3	Trust boundaries are defined in §13.1 and nowhere else. A…	-
+E-111	eng-rule	09§13.3	A story that crosses a trust boundary gets a STRIDE pass before…	-
+E-112	eng-rule	09§13.3	Code that crosses a trust boundary sits in one named module per…	cites:E-08,TB-2
+E-113	eng-rule	09§13.3	Whatever arrives across a trust boundary is untrusted until it…	cites:E-09
+E-114	eng-rule	09§13.3	Each control named in a STRIDE pass has a test that fails when…	cites:BL-101
+F-001	finding	01§3	LLMs recall exact pre-cutoff values of economic and market…	cites:INV-014
+F-002	finding	01§3	Reported advantages of LLM investing strategies weaken…	cites:INV-011,INV-012
+F-003	finding	01§3	Strong scores on static financial Q&A do not reliably carry…	cites:INV-004
+F-004	finding	01§3	Authors report that traditional factors lose predictive power…	cites:INV-003
+F-005	finding	01§3	Across 97 published predictors, portfolio returns were 26%…	cites:INV-003,INV-012
+F-006	finding	01§3	Given the number of factors already tested, a new factor should…	cites:INV-012
+F-007	finding	01§3	Samples truncated by survival show performance persistence that…	cites:INV-011
+F-008	finding	01§3	India: SEBI's "Guidelines for Research Analysts" circular of 8…	cites:INV-022,INV-026
+F-009	finding	01§3	India: SEBI published a consultation paper on responsible AI/ML…	cites:INV-022
+F-010	finding	01§3	US: on 18 Mar 2024 the SEC settled with Delphia (USD 225,000)…	cites:INV-026
+F-011	finding	01§3	US: SEC Rule 206(4)-1 allows hypothetical performance in…	cites:INV-013,INV-026
+F-012	finding	01§3.1	Of 66,465 US households at a discount broker in 1991–1996…	cites:INV-002
+F-013	finding	01§3.1	US: 79% of active large-cap equity funds underperformed the S&P…	cites:INV-001
+F-014	finding	01§3.1	India: no person may act as, or hold itself out as, a research…	-
+F-015	finding	01§3.1	India: acting as, or holding out as, an investment adviser…	-
+F-016	finding	01§3.1	US: the Advisers Act definition of "investment adviser" is…	-
+F-017	finding	01§3.1	India: SEBI's Past Risk and Return Verification Agency (PaRRVA)…	cites:INV-026
+F-018	finding	01§3.1	India: SEBI-regulated entities may not associate with…	-
+F-019	finding	01§3.1	US: SEC EDGAR limits each user to 10 requests per second and…	cites:ADR-0006
+F-020	finding	01§3.1	India: NSE controls use and redistribution of its market data…	cites:ADR-0006
+F-021	finding	01§3.1	Standard GitHub-hosted Actions runners are free for public…	cites:ADR-0007
+F-022	finding	01§3.1	The current default Claude model is claude-opus-5-5, listed at…	cites:ADR-0005
+F-023	finding	01§3.2	Across ML methods for predicting stock returns, trees and…	cites:ADR-0008,ADR-0009
+F-024	finding	01§3.2	When labels span overlapping periods, ordinary cross-validation…	cites:INV-014
+F-025	finding	01§3.2	GPT sentiment on news headlines was distorted by what the model…	cites:INV-014
+F-026	finding	01§3.2	US bank model-risk guidance SR 11-7 was replaced in April 2026.…	cites:INV-024,INV-027
+F-027	finding	01§3.2	The SEC withdrew its proposed rule on predictive data analytics…	-
+F-028	finding	01§3.2	SEBI's June 2025 consultation paper rests on five pillars…	cites:INV-027
+F-029	finding	01§3.2	In the standard US research database, correct final returns…	cites:ADR-0006,INV-011
+F-030	finding	01§3.2	Standard fundamentals files are overwritten with restated…	cites:ADR-0006,INV-010
+F-031	finding	01§3.2	Overlapping long-horizon returns hold little independent…	cites:ADR-0006,INV-012
+F-032	finding	01§3.2	The SEC publishes free quarterly data sets extracted from XBRL…	cites:ADR-0006
+F-033	finding	01§3.2	The standard US research database covers NYSE from end-1925 and…	cites:ADR-0006
+F-034	finding	01§3.2	A widely used Indian company database holds time series from…	cites:ADR-0006
+F-035	finding	01§3.2	Exchanges are writing ML and AI use into market-data licences.…	cites:ADR-0006
+F-036	finding	01§3.2	NSE sells end-of-day and historical data through its data arm.…	cites:ADR-0006
+G-1	gate	05§1.4	Promote a model version to Shadow or Champion, or retire it	cites:C-16 trace:BL-309
+G-2	gate	05§1.4	Approve or reject a live draft	cites:C-09 trace:BL-310
+G-3	gate	05§1.4	Dispose of an alert	cites:C-17 trace:BL-115
+G-4	gate	05§1.4	Change a rule: universe, benchmark, cost model, risk policy…	trace:BL-202,BL-206
+H-1	history-req	ADR-0006§2	Dead names: delisted, merged and bankrupt instruments, with…	cites:F-007,F-029,INV-011 trace:BL-106,BL-107
+H-2	history-req	ADR-0006§2	Two clocks: fundamentals as first reported, with the public…	cites:F-030,INV-010 trace:BL-106,BL-107
+H-3	history-req	ADR-0006§2	Raw prices plus corporate actions, not only adjusted series	cites:INV-010 trace:BL-106,BL-107
+H-4	history-req	ADR-0006§2	Stable identifiers through ticker changes and reuse	cites:INV-011 trace:BL-106,BL-107
+H-5	history-req	ADR-0006§2	Historical index membership and benchmark levels	cites:INV-011,INV-013 trace:BL-106,BL-107
+H-6	history-req	ADR-0006§2	Depth across several market regimes	cites:F-002,INV-004 trace:BL-106,BL-107
+H-7	history-req	ADR-0006§2	A licence that permits model training, internal derived data…	cites:F-035,OQ-012 trace:BL-003,BL-004
+INV-001	invariant	01§2.1	Before costs, all holders together earn the market return.…	trace:BL-202,BL-203,BL-204,BL-205,C-11,PRIM-006,PRIM-012,PRIM-013
+INV-002	invariant	01§2.1	Costs are incurred with certainty and are never negative.…	trace:BL-202,BL-203,BL-204,C-11,PRIM-013,PRIM-014
+INV-003	invariant	01§2.1	Information gives an edge only against those who have not yet…	trace:BL-301,BL-403,C-05,C-13,PRIM-001,PRIM-008
+INV-004	invariant	01§2.1	No historical relationship is guaranteed to persist.	trace:BL-301,BL-403,C-05,C-13,PRIM-007,PRIM-008,PRIM-019
+INV-005	invariant	01§2.1	A shareholder can lose the full amount invested. No…	trace:BL-202,BL-307,C-07,PRIM-017,PRIM-018
+INV-010	invariant	01§2.2	A decision may use only what was knowable at that moment.	trace:BL-102,BL-104,BL-106,BL-107,BL-109,BL-301,BL-302,C-01,C-02,C-05,C-15,C-18,PRIM-001,PRIM-002,PRIM-008,PRIM-010
+INV-011	invariant	01§2.2	Selecting the sample on its outcome biases the estimate.	trace:BL-103,BL-106,BL-107,BL-110,C-02,C-18,PRIM-003,PRIM-004,PRIM-005
+INV-012	invariant	01§2.2	At a fixed threshold, more hypotheses tried means more false…	trace:BL-206,BL-208,BL-303,C-04,C-11,C-15,PRIM-007
+INV-013	invariant	01§2.2	A claim can be tested only if its benchmark, horizon and cost…	trace:BL-201,BL-306,C-06,C-10,PRIM-005,PRIM-006,PRIM-012,PRIM-014
+INV-014	invariant	01§2.2	A model cannot be evaluated on data it may have seen in…	trace:BL-105,BL-113,BL-207,BL-208,C-03,C-11,C-12,C-15,PRIM-009,PRIM-013
+INV-020	invariant	01§2.3	Generative models read; deterministic code computes. A frozen…	trace:BL-112,BL-306,BL-307,BL-308,C-03,C-05,C-06,C-07,C-08,PRIM-008,PRIM-009,PRIM-016,PRIM-018
+INV-021	invariant	01§2.3	A recommendation is immutable, timestamped and versioned.	cites:INV-013 trace:BL-201,BL-406,C-10,C-13,PRIM-012
+INV-022	invariant	01§2.3	Every recommendation has a named accountable human who approved…	trace:BL-201,BL-310,C-09,C-10,PRIM-012,PRIM-015
+INV-023	invariant	01§2.3	Every claim in a recommendation traces to recorded observations.	cites:INV-010 trace:BL-112,BL-308,BL-410,C-03,C-08,C-10,PRIM-001,PRIM-011,PRIM-016
+INV-024	invariant	01§2.3	Evaluation is independent of generation, and every issued…	cites:INV-011 trace:BL-204,BL-208,BL-210,BL-309,BL-402,C-11,C-13,C-16,PRIM-013
+INV-025	invariant	01§2.3	Every run can be replayed from recorded inputs and versions.	trace:BL-105,BL-108,BL-209,BL-303,C-01,C-03,C-12,C-13,C-15,PRIM-002,PRIM-009,PRIM-010
+INV-026	invariant	01§2.3	We claim publicly only what the ledger supports.	cites:F-010,F-011,F-017 trace:BL-409,BL-505,C-14,PRIM-012,PRIM-013
+INV-027	invariant	01§2.3	A model has no authority. It cannot approve, issue, promote…	trace:BL-105,BL-115,BL-309,BL-310,BL-407,C-03,C-09,C-13,C-16,C-17,PRIM-009,PRIM-015,PRIM-019
+L-1	llm-step	05§2.2	Transcribe facts	-
+L-2	llm-step	05§2.2	Judge	-
+L-3	llm-step	05§2.2	Match names	-
+L-4	llm-step	05§2.2	Word a claim	-
+L-5	llm-step	05§2.2	Thesis watch	-
+L-6	llm-step	05§2.2	Operations digest	-
+NC-1	non-claim	03§5	Outperformance. No recommendation is promised to beat its…	-
+NC-2	non-claim	03§5	Protection from loss (INV-005).	cites:INV-005
+NC-3	non-claim	03§5	Personal advice. The system does not know any user's…	-
+NC-4	non-claim	03§5	That a backtest or walk-forward result is performance. Only…	cites:INV-026
+NC-5	non-claim	03§5	That an LLM predicts prices or picks stocks. LLMs read; a…	-
+NC-6	non-claim	03§5	Registration. The project is not a registered analyst or…	cites:OQ-004
+NC-7	non-claim	03§5	Completeness of data. Coverage is limited to the registered…	-
+NC-8	non-claim	03§5	Speed. This is not a trading or execution system.	-
+NC-9	non-claim	03§5	That a score is a probability, until calibration is shown…	cites:SC-10
+NC-10	non-claim	03§5	Autonomy. Nothing is released or promoted without a named human.	-
+OQ-001	open-question	01§5	Market(s)?	-
+OQ-002	open-question	01§5	Primary user?	-
+OQ-003	open-question	01§5	Recommendation horizon?	cites:ADR-0001
+OQ-004	open-question	01§5	Regulatory posture?	-
+OQ-005	open-question	01§5	Team and roles; who is the accountable human (INV-022)?	cites:INV-022
+OQ-006	open-question	01§5	Constraints?	cites:ADR-0002,ADR-0010,Q-12
+OQ-007	open-question	01§5	How do we establish a model's training cutoff when the stated…	cites:INV-014
+OQ-008	open-question	01§5	How are thresholds adjusted for trial count (INV-012)?	cites:INV-012
+OQ-009	open-question	01§5	Which horizons are in the registered set? Proposed: 1, 3, 6 and…	-
+OQ-010	open-question	01§5	Which source supplies history and daily data for each market?…	cites:ADR-0006
+OQ-011	open-question	01§5	Do the data licences allow collection, model training, derived…	cites:F-020,F-035
+OQ-012	open-question	01§5	Who are the "buyers": acquirers of the system, licensees, or…	cites:A-006
+OQ-013	open-question	01§5	Which cloud provider and region? May depend on the operator's…	-
+OQ-014	open-question	01§5	Retraining cadence, top-N cap, and the baseline budget per phase	-
+P-1	pipeline	05§2.1	Collect	-
+P-2	pipeline	05§2.1	Admit and parse	cites:P-1
+P-3	pipeline	05§2.1	AI ingest	cites:L-1,L-2,L-3,P-1
+P-4	pipeline	05§2.1	Build universe	-
+P-5	pipeline	05§2.1	Build features	-
+P-6	pipeline	05§2.1	Build labels	-
+P-7	pipeline	05§2.1	Score, rank, risk-check, draft	-
+P-8	pipeline	05§2.1	Score outcomes	-
+P-9	pipeline	05§2.1	Watch	-
+P-10	pipeline	05§2.1	Audit	-
+P-11	pipeline	05§2.1	Train	cites:OQ-014
+P-12	pipeline	05§2.1	Validate	cites:P-11
+PRIM-001	primitive	02§2.1	Observation	cites:INV-003,INV-010,INV-023 trace:C-02,C-03,C-18
+PRIM-002	primitive	02§2.1	Source Document	cites:INV-010,INV-025 trace:C-01,C-03,C-18
+PRIM-003	primitive	02§2.1	Issuer	cites:INV-011 trace:C-02
+PRIM-004	primitive	02§2.1	Instrument	cites:INV-011 trace:C-02,C-18
+PRIM-005	primitive	02§2.1	Universe	cites:INV-011,INV-013 trace:C-02,C-06
+PRIM-006	primitive	02§2.1	Benchmark	cites:INV-001,INV-013 trace:C-11
+PRIM-007	primitive	02§2.1	Hypothesis	cites:INV-004,INV-012 trace:C-04
+PRIM-008	primitive	02§2.1	Signal	cites:INV-003,INV-004,INV-010,INV-020 trace:C-05,C-06
+PRIM-009	primitive	02§2.1	Model Version	cites:INV-014,INV-020,INV-025,INV-027 trace:C-03,C-06,C-12,C-15,C-16
+PRIM-010	primitive	02§2.1	Run	cites:INV-010,INV-025 trace:C-12,C-15
+PRIM-011	primitive	02§2.1	Evidence Link	cites:INV-023 trace:C-08,C-10
+PRIM-012	primitive	02§2.1	Recommendation	cites:INV-001,INV-013,INV-021,INV-022,INV-026 trace:C-10,C-14
+PRIM-013	primitive	02§2.1	Outcome	cites:INV-001,INV-002,INV-014,INV-024,INV-026 trace:C-11,C-14
+PRIM-014	primitive	02§2.1	Cost Model	cites:INV-002,INV-013 trace:C-11
+PRIM-015	primitive	02§2.1	Actor	cites:INV-022,INV-027 trace:C-09,C-16,C-17
+PRIM-016	primitive	02§2.1	Claim	cites:INV-020,INV-023 trace:C-08,C-10
+PRIM-017	primitive	02§2.1	Risk Policy	cites:INV-005 trace:C-07
+PRIM-018	primitive	02§2.1	Risk Assessment	cites:INV-005,INV-020 trace:C-07,C-10
+PRIM-019	primitive	02§2.1	Alert	cites:INV-004,INV-027 trace:C-13,C-17
+Q-01	owner-decision	open-questions§1	Confirm "user can choose the horizon" means a registered set…	cites:ADR-0001
+Q-02	owner-decision	open-questions§1	Confirm the horizon set (proposed: 1, 3, 6, 12 months).	cites:OQ-009
+Q-03	owner-decision	open-questions§1	Confirm buy as the only direction in v0.	cites:S-02
+Q-04	owner-decision	open-questions§1	Confirm Risk as two primitives, and INV-005.	cites:ADR-0001,INV-005
+Q-05	owner-decision	open-questions§1	Confirm the thresholds marked † (audit sample, 95 of 100, 20…	-
+Q-06	owner-decision	open-questions§1	Accept or reject each stack ADR. 0004 to 0007 were revised…	cites:ADR-0002,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0007,ADR-0009
+Q-07	owner-decision	open-questions§1	Name the approver, promoter and disposer for the paper phase.	cites:OQ-005
+Q-08	owner-decision	open-questions§1	Say who the "buyers" are. It decides whether a trained model…	cites:OQ-012
+Q-09	owner-decision	open-questions§1	Regulatory posture per market. Blocks any release.	cites:OQ-004
+Q-10	owner-decision	open-questions§1	Accept the AI-central ML-Ops design.	cites:ADR-0008
+Q-11	owner-decision	open-questions§1	Set the top-N cap, retraining cadence, calibration tolerance…	cites:OQ-014
+Q-12	owner-decision	open-questions§1	Choose cloud provider and region.	cites:OQ-013
+Q-13	owner-decision	open-questions§1	Accept or reject the delivery loop, its risk tiers and the…	cites:ADR-0010
+Q-14	owner-decision	open-questions§1	Name the test runner, linter, formatter, type checker, import…	cites:ADR-0002,ADR-0007,ADR-0011,BL-101,T-16
+Q-15	owner-decision	open-questions§1	Say whether a real user's words may be published. The…	cites:ADR-0010
+Q-16	owner-decision	open-questions§1	Confirm the branch model a session drew from the git ground…	-
+Q-17	owner-decision	open-questions§1	Switch on the code host's settings for main: require a pull…	cites:C-05,E-102,E-106,E-109
+Q-18	owner-decision	open-questions§1	Accept or amend the data schema and the repository layout. Say…	cites:ADR-0002,ADR-0003,ADR-0012,ST-105
+Q-19	owner-decision	open-questions§1	Accept or amend ADR-0013: uv and uv.lock, hatchling, the one…	cites:ADR-0011,ADR-0013,ST-101
+Q-20	owner-decision	open-questions§1	Accept or reject pull request review and merge protection for…	cites:ADR-0014
+Q-21	owner-decision	open-questions§1	Say whether to move the repository into an organisation. It…	cites:ADR-0014
+Q-22	owner-decision	open-questions§1	Accept or amend ADR-0015: the storyboard CSV files are the…	cites:ADR-0015
+Q-23	owner-decision	open-questions§1	Accept or amend the knowable_at rules per source, and settle…	-
+Q-24	owner-decision	open-questions§1	Accept or amend the 22 draft event categories, tone and…	cites:G-4
+Q-25	owner-decision	open-questions§1	Set the way a model's training cutoff is fixed and the margin…	cites:OQ-007
+Q-26	owner-decision	open-questions§1	Set the gold-set gates: the accuracy floor, the false-match…	cites:Q-05
+Q-27	owner-decision	open-questions§1	Choose the model for judgements with the eligible window in…	cites:ADR-0005
+Q-28	owner-decision	open-questions§1	Ask NSE and BSE in writing about training, derived data…	cites:OQ-011,ST-003
+Q-29	owner-decision	open-questions§1	Accept or amend ADR-0016: three generated object maps, a…	cites:ADR-0016
+Q-30	owner-decision	open-questions§1	Say whether CLAUDE.md rule 1, read /docs in order before…	cites:ADR-0016
+R-01	risk	06§3	No model clears SC-5 or SC-9	cites:F-002,F-005,SC-5,SC-9
+R-02	risk	06§3	No history source passes admission, especially for India	cites:BL-004,F-034,F-036
+R-03	risk	06§3	A licence bars training, derived data or transfer	cites:BL-003,F-035,RB-6
+R-04	risk	06§3	Regulatory posture stays undecided	-
+R-05	risk	06§3	No registered operator appears (A-006)	cites:A-006,OQ-012,R-04
+R-06	risk	06§3	Forward record takes too long (A-005)	cites:A-005
+R-07	risk	06§3	Overfitting through many trials	-
+R-08	risk	06§3	Model memorisation leaks into results	cites:F-001
+R-09	risk	06§3	Rules change (F-009, F-017, F-028)	cites:F-009,F-017,F-028
+R-10	risk	06§3	The approver rubber-stamps the model	cites:SC-12
+R-11	risk	06§3	One person holds every role	cites:OQ-005
+R-12	risk	06§3	Approval becomes the bottleneck (A-004)	cites:A-004
+R-13	risk	06§3	Long horizons have too little independent evidence	cites:F-031
+R-14	risk	06§3	LLM behaviour drifts under one model ID	cites:F-022
+R-15	risk	06§3	Spend runs ahead of any baseline	cites:BL-005
+R-16	risk	06§3	More parts than a small team can run	-
+RB-1	boundary-rule	04§5	No recommendation leaves the project. v0 is paper only.	cites:OQ-004 trace:BL-211,BL-501
+RB-2	boundary-rule	04§5	No release in a market without a registered accountable Actor…	trace:BL-211,BL-501
+RB-3	boundary-rule	04§5	No personalisation. The system stores no user financial profile.	trace:BL-211
+RB-4	boundary-rule	04§5	No performance statement except from scored ledger records of…	cites:INV-026 trace:BL-409,BL-505
+RB-5	boundary-rule	04§5	Every surface and document states that AI is used, how, and the…	trace:BL-505
+RB-6	boundary-rule	04§5	No model is trained on a dataset whose licence has not been…	cites:F-035 trace:BL-003,BL-303
+S-01	scope-item	04§1	Two markets: listed equities in India and in the US. Separate…	-
+S-02	scope-item	04§1	Common equity only. One direction in v0: buy, meaning "expected…	cites:SC-5
+S-03	scope-item	04§1	A registered set of horizons (proposed: 1, 3, 6, 12 months).…	cites:SC-7
+S-04	scope-item	04§1	Point-in-time store fed by licensed history and by forward…	cites:SC-1
+S-05	scope-item	04§1	AI ingestion: LLM extraction, event classification and name…	cites:SC-8
+S-06	scope-item	04§1	A predictive model ladder: features, labels, training…	cites:SC-9,SC-10
+S-07	scope-item	04§1	Ranking with a top-N cap, a risk check, and claims built from…	cites:SC-3,SC-6
+S-08	scope-item	04§1	Append-only ledger and three human gates: promote a model…	cites:SC-6,SC-12
+S-09	scope-item	04§1	Independent evaluation harness, naive baselines, forward paper…	cites:SC-2,SC-5
+S-10	scope-item	04§1	AI monitoring: data drift, model decay, ingestion quality…	cites:SC-11
+S-11	scope-item	04§1	Two read-only surfaces: a plain view for retail readers and a…	cites:SC-7
+S-12	scope-item	04§1	Evidence pack for buyers, generated from the ledger.	-
+SC-1	success-criterion	03§4	Point-in-time integrity and replay	cites:INV-010,INV-025 trace:BL-104,BL-209,BL-303
+SC-2	success-criterion	03§4	Complete record	cites:INV-024 trace:BL-210
+SC-3	success-criterion	03§4	Traceable claims	cites:INV-023 trace:BL-308,BL-410
+SC-4	success-criterion	03§4	No generative arithmetic	cites:INV-020 trace:BL-306,BL-308
+SC-5	success-criterion	03§4	Honest edge test	cites:INV-001,INV-002,INV-012,INV-014 trace:BL-205,BL-401,BL-409
+SC-6	success-criterion	03§4	Human gates hold	cites:INV-005,INV-022,INV-027 trace:BL-201,BL-202,BL-307,BL-309,BL-310
+SC-7	success-criterion	03§4	Reader understanding	cites:INV-005,INV-013 trace:BL-504
+SC-8	success-criterion	03§4	Each LLM task earns its place	cites:A-003,INV-020 trace:BL-111,BL-112,BL-113,BL-114
+SC-9	success-criterion	03§4	The model earns its place	cites:A-009,A-010,INV-001,INV-012 trace:BL-304,BL-305,BL-402
+SC-10	success-criterion	03§4	Calibration	cites:INV-026 trace:BL-305,BL-409
+SC-11	success-criterion	03§4	Alerts are disposed	cites:INV-027 trace:BL-115
+SC-12	success-criterion	03§4	The approver adds judgement	cites:A-012,INV-022 trace:BL-408
+T-01	loose-term	open-questions§4	Claim	cites:PRIM-016
+T-02	loose-term	open-questions§4	Direction	cites:Q-03
+T-03	loose-term	open-questions§4	Risk measures and limits	-
+T-04	loose-term	open-questions§4	"Threshold" and "margin" in SC-5 and SC-9; kill criteria	cites:OQ-008,SC-5,SC-9
+T-05	loose-term	open-questions§4	Evidence pack	-
+T-06	loose-term	open-questions§4	"Market"	-
+T-07	loose-term	open-questions§4	Horizon length	-
+T-08	loose-term	open-questions§4	Naive baseline	-
+T-09	loose-term	open-questions§4	Feature set	-
+T-10	loose-term	open-questions§4	Event categories for LLM judgements	cites:Q-24
+T-11	loose-term	open-questions§4	"Tolerance" for reproducible training and for calibration	-
+T-12	loose-term	open-questions§4	"Conservative" cost for old periods and for missing final…	cites:ADR-0006
+T-13	loose-term	open-questions§4	Release (in delivery)	cites:E-105
+T-14	loose-term	open-questions§4	Review slot	-
+T-15	loose-term	open-questions§4	The vault	cites:ADR-0007,Q-12
+T-16	loose-term	open-questions§4	"Small" unit	cites:ADR-0011,E-18
+TB-1	trust-boundary	09§13.1	Outside sources → collectors	cites:C-01,C-18
+TB-2	trust-boundary	09§13.1	Source text and LLM steps	cites:C-03,L-1,L-2,L-3,L-4,L-5,L-6
+TB-3	trust-boundary	09§13.1	Processes → records	cites:C-02,C-10,C-12,C-17
+TB-4	trust-boundary	09§13.1	Generation ↔ evaluation	cites:INV-024
+TB-5	trust-boundary	09§13.1	People → gates	cites:G-1,G-2,G-3,G-4
+TB-6	trust-boundary	09§13.1	Records → readers	cites:C-14,RB-1
+TB-7	trust-boundary	09§13.1	Contributors and sessions → main → where it runs	-
+U-01	unverified-claim	open-questions§2	F-008: SEBI research analyst circular of 8 Jan 2025	cites:F-008
+U-02	unverified-claim	open-questions§2	F-009, F-028: SEBI AI/ML guidelines	cites:F-009,F-028
+U-03	unverified-claim	open-questions§2	F-001 to F-004, F-025 (arXiv papers)	cites:F-001,F-002,F-003,F-004,F-025
+U-04	unverified-claim	open-questions§2	F-005, F-007	cites:F-005,F-007
+U-05	unverified-claim	open-questions§2	01 §1 Historical context	-
+U-06	unverified-claim	open-questions§2	F-011: SEC Marketing Rule	cites:F-011
+U-07	unverified-claim	open-questions§2	F-013: SPIVA	cites:F-013
+U-08	unverified-claim	open-questions§2	F-014, F-015: SEBI registration rules	cites:F-014,F-015
+U-09	unverified-claim	open-questions§2	F-017: PaRRVA	cites:F-017
+U-10	unverified-claim	open-questions§2	F-018: finfluencer circulars	cites:F-018
+U-11	unverified-claim	open-questions§2	F-020, F-035, F-036: data licence terms	cites:ADR-0006,BL-003,F-020,F-035,F-036
+U-12	unverified-claim	open-questions§2	F-022: LLM reference	cites:F-022
+U-13	unverified-claim	open-questions§2	Option tables in ADR-0002 to 0004, 0007, 0009 and 0010	cites:ADR-0002,ADR-0003,ADR-0004,ADR-0007,ADR-0009,ADR-0010
+U-14	unverified-claim	open-questions§2	F-016: Lowe v. SEC	cites:F-016
+U-15	unverified-claim	open-questions§2	F-023: ML for stock returns	cites:F-023
+U-16	unverified-claim	open-questions§2	F-024: purged cross-validation	cites:F-024
+U-17	unverified-claim	open-questions§2	F-026: US model-risk guidance	cites:F-026
+U-18	unverified-claim	open-questions§2	F-029 to F-031: delisting bias, restated fundamentals…	cites:F-029,F-030,F-031
+U-19	unverified-claim	open-questions§2	F-033, F-034: history databases	cites:BL-004,F-033,F-034
+U-20	unverified-claim	open-questions§2	ADR-0006 §3 independent-period table	cites:ADR-0006
+U-21	unverified-claim	open-questions§2	Repeatable training of tree models	cites:ADR-0009
+U-22	unverified-claim	open-questions§2	The intake records in the storyboard	cites:BL-504,OQ-012
+U-23	unverified-claim	open-questions§2	The rules of doc 09	cites:BL-101
+U-24	unverified-claim	open-questions§2	The trust boundaries and the STRIDE table of doc 09 §13	-
+U-25	unverified-claim	open-questions§2	Qualitative-source findings marked S or N in the research note	cites:Q-28,ST-003
+U-26	unverified-claim	open-questions§2	ADR-0016: the token saving of the object maps	cites:ADR-0016
+X-01	trace-flag	07§6	PRIM-015 Actor	cites:OQ-005,PRIM-015,R-11
+X-02	trace-flag	07§6	INV-026	cites:BL-505,INV-026
+X-03	trace-flag	07§6	INV-003, INV-004	cites:INV-003,INV-004,OQ-008
+X-04	trace-flag	07§6	Shared returns library (BL-203)	cites:BL-203
+X-05	trace-flag	07§6	Horizon set	-
+X-06	trace-flag	07§6	BL-001, 002, 005, 101, 211, 411, 501	cites:BL-001,BL-002,BL-005,BL-101,BL-211,BL-411,BL-501
+X-07	trace-flag	07§6	BL-401 Orchestrated operation	cites:BL-401,SC-5
+X-08	trace-flag	07§6	A-005, A-006, A-008	cites:A-005,A-006,A-008,BL-411,OQ-012
+X-09	trace-flag	07§6	SC-7 and RB-5	cites:RB-5,SC-7
+X-10	trace-flag	07§6	Top-N cap, retraining cadence, calibration tolerance	cites:BL-005,OQ-014
+X-11	trace-flag	07§6	Delivery-loop stories (DL-01 to DL-12)	cites:ADR-0010,DL-01,DL-02,DL-03,DL-04,DL-05,DL-06,DL-07,DL-08,DL-09,DL-10,DL-11,DL-12,Q-13
+X-12	trace-flag	07§6	Rules of doc 09	cites:BL-101
+X-13	trace-flag	07§6	E-17, E-39, E-97	cites:E-17,E-39,E-97
+X-14	trace-flag	07§6	Doc 09 rules marked "Owner"; the trust boundaries TB-1 to TB-7	cites:ADR-0010,BL-101,E-106,E-109,Q-16,Q-17,TB-1,TB-2,TB-3,TB-4,TB-5,TB-6,TB-7,U-24

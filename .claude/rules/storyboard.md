@@ -21,7 +21,8 @@ A summary of [doc 08 §8](../../docs/08-delivery-loop.md#8-the-storyboard). If t
 
 1. Edit the CSV file. Keep a derived column true by hand: `Ready check` on a story; `Stories`, `Confirmed`, `Ready`, `Done` and `% done` on an epic.
 2. Take every value of a drop-down column from `storyboard/lists.csv`.
-3. Run the docs check. Its `board` category holds the guards: lists, the Ready rule, a story past Draft was Ready, the epic counts, and the mirror of doc 06.
-4. Commit the CSV change on a branch with the reason, and open a pull request.
+3. Regenerate the object maps: the state map is built from these files (E-98).
+4. Run the docs check. Its `board` category holds the guards: lists, the Ready rule, a story past Draft was Ready, the epic counts, and the mirror of doc 06.
+5. Commit the CSV change on a branch with the reason, and open a pull request.
 
 A session never writes `Confirmed by owner` or `Owner rank`. If the docs check refuses, read the reason. It names a rule.

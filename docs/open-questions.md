@@ -1,6 +1,6 @@
 # Open questions and self-review
 
-Last updated: 2026-12-08. Covers docs 01 to 09, ADR-0001 to 0015 and the [research note](research-qualitative-sources.md).
+Last updated: 2026-12-08. Covers docs 01 to 09, ADR-0001 to 0016 and the [research note](research-qualitative-sources.md).
 
 ## 1. Decisions the owner needs to make
 
@@ -34,6 +34,8 @@ Last updated: 2026-12-08. Covers docs 01 to 09, ADR-0001 to 0015 and the [resear
 | Q-26 | Set the gold-set gates: the accuracy floor, the false-match ceiling for name matching, the per-class minimum and the agreement threshold. Extends Q-05. | [research note](research-qualitative-sources.md) part 4.2, part 4.3 | Open |
 | Q-27 | Choose the model for judgements with the eligible window in view: the newest models state a Jun 2026 cutoff, Sonnet 5 a Jan 2026 one. Input to ADR-0005. | [research note](research-qualitative-sources.md) part 4.4 | Open |
 | Q-28 | Ask NSE and BSE in writing about training, derived data, transfer to a buyer, and the exact announcement time stamps. Extends OQ-011 and ST-003. | [research note](research-qualitative-sources.md) part 1.5 | Open |
+| Q-29 | Accept or amend ADR-0016: three generated object maps, a session that starts from them, and the prompt log outside `CLAUDE.md`. Four of its decisions are the owner's (prompt #35). The rest is a session's design. | ADR-0016 | Open |
+| Q-30 | Say whether `CLAUDE.md` rule 1, read `/docs` in order before writing code, may narrow to the sections a story's map rows point at. The owner chose to wait until the maps have held for two sprints (prompt #35). | ADR-0016 D8 | Open |
 
 Other open questions are listed in [01 §5](01-epistemics.md#5-open-questions).
 
@@ -68,6 +70,7 @@ Full texts were not read for any source. Search summaries of the source pages we
 | U-23 | The rules of doc 09 | No code exists, so no rule has been tried. The checks they name are not built. | BL-101 onwards. |
 | U-24 | The trust boundaries and the STRIDE table of doc 09 §13 | A session's reading of doc 05 §4, from general knowledge of the method. No source was read and nobody has reviewed it. | Owner review; a security review before P1 code crosses a boundary. |
 | U-25 | Qualitative-source findings marked S or N in the research note | No page of NSE or BSE was read. Several vendor terms were seen only as summaries. Most 2026 look-ahead studies are single preprints. | Read the exchange terms and each vendor's terms at the source (ST-003, Q-28). |
+| U-26 | ADR-0016: the token saving of the object maps | Estimated from file sizes, at about four characters to a token for prose and three for a map. No tokenizer was run and no session's use was measured. | Measure the start of two sessions, one before and one after. |
 
 ## 3. Contradictions and tensions
 
