@@ -96,6 +96,7 @@ flowchart LR
 | 08 | [Delivery loop](docs/08-delivery-loop.md) | How a user's need becomes running software | Proposed |
 | 09 | [Engineering conventions](docs/09-engineering-conventions.md) | The rules for code, tests, docs, git and threat boundaries; the owner's ground rules | Proposed |
 | – | [Open questions](docs/open-questions.md) | Decisions needed, unverified claims, tensions | Living |
+| – | [Research note: qualitative sources](docs/research-qualitative-sources.md) | Which documents we read, when each became knowable, a draft of event categories, a gold-set plan (issue #32) | Proposed |
 
 ### Decision records
 

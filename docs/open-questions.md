@@ -1,6 +1,6 @@
 # Open questions and self-review
 
-Last updated: 2026-12-08. Covers docs 01 to 09 and ADR-0001 to 0015.
+Last updated: 2026-12-08. Covers docs 01 to 09, ADR-0001 to 0015 and the [research note](research-qualitative-sources.md).
 
 ## 1. Decisions the owner needs to make
 
@@ -28,6 +28,12 @@ Last updated: 2026-12-08. Covers docs 01 to 09 and ADR-0001 to 0015.
 | Q-20 | Accept or reject pull request review and merge protection for `main`, with Copilot as a commenter only. Say whether AI sessions get a machine account, so the owner can approve their pull requests. Without one, required approval must drop to zero. | ADR-0014 D1 to D7 | Open |
 | Q-21 | Say whether to move the repository into an organisation. It would enable merge queue and match prompt #12. | ADR-0014 D8; state.md §2.8 | Open |
 | Q-22 | Accept or amend ADR-0015: the storyboard CSV files are the record, edited by pull request, with the guards in the docs check. The owner plans to redesign the storyboard for sprint execution. | ADR-0015 | Open |
+| Q-23 | Accept or amend the `knowable_at` rules per source, and settle the wording of doc 05 §2.1 against them (retrieval time for forward collection, publication time for backfill). Say where the raw stamp and its kind are stored. | [research note](research-qualitative-sources.md) part 2.2 | Open |
+| Q-24 | Accept or amend the 22 draft event categories, `tone` and `materiality`. After acceptance a change is a rule change (G-4). | [research note](research-qualitative-sources.md) part 3 | Open |
+| Q-25 | Set the way a model's training cutoff is fixed and the margin after it (proposed: the later stated date at month end, one quarter, a probe that can only move it later). Answers OQ-007. | [research note](research-qualitative-sources.md) part 4.4 | Open |
+| Q-26 | Set the gold-set gates: the accuracy floor, the false-match ceiling for name matching, the per-class minimum and the agreement threshold. Extends Q-05. | [research note](research-qualitative-sources.md) part 4.2, part 4.3 | Open |
+| Q-27 | Choose the model for judgements with the eligible window in view: the newest models state a Jun 2026 cutoff, Sonnet 5 a Jan 2026 one. Input to ADR-0005. | [research note](research-qualitative-sources.md) part 4.4 | Open |
+| Q-28 | Ask NSE and BSE in writing about training, derived data, transfer to a buyer, and the exact announcement time stamps. Extends OQ-011 and ST-003. | [research note](research-qualitative-sources.md) part 1.5 | Open |
 
 Other open questions are listed in [01 §5](01-epistemics.md#5-open-questions).
 
@@ -61,6 +67,7 @@ Full texts were not read for any source. Search summaries of the source pages we
 | U-22 | The intake records in the storyboard | All are emulated: written by us from the docs. No user was asked. | Buyer conversations (OQ-012); the reader test (BL-504). |
 | U-23 | The rules of doc 09 | No code exists, so no rule has been tried. The checks they name are not built. | BL-101 onwards. |
 | U-24 | The trust boundaries and the STRIDE table of doc 09 §13 | A session's reading of doc 05 §4, from general knowledge of the method. No source was read and nobody has reviewed it. | Owner review; a security review before P1 code crosses a boundary. |
+| U-25 | Qualitative-source findings marked S or N in the research note | No page of NSE or BSE was read. Several vendor terms were seen only as summaries. Most 2026 look-ahead studies are single preprints. | Read the exchange terms and each vendor's terms at the source (ST-003, Q-28). |
 
 ## 3. Contradictions and tensions
 
@@ -103,7 +110,7 @@ Full texts were not read for any source. Search summaries of the source pages we
 | T-07 | Horizon length | Calendar or trading days, and the maturity rule on a holiday, are not defined. |
 | T-08 | Naive baseline | Three are named. Their exact rules are not written. |
 | T-09 | Feature set | Families are named (price, fundamental, LLM judgement). No feature is specified. |
-| T-10 | Event categories for LLM judgements | "A fixed schema" is required; the schema is not written. |
+| T-10 | Event categories for LLM judgements | A draft of 22 categories, with `tone` and `materiality`, is proposed in the [research note](research-qualitative-sources.md) part 3. Not accepted (Q-24). Open until the owner accepts it. |
 | T-11 | "Tolerance" for reproducible training and for calibration | Required to be registered in advance; not valued. |
 | T-12 | "Conservative" cost for old periods and for missing final returns | Named in ADR-0006; not valued. |
 | T-13 | Release (in delivery) | A release is a merge into `main`, the production branch (doc 09 E-105). How it is deployed and how it is numbered are not defined until the deployment pipeline is designed. |
