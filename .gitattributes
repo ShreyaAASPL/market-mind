@@ -5,6 +5,8 @@
 # and the docs check refuses a CR in it.
 *.md   text eol=lf
 *.csv  text eol=lf
+# The object maps under .claude/map/ are compared line by line with freshly built ones.
+*.tsv  text eol=lf
 *.py   text eol=lf
 *.ps1  text eol=lf
 

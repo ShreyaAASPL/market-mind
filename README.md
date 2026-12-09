@@ -117,6 +117,7 @@ flowchart LR
 | [0013](docs/adr/0013-lock-file-and-one-command.md) | uv lock file, hatchling, the one local command and pinned CI | Accepted |
 | [0014](docs/adr/0014-pr-review-and-merge-protection.md) | Pull request review and merge protection for `main`; Copilot comments, never approves | Proposed |
 | [0015](docs/adr/0015-storyboard-csv-is-the-record.md) | The storyboard CSV files are the record; amends ADR-0010 D5 and D6 | Proposed |
+| [0016](docs/adr/0016-generated-object-maps.md) | Three generated object maps that a session reads first; the prompt log leaves CLAUDE.md; amends ADR-0010 D8 | Proposed |
 
 ## How we work
 
@@ -127,7 +128,9 @@ A user's need moves through seven stages: intake, backlog, sprint, code, validat
 | [storyboard/](storyboard/README.md) | User needs, epics and stories as CSV files: the record, edited by pull request |
 | [docs/06-project-plan.md](docs/06-project-plan.md) | The definition of each backlog item |
 | [.claude/](.claude/) | Skills, rules, state and memory for AI coding sessions |
-| [CLAUDE.md](CLAUDE.md) | Standing rules for those sessions, and the log of every prompt |
+| [.claude/map/](.claude/map/README.md) | Three generated maps: what has a state, what each ID is, what is built |
+| [CLAUDE.md](CLAUDE.md) | Standing rules for those sessions |
+| [.claude/prompt-log.md](.claude/prompt-log.md) | The log of every prompt the owner gave |
 
 `main` is the production branch and is protected. Every change arrives on a `feature/`, `bugfix/` or `release/` branch, through a pull request that links an issue, and is merged with a merge commit. The ground rules for code and for git are in [doc 09](docs/09-engineering-conventions.md#11-the-owners-ground-rules) and [CONTRIBUTING.md](CONTRIBUTING.md#ground-rules).
 
@@ -141,10 +144,12 @@ A user's need moves through seven stages: intake, backlog, sprint, code, validat
 ├── .claude/            Session harness
 │   ├── skills/         One skill per delivery stage, a tool picker, helper scripts
 │   ├── rules/          Rules loaded by file path
+│   ├── map/            Generated object maps: source, docs, state
 │   ├── state.md        Where things stand
-│   └── memory.md       What things are and where they live
+│   ├── memory.md       What kinds of thing exist and where they live
+│   └── prompt-log.md   Every prompt the owner gave, word for word
 ├── .github/            The pull request template
-├── CLAUDE.md           Standing rules for AI sessions; prompt log
+├── CLAUDE.md           Standing rules for AI sessions
 ├── CONTRIBUTING.md     How to propose a change
 ├── kickoff.md          The original brief
 ├── .env.example        Variables a later build will need
@@ -157,9 +162,10 @@ There is nothing to install or run yet.
 
 1. Read [kickoff.md](kickoff.md), then the docs in order.
 2. Read [open questions](docs/open-questions.md) to see what is undecided or unverified.
-3. To check the docs after an edit, run the docs check. It needs Python 3 and nothing else.
+3. After an edit, regenerate the object maps and run the docs check. They need Python 3 and git, and nothing else.
 
    ```text
+   python .claude/skills/dl-validate/scripts/object_map.py
    python .claude/skills/dl-validate/scripts/check_docs.py
    ```
 

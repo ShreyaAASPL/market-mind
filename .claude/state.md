@@ -1,10 +1,12 @@
 # State
 
-Last updated: 2026-12-07 · after prompt #21
+Last updated: 2026-12-08 · after prompt #38
 
 This file says **where things stand**. [memory.md](memory.md) says what things are and where they live. The rules for moving between states are in §1. The current state is in §2. What moved, and when, is in §3.
 
 The CSV files in `storyboard/` are the record for stories and intake (ADR-0015, prompt #31). This file is the record for everything else in the delivery loop. If this file and the CSV files disagree, the CSV files are right; correct this file.
+
+A session reads the generated map [map/state.tsv](map/state.tsv) first (ADR-0016). It is built from the CSV files, the ADR status lines, the docs, and three tables of this file: §2.1, §2.3 and §2.6. After a change to one of those tables, regenerate the maps. Where this file repeats what the map derives (§2.2, the ADR table of §2.4, §2.5), the map is right.
 
 The story state machine in §1.1 is the working copy of [doc 08 §4](../docs/08-delivery-loop.md#4-life-of-a-story). If the two disagree, the doc is right.
 
@@ -103,7 +105,7 @@ Later work on a built component shows in the story's status. The component does 
 | 1 | Intake | **Enabled** | Started by the owner (prompt #8). Intake holds user voices only (prompt #13). No story is confirmed yet. One record waits for the owner (`IN-010`). |
 | 2 | Backlog | Not enabled | Its preconditions hold, but the owner has started stage 1 only. Epics and dependencies were drafted with the storyboard. `Owner rank` and `Size` are empty. |
 | 3 | Sprint | Not enabled | No story is Ready. ADR-0010 is Accepted (2026-12-07). Epic order is undecided (DL-07). The owner means to begin sprints (prompt #15) and set the ground rules first (prompt #16). Prompt #17 asked how to plan `EP-02` if `EP-00` and `EP-01` were done; the answer was given in the session as a plan on that assumption. No sprint was proposed or recorded, and no status moved. |
-| 4 | Code | Not enabled | Documentation phase. The stack ADRs are Proposed (Q-06). Tools are not named (Q-14). No repository skeleton or CI (ST-101). The ground rules for code are set (doc 09 §1.1). |
+| 4 | Code | Not enabled | The owner has not said the stage is enabled. Sprint SP-01 ran by the owner's instruction (prompt #29) and built the skeleton and CI (`ST-101`). The tools are named (ADR-0011). ADR-0004 to 0006 and 0009 are still Proposed (Q-06). The ground rules for code are set (doc 09 §1.1). Corrected 2026-12-08: this row still said there was no skeleton. |
 | 5 | Validate | Not enabled | CI exists since 2026-12-07 (the `checks` workflow, ST-101). Review by an independent session is not yet in place. The owner says an independent reviewer sits outside the loop. |
 | 6 | Ship | Not enabled | Hosting is Proposed; provider and region are open (Q-12). No deployment pipeline (DL-11). |
 | 7 | Observe | Not enabled | Nothing runs. Loop measures can start with the first sprint. |
@@ -167,9 +169,13 @@ A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut wh
 | 0011 | Engineering tools (answers Q-14). The branch `dev-nm` also proposes an ADR-0011; the one that merges second renumbers. | Accepted |
 | 0012 | Data schema and repository layout (Q-18) | Accepted |
 | 0013 | Lock file, workspace layout and the one local command (Q-19) | Accepted |
+| 0014 | Pull request review and merge protection for `main` (Q-20). This row was missing until 2026-12-08. | Proposed |
 | 0015 | The storyboard CSV files are the record (Q-22). In force by the owner's instruction, prompt #31. | Proposed |
+| 0016 | Three generated object maps that a session reads first; the prompt log leaves CLAUDE.md (Q-29). In force by the owner's instruction, prompts #35 and #36. | Proposed |
 
 Docs 08 (delivery loop) and 09 (engineering conventions) are Accepted under ADR-0010.
+
+The research note on qualitative sources (`docs/research-qualitative-sources.md`) is Proposed. It decides nothing. Its open decisions are Q-23 to Q-28. It came in by pull request #42 on 2026-12-08.
 
 Owner decisions that hold a stage shut:
 
@@ -290,9 +296,15 @@ The code host, read on 2026-12-07 with `gh`. The settings for `main` were switch
 | 18 | `ST-101` was drafted before the ground rules. Its acceptance criteria name tests, lint, types and the import check. They do not name the format check, the secret scan, the one local command, the commit hook or the size limits (E-12, E-18, E-68, E-75). | BL-101 in doc 06 was widened on 2026-12-07 to name the format check, the secret scan, the hook and the one local command (ADR-0011). **Still to do:** redraft `ST-101` in the workbook to match, then the owner confirms it. The size limits are in ADR-0011 D7. |
 | 19 | Decisions that `EP-02` needs have no story: the named Promoter for the gate of `ST-105` (Q-07), and whether `ST-211`, a P2 item, may be built in P1. The tool names (Q-14) were settled by ADR-0011. | The owner |
 | 20 | The branch `dev-nm` and `main` use the same numbers for different things: Q-16, Q-17 and prompts #15 onward. The branch also proposes rebase merges and a linear history, which E-109 rules out. | Issue #3. The branch that merges later renumbers. The merge method is the owner's ground rule. |
-| 21 | A session on `dev-nm` logs its user's prompts in the CLAUDE.md prompt log and records them as the owner's requests. The docs name one owner. | The owner says who may steer a session and whose prompts the log holds |
+| 21 | A session on `dev-nm` logs its user's prompts in the CLAUDE.md prompt log and records them as the owner's requests. The docs name one owner. Pull request #42, from a contributor's fork, did the same: prompt #33 in the log is a contributor's prompt to their own session, written as the owner's. It was kept word for word when the log moved. | The owner says who may steer a session and whose prompts the log holds |
 | 22 | Pull request #4 was merged with no review on record. A High-tier change asks for an independent session's review and the owner's own reading (doc 08 §5). | The owner asked for the merge (prompt #18). The owner can still read #4 and ask for a fix on a `bugfix/` branch. |
 | 23 | `SP-01` ran with the workbook unchanged. `ST-101` reads Draft and unconfirmed there; the sprint's approval is a prompt, not a cell. A session wrote the acceptance tests and the code of `ST-101`; no separate session did. | The owner's instruction (prompt #29). The owner can still confirm the story in Excel, and an independent reviewer sits outside the loop. |
+| 24 | The state map takes stages, sprints and gates from §2.1, §2.3 and §2.6 of this file, which are typed by hand. It is only as true as they are. Two things it shows today do not agree: stage 4 reads Not enabled and `ST-101` reads Draft in the CSV, while `SP-01` is Closed and the source map lists what `ST-101` built. | Gap 23. The stage and the story's confirmation are the owner's. |
+| 25 | The object maps are built without the network. They hold no branch, pull request, issue or host setting. §2.8 is still typed by hand and was last read on 2026-12-07; the remote holds more branches now. | ADR-0016 D9. Read the host with `gh` before relying on §2.8. |
+| 26 | The token saving claimed for the object maps is an estimate from file sizes. No session's use has been measured. | U-26 |
+| 27 | The docs check now needs git, to read the index for the source map. On a plain copy of the tree it reports that the maps cannot be built. | Run `git init` and `git add -A` in the copy first. |
+| 28 | Pull request #42 and the pull request for issue #43 were merged with no review on record. Both are High tier: #42 added to the prompt log in CLAUDE.md, and #43 changes the harness and a check. A session approved the waiting CI run of #42 after reading its diff, which was four Markdown files. | The owner asked for both merges (prompt #38). The owner can still read them and ask for a fix on a `bugfix/` branch. C-05. |
+| 29 | The research note merged by #42 is in no row of doc 07, and none of the changes it proposes in its part 5 is made. Issue #32 is still open: the pull request said `Refs`, not `Closes`. | Q-23 to Q-28. Closing issue #32 is for its author and the owner. |
 
 ### 2.10 Harness
 
@@ -300,15 +312,17 @@ What a session loads, and from where. A change to any of it is High tier ([rules
 
 | Part | Files |
 |---|---|
-| Standing rules and prompt log | `CLAUDE.md` |
-| State and memory | `.claude/state.md`, `.claude/memory.md` |
+| Standing rules | `CLAUDE.md` |
+| Object maps, generated and read first | `.claude/map/src.tsv`, `docs.tsv`, `state.tsv` (ADR-0016) |
+| State and memory, opened by section | `.claude/state.md`, `.claude/memory.md` |
+| Prompt log, appended to | `.claude/prompt-log.md` |
 | Skills (9) | `delivery-loop`, `dl-intake`, `dl-backlog`, `dl-sprint`, `dl-code`, `dl-validate`, `dl-ship`, `dl-observe`, `tool-picker` |
 | Rules (8) | By path: `docs`, `python`, `data`, `tests`, `storyboard`, `harness`. In every session: `git`, `security`. |
-| Scripts (2) | `skills/delivery-loop/scripts/storyboard.ps1`; `skills/dl-validate/scripts/check_docs.py` |
+| Scripts (3) | `skills/delivery-loop/scripts/storyboard.ps1`; `skills/dl-validate/scripts/check_docs.py`; `skills/dl-validate/scripts/object_map.py` |
 | Tool registry | `skills/tool-picker/tools.md` |
 | Ground rules | The owner's fourteen, in doc 09 §1.1. Mapped to the harness in memory.md §1.5. |
 
-Last run of the docs check: 2026-12-07, after prompt #19, no findings. Last parse of the Mermaid blocks: 2026-12-07, 38 diagrams under Mermaid 12.4.1, none failed.
+Last run of the docs check: 2026-12-08, after prompt #38, no findings, with the object maps fresh. Last parse of the Mermaid blocks: 2026-12-07, 38 diagrams under Mermaid 12.4.1, none failed.
 
 ## 3. Transition log
 
@@ -365,3 +379,14 @@ Append only. Newest last. One line per move, with who made it and the evidence.
 | 2026-12-07 | Sprint `SP-02` | – → Proposed, not approved | Session, prompt #30 | §2.3 |
 
 | 2026-12-07 | Storyboard record | Workbook → CSV files in `storyboard/`, edited by pull request; guards moved into the docs check | Owner, prompt #31. ADR-0015 (Proposed, in force). | ADR-0015; doc 08 §8 |
+| 2026-12-08 | A better object map (prompt #34) | Asked → answered in the session as reasoning only. Nothing changed but the prompt log. | Session | The prompt log |
+| 2026-12-08 | ADR-0016 | – → Proposed, in force. Four of its decisions are the owner's. | Owner, prompts #35 and #36. Drafted by a session. | `docs/adr/0016-generated-object-maps.md`; Q-29 |
+| 2026-12-08 | Object maps | – → first version: `src.tsv`, `docs.tsv` and `state.tsv`, written by `object_map.py` | Session, at the owner's request (prompts #35 and #36) | `.claude/map/`; two runs give the same bytes |
+| 2026-12-08 | Docs check | Gained the category `map` and the new home of the prompt log. No check was loosened. | Session, prompts #35 and #36 | `check_docs.py`. Seen to fail on planted faults in a copy. |
+| 2026-12-08 | Prompt log | The end of CLAUDE.md → `.claude/prompt-log.md`, word for word | Owner, prompt #35 (ADR-0016 D7). Moved by a session. | A diff of entries #1 to #32 against the last commit: none changed |
+| 2026-12-08 | How a session starts | Reads state.md and memory.md whole → reads the top of the state map, searches the maps, and opens the two files by section | Session's design, built at the owner's request (ADR-0016 D6; Q-29) | CLAUDE.md; the delivery-loop skill |
+| 2026-12-08 | Doc 09 rule E-98 | – → added: the object maps are generated and fresh | Session, prompt #35 | Doc 09 §11 |
+| 2026-12-08 | §2.1 stage 4; §2.4 | Corrected: the stage row said there was no skeleton or CI; the ADR table had no row for ADR-0014. No state moved. | Session | §2.3; `docs/adr/0014-pr-review-and-merge-protection.md` |
+| 2026-12-08 | Pull request #42: the research note on qualitative sources (issue #32) | Open → merged into `main` with a merge commit (`7e7a8f4`). It came from a contributor's fork. Its CI run waited for approval; a session approved the run after reading the diff. | Session, at the owner's request (prompt #38). No review is on record. | CI green on `cfe7e7c`. The docs check and the secret scan passed on a trial merge in a scratch clone. |
+| 2026-12-08 | IDs of the object-maps branch | Renumbered, because #42 merged first: Q-23 → Q-29, Q-24 → Q-30, U-25 → U-26, prompts #33 to #37 → #34 to #38. The entry #33 that #42 added to CLAUDE.md moved to the prompt log, word for word. | Session. The branch that merges later renumbers (gap 20). | `docs/open-questions.md`; the prompt log; the maps were built again |
+| 2026-12-08 | ADR-0016, the object maps and the harness changes | Uncommitted → committed on `feature/43-object-maps`, cut from `main` after #42, and pushed with a pull request into `main`. The owner asked for its merge in the same prompt. | Session, at the owner's request (prompt #38) | Issue #43 and its pull request; the one command is green |
