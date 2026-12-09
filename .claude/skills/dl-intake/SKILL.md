@@ -25,7 +25,7 @@ flowchart LR
 
 | It is intake | It is not intake |
 |---|---|
-| A real person's need, quoted word for word | A prompt from the owner about how to build. That goes to the CLAUDE.md prompt log. |
+| A real person's need, quoted word for word | A prompt from the owner about how to build. That goes to the prompt log, `.claude/prompt-log.md`. |
 | A real user's words that the owner passes on in a prompt | An owner prompt restated in a persona's voice. It is still the owner's prompt. |
 | An emulated user's need, written as below | A doc change, an ADR, a tool choice |
 | A problem raised by monitoring (stage 7) | A task you thought of. Find the user it serves, or drop it. |

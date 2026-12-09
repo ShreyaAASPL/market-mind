@@ -1,8 +1,8 @@
 # Memory
 
-Object map and durable facts for the delivery loop.
+The kinds of object, the traps and the durable facts of the delivery loop.
 
-This file says **what things are and where they live**. [state.md](state.md) says **where they stand**. Read both at the start of a session ([delivery-loop](skills/delivery-loop/SKILL.md)).
+This file says **what kinds of thing exist and where each kind lives**. The generated maps in [map/](map/README.md) say what each single thing is, where it is defined and how it stands (ADR-0016). [state.md](state.md) holds what no other record does. A session starts from the maps and opens this file by section ([delivery-loop](skills/delivery-loop/SKILL.md)).
 
 ## Rules for this file
 
@@ -20,7 +20,7 @@ This file says **what things are and where they live**. [state.md](state.md) say
 
 | Object | ID | Lives in | Made by | Its state is kept in |
 |---|---|---|---|---|
-| Owner prompt | `#n` | CLAUDE.md, "Prompt log" | Every session, first thing | – |
+| Owner prompt | `#n` | `.claude/prompt-log.md`. Until 2026-12-08 it was the end of CLAUDE.md (ADR-0016 D7). | Every session, first thing | – |
 | Persona | Name | `storyboard/personas.csv` | Owner | – |
 | Intake record | `IN-nnn` | `storyboard/intake.csv` | dl-intake | Column Disposition |
 | Epic | `EP-nn` | `storyboard/epics.csv` | Owner, with a session | Counts kept true by hand; the docs check tests them |
@@ -38,6 +38,7 @@ This file says **what things are and where they live**. [state.md](state.md) say
 | Component state | `C-nn` | state.md §2.5 | Derived from stories | state.md §2.5 |
 | Storyboard files | One CSV file per sheet | `storyboard/` | A pull request (ADR-0015); never the workbook export | git |
 | Rule file | Name | `.claude/rules/` | A session, when the owner asks | – |
+| Object map | File name | `.claude/map/src.tsv`, `docs.tsv`, `state.tsv` | `object_map.py`. Never by hand (ADR-0016; E-98). | The docs check, category `map` |
 
 The CSV files in `storyboard/` are the record, edited directly by pull request (prompt #31; ADR-0015, which amends ADR-0010 D5 and D6). `storyboard.xlsx` is optional, committed as a snapshot by the owner's choice (prompt #32), and never a source.
 
@@ -110,6 +111,9 @@ flowchart LR
 
 | To find | Look in |
 |---|---|
+| What one ID is, where it is defined, what cites it or traces to it | `map/docs.tsv` |
+| The state of a story, an intake record, an epic, an ADR, a component or an owner decision | `map/state.tsv` |
+| What is built, in which file, for which story | `map/src.tsv` |
 | What the product must always or never do | 01 (INV), 04 §5 (RB), 03 §5 (NC) |
 | What a word means | 02 §7 |
 | Who the users are | 03 §2; workbook, Personas |
@@ -227,6 +231,10 @@ What the owner decided and what a session added:
 | 2026-12-07 | `ruff format .` reformatted a harness script under `.claude/`. | Ruff is limited to product code with `extend-exclude = [".claude"]`. Never run a formatter over the whole tree before checking its scope. |
 | 2026-12-07 | The owner asked a session to set `Confirmed by owner` and `Owner rank` for them, under an Operator profile. The helper refuses, and a session did not go around it. The owner then chose to skip the workbook and run the sprint by prompt. | A confirmation is the owner's cell. When the owner delegates, record the instruction in the prompt log and in state.md, and say what the workbook still shows. Do not write the cell, and do not record a confirmation under another identity. |
 | 2026-12-07 | A pull request merged into a non-default branch does not close its issue. | Close it with the release pull request into `main`, or by hand. |
+| 2026-12-08 | The CI job downloads two files into the checkout before the checks run. A generated file built from every file on disk would differ there. | The object maps are built from the git index only. `git add` a new file before regenerating the maps. |
+| 2026-12-08 | A generated file cannot carry the hash of the commit that holds it, and a date makes it differ on every run. | A generated file is a function of the tree and nothing else. Freshness is proved by building it again and comparing. |
+| 2026-12-08 | CI does not run on a pull request from a fork until the run is approved. The pull request shows no checks, not failed ones. | Read the diff first. Approve the run only if it changes no workflow, script or dependency. Merge on green, pinned to the head that was read. |
+| 2026-12-08 | A contributor's pull request and an unpushed branch defined the same IDs and the same prompt number. | Merge the pull request that is already open first. Then move the unpushed work onto the new `main`, renumber it, and build the maps again. |
 
 ### 2.4 How the owner likes to work
 
