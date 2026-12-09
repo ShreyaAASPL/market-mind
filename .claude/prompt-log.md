@@ -193,3 +193,7 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-08 · #38
 
 > commit, push, PR and merge also check for open PRs from contributors and then merge all to maintain a single source of truth
+
+### 2026-12-09 · #39
+
+> accept ADR-0016 and close issues #32 and #40

@@ -1,10 +1,10 @@
 id	kind	state	label	attrs	links
-=adr	sum	Accepted=9 Proposed=7	-	-	proposed:ADR-0004,ADR-0005,ADR-0006,ADR-0009,ADR-0014,ADR-0015,ADR-0016
+=adr	sum	Accepted=10 Proposed=6	-	-	proposed:ADR-0004,ADR-0005,ADR-0006,ADR-0009,ADR-0014,ADR-0015
 =component	sum	Planned=18	-	-	-
 =epic	sum	Open=11	-	-	-
 =intake	sum	Converted=28 Rejected=3 New=1	-	-	new:IN-010
 =open-question	sum	Open=10 Answered=3 Partly answered=1	-	-	open:OQ-004,OQ-005,OQ-006,OQ-007,OQ-008,OQ-009,OQ-010,OQ-011,OQ-012,OQ-013,OQ-014
-=owner-decision	sum	Open=23 Done=4 Accepted=2 Partly done=1	-	-	open:Q-01,Q-02,Q-03,Q-04,Q-05,Q-06,Q-07,Q-08,Q-09,Q-11,Q-12,Q-15,Q-16,Q-20,Q-21,Q-22,Q-23,Q-24,Q-25,Q-26,Q-27,Q-28,Q-29,Q-30
+=owner-decision	sum	Open=22 Done=5 Accepted=2 Partly done=1	-	-	open:Q-01,Q-02,Q-03,Q-04,Q-05,Q-06,Q-07,Q-08,Q-09,Q-11,Q-12,Q-15,Q-16,Q-20,Q-21,Q-22,Q-23,Q-24,Q-25,Q-26,Q-27,Q-28,Q-30
 =story	sum	Draft=70	-	-	-
 stage-1	stage	Enabled	Intake	-	-
 stage-2	stage	Not enabled	Backlog	-	-
@@ -147,7 +147,7 @@ ADR-0012	adr	Accepted	Data schema and repository layout	-	-
 ADR-0013	adr	Accepted	Lock file, workspace layout and the one local command	-	cites:ADR-0011,ST-101
 ADR-0014	adr	Proposed	Pull request review and merge protection for main	-	-
 ADR-0015	adr	Proposed	The storyboard CSV files are the record	note=in force	cites:ADR-0010
-ADR-0016	adr	Proposed	Generated object maps: three graphs a session reads first	note=in force	cites:ADR-0010,Q-29
+ADR-0016	adr	Accepted	Generated object maps: three graphs a session reads first	note=in force	cites:ADR-0010,Q-29
 C-01	component	Planned	Collectors	-	built-by:ST-107,ST-108,ST-109
 C-02	component	Planned	Point-in-time store	-	built-by:ST-102,ST-103,ST-104,ST-110
 C-03	component	Planned	AI ingestion	-	built-by:ST-111,ST-112,ST-113,ST-114
@@ -194,7 +194,7 @@ Q-25	owner-decision	Open	Set the way a model's training cutoff is fixed and the 
 Q-26	owner-decision	Open	Set the gold-set gates: the accuracy floor, the false-match…	-	-
 Q-27	owner-decision	Open	Choose the model for judgements with the eligible window in…	-	-
 Q-28	owner-decision	Open	Ask NSE and BSE in writing about training, derived data…	-	-
-Q-29	owner-decision	Open	Accept or amend ADR-0016: three generated object maps, a…	-	-
+Q-29	owner-decision	Done	Accept or amend ADR-0016: three generated object maps, a…	-	-
 Q-30	owner-decision	Open	Say whether CLAUDE.md rule 1, read /docs in order before…	-	-
 OQ-001	open-question	Answered	Market(s)?	-	-
 OQ-002	open-question	Answered	Primary user?	-	-

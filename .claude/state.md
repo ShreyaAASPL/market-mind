@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-12-08 · after prompt #38
+Last updated: 2026-12-09 · after prompt #39
 
 This file says **where things stand**. [memory.md](memory.md) says what things are and where they live. The rules for moving between states are in §1. The current state is in §2. What moved, and when, is in §3.
 
@@ -171,7 +171,7 @@ A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut wh
 | 0013 | Lock file, workspace layout and the one local command (Q-19) | Accepted |
 | 0014 | Pull request review and merge protection for `main` (Q-20). This row was missing until 2026-12-08. | Proposed |
 | 0015 | The storyboard CSV files are the record (Q-22). In force by the owner's instruction, prompt #31. | Proposed |
-| 0016 | Three generated object maps that a session reads first; the prompt log leaves CLAUDE.md (Q-29). In force by the owner's instruction, prompts #35 and #36. | Proposed |
+| 0016 | Three generated object maps that a session reads first; the prompt log leaves CLAUDE.md (Q-29). Accepted 2026-12-09 (prompt #39). | Accepted |
 
 Docs 08 (delivery loop) and 09 (engineering conventions) are Accepted under ADR-0010.
 
@@ -322,7 +322,7 @@ What a session loads, and from where. A change to any of it is High tier ([rules
 | Tool registry | `skills/tool-picker/tools.md` |
 | Ground rules | The owner's fourteen, in doc 09 §1.1. Mapped to the harness in memory.md §1.5. |
 
-Last run of the docs check: 2026-12-08, after prompt #38, no findings, with the object maps fresh. Last parse of the Mermaid blocks: 2026-12-07, 38 diagrams under Mermaid 12.4.1, none failed.
+Last run of the docs check: 2026-12-08, after prompt #39, no findings, with the object maps fresh. Last parse of the Mermaid blocks: 2026-12-07, 38 diagrams under Mermaid 12.4.1, none failed.
 
 ## 3. Transition log
 
@@ -390,3 +390,4 @@ Append only. Newest last. One line per move, with who made it and the evidence.
 | 2026-12-08 | Pull request #42: the research note on qualitative sources (issue #32) | Open → merged into `main` with a merge commit (`7e7a8f4`). It came from a contributor's fork. Its CI run waited for approval; a session approved the run after reading the diff. | Session, at the owner's request (prompt #38). No review is on record. | CI green on `cfe7e7c`. The docs check and the secret scan passed on a trial merge in a scratch clone. |
 | 2026-12-08 | IDs of the object-maps branch | Renumbered, because #42 merged first: Q-23 → Q-29, Q-24 → Q-30, U-25 → U-26, prompts #33 to #37 → #34 to #38. The entry #33 that #42 added to CLAUDE.md moved to the prompt log, word for word. | Session. The branch that merges later renumbers (gap 20). | `docs/open-questions.md`; the prompt log; the maps were built again |
 | 2026-12-08 | ADR-0016, the object maps and the harness changes | Uncommitted → committed on `feature/43-object-maps`, cut from `main` after #42, and pushed with a pull request into `main`. The owner asked for its merge in the same prompt. | Session, at the owner's request (prompt #38) | Issue #43 and its pull request; the one command is green |
+| 2026-12-09 | ADR-0016 | Proposed → Accepted. Q-29 is done. Q-30 stays open. | Owner, prompt #39. Recorded by a session. | The ADR status line; README; `feature/47-accept-adr-0016` |

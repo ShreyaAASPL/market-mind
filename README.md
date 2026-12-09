@@ -117,7 +117,7 @@ flowchart LR
 | [0013](docs/adr/0013-lock-file-and-one-command.md) | uv lock file, hatchling, the one local command and pinned CI | Accepted |
 | [0014](docs/adr/0014-pr-review-and-merge-protection.md) | Pull request review and merge protection for `main`; Copilot comments, never approves | Proposed |
 | [0015](docs/adr/0015-storyboard-csv-is-the-record.md) | The storyboard CSV files are the record; amends ADR-0010 D5 and D6 | Proposed |
-| [0016](docs/adr/0016-generated-object-maps.md) | Three generated object maps that a session reads first; the prompt log leaves CLAUDE.md; amends ADR-0010 D8 | Proposed |
+| [0016](docs/adr/0016-generated-object-maps.md) | Three generated object maps that a session reads first; the prompt log leaves CLAUDE.md; amends ADR-0010 D8 | Accepted |
 
 ## How we work
 
