@@ -281,3 +281,9 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-08 · #32
 
 > commit, push, PR and merge but also before that remove storyboard from gitignore and then push it to remote too
+
+### 2026-12-08 · #33
+
+> [The owner pasted the text of GitHub issue #32, "Research: data R&D on qualitative sources, their timestamps and an event taxonomy", opened by a collaborator: four phases (source catalogue, timestamp study, event taxonomy, gold-set design), with guardrails and a done list. Then:]
+>
+> Okay, here is the thing. I need to solve the above issue pertaining to the particular repo that I have. So analyze this particular repo and get an understanding of the project that we are trying to build. Now, here is the thing. I need to solve this issue and this is a standalone issue. So here is my thinking. I think we can drop a specification file, you know, which lists the comparison and more details pertaining to the research. And for that particular research which will be an in-depth research of whatever is available in the market and more in correspondence to the issue that is presented in depth, inline research. So that is what we are looking for. So that is, we will create a specification. And then what maybe we can do is we can create a new branch on the particular GitHub repository with that particular issue. And then we can raise a pull request. Is this the correct, you know, maybe workflow for this particular thing?
