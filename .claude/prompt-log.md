@@ -405,3 +405,27 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-10 · #90
 
 > push to main
+
+### 2026-12-10 · #91
+
+> run the new tools on real data
+
+### 2026-12-10 · #92
+
+> mark what issues does this close
+
+### 2026-12-10 · #93
+
+> Yes, fix both
+
+### 2026-12-10 · #94
+
+> Run an eval on how it should be working and how it's able to do it for certain US stocks and certain American Indian stocks. Also, I want the availability to be going through multiple different things. Specifically, I want it to build it like a knowledge graph. If someone adds a certain stock to their portfolio, they can start checking the news and everything. They should be able to see based on that, and we should be scoring the things people are adding. [...] map out their entire client, who they supply to, and everything. We should also divide everything into sectors [...] Companies spanning multiple sectors would be shown also [...] a proper risk assessment by weekly mining operation, as a way to expand their portfolio. [...] Views and portfolio would be segregated. Views would be something that the user is just observing. Portfolio would be something that they are actively adding to their active portfolio.
+
+### 2026-12-10 · #95
+
+> restart it and run th enew tools
+
+### 2026-12-10 · #96
+
+> what are the newer capabilities enabled by this new change and rewrite the documentation using that
