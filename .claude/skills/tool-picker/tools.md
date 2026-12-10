@@ -1,6 +1,6 @@
 # Tool registry
 
-Last checked: 2026-12-08 · Statuses are defined in [SKILL.md](SKILL.md) · ADRs are in [docs/adr](../../../docs/adr/)
+Last checked: 2026-12-09 · Statuses are defined in [SKILL.md](SKILL.md) · ADRs are in [docs/adr](../../../docs/adr/)
 
 An ADR is the record of a decision. This file is an index of them. If the two disagree, the ADR is right; fix this file.
 
@@ -60,6 +60,9 @@ An ADR is the record of a decision. This file is an index of them. If the two di
 | Monitoring and alerts | Our own monitor (C-13), alert queue (C-17) and operations digest (L-6) | Designed | Doc 05; ST-115, ST-116, ST-403 to ST-406 | |
 | Dashboards, log store, paging | Not chosen | Open | – | A carrier only. Decide before P4. |
 | Spend tracking | Cost logged per run; caps set per phase by the owner | Proposed | ADR-0005; ST-005 | |
+| API surface: web framework and schemas | FastAPI, with Pydantic for every request and response schema, on Starlette | Decided | Owner, prompt #46; ADR-0018 (Proposed) | For the mocked surface in `src/backend` (doc 10). Generates the OpenAPI document, the Swagger UI and ReDoc. The real surface (C-14) may reopen it (Q-32). |
+| API server | uvicorn, started by `uv run python -m backend` on `127.0.0.1` only | Decided | Owner, prompt #46; ADR-0018 D1, D5 | Loopback only (RB-1). The host is not an argument. |
+| API test client | FastAPI's `TestClient`, on `httpx2` (a dev dependency) | Decided | Owner, prompt #46; ADR-0018 D1 | Tests call the app in process, with no socket (E-63). |
 
 "Designed" means the docs describe a component we build ourselves. It is not a tool choice and needs no vendor.
 
