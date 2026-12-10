@@ -93,7 +93,7 @@ def test_an_unknown_parameter_is_refused_and_named(client: TestClient) -> None:
 
 
 def test_a_repeated_parameter_is_refused(client: TestClient) -> None:
-    query = [("as_of", NOW_TEXT), ("market", "IN"), ("market", "US")]
+    query = (("as_of", NOW_TEXT), ("market", "IN"), ("market", "US"))
     error = refusal(
         reply(client.get("/v1/instruments", params=query)), HTTPStatus.UNPROCESSABLE_ENTITY
     )
