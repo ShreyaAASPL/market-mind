@@ -241,3 +241,7 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-09 · #50
 
 > yes fix it and merge
+
+### 2026-12-09 · #51
+
+> yes make the three harness changes and merge
