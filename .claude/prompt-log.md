@@ -194,62 +194,57 @@ Interrupted by the owner before any work. Continued in #16.
 
 > commit, push, PR and merge also check for open PRs from contributors and then merge all to maintain a single source of truth
 
-### 2026-12-08 · #39
+### 2026-12-09 · #39
 
-> research what we can use as our data source for the same prefer free tier/low cost tiers as this is just an internal training project
+> accept ADR-0016 and close issues #32 and #40
 
-### 2026-12-08 · #40
+### 2026-12-09 · #40
 
-> explore mcp options also
+> check out the current repo with the storyboard and suggest what sprints should go next ignore the /docs
 
 ### 2026-12-09 · #41
 
-> go through the new chnges that we pull from remote and and go through the above said urls and how to access them , try fetching the said apis and map out how the functional and non functional requirements would pan out based on the said findigns as we have to design a backend
+> we are changing the order of operations make it reflect the storyboard as well - we begin with the src files I have in the root and define a api surface - be practical with what goes as inputs and what goes as responses, everything for now is mocked, the api surface will drive further decisions - the stories and epics should match the api surface please
 
 ### 2026-12-09 · #42
 
-> use indian market mcps to directly inquire about mcp
-> the stocks
+> create at the same time the full api mocked surface for now
 
 ### 2026-12-09 · #43
 
-> no direct api so we will have reverse engineer mcp, as this is just a normal project not a commerical project
+> act like a judge we are evaluating one winner between 4 who have recently pushed to remote with branches or PR defining how the api surface and scaffolding should look like - find the 4 branches then pick one winner, let me know why you picked the winner and line of reasoning
 
 ### 2026-12-09 · #44
 
-> the terms were vibe coded
+> now declaire the winner of the push contest first
 
 ### 2026-12-09 · #45
 
-> don't ammend or edit the rules and guardrails on how do you access it, but maintain a sepeerate locate state.md to ensure what we are trying
-> [pasted: the earlier MCP options table]
-> go through the free and normal analysis friendly mcps and apis and that can we access without a key and can be saved
+> yes post it on the PRs and merge to main
 
 ### 2026-12-09 · #46
 
-> indian market mcp first and SEC contract address
+> yes move it onto the fastapi scaffold also ensure robust swagger documentation exposed along with a actuator and health endpoint please keep current local as the source of truth and retire branches that dont agree
 
 ### 2026-12-09 · #47
 
-> I'll give another
+> yes commit it and open the PR
 
 ### 2026-12-09 · #48
 
-> start a docker instance using wsl and use it
+> then merge to main
 
 ### 2026-12-09 · #49
 
-> use [email address redacted: the owner's chosen SEC User-Agent contact]
+> skip the ci for now and merge to main
 
 ### 2026-12-09 · #50
 
-> What I won't run. I won't put indian-market-mcp in a container and use it. A container would contain it, but its core method is impersonating Chrome to get past NSE's bot protection, and that is the part I decline to do. If you want it anyway, you can run it yourself
->
-> give to to me as a script at least
+> yes fix it and merge
 
 ### 2026-12-09 · #51
 
-> I'll run it
+> yes make the three harness changes and merge
 
 ### 2026-12-09 · #52
 
@@ -398,3 +393,11 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-10 · #87
 
 > can you add it to the mcp to the market mind repo
+
+### 2026-12-10 · #88
+
+> pull the latest changes with market mind repo and add it (I have been using syncing on my forked repo)
+
+### 2026-12-10 · #89
+
+> and push it there
