@@ -1,77 +1,95 @@
-"""Build the application: wire the layers together and map errors to status codes.
+"""Build the application: wire the layers together, document them, and guard the edge.
 
     repositories -> services -> controllers (routers) -> app
 
-This is the only module that chooses concrete classes. Run it locally with:
+This is the only module that chooses concrete classes. Run it with:
 
-    uv run uvicorn backend.main:app --reload
+    uv run python -m backend
+
+Then open http://127.0.0.1:8000/docs for the Swagger UI, /redoc for ReDoc, and
+/openapi.json for the OpenAPI document.
 """
 
-import logging
+from fastapi import Depends, FastAPI
+from fastapi.responses import RedirectResponse
 
-from fastapi import FastAPI, Request
-from fastapi.responses import JSONResponse
-
-from backend.controllers.recommendation_controller import build_recommendation_router
-from backend.controllers.stock_controller import build_stock_router
-from backend.core.cache import TtlCache
-from backend.core.clock import Clock, utc_now
-from backend.core.config import CACHE_MAX_ENTRIES, CACHE_TTL_SECONDS
-from backend.core.errors import (
-    AppError,
-    AuthenticationRequiredError,
-    ConflictError,
-    NotFoundError,
-    PermissionDeniedError,
-    RuleViolationError,
+from backend.controllers import (
+    actuator_controller,
+    document_controller,
+    errors,
+    gate_controller,
+    operations_controller,
+    recommendation_controller,
+    record_controller,
+    registry_controller,
+    stock_controller,
+    system_controller,
 )
-from backend.models.schemas import HealthResponse
-from backend.repositories.interfaces import Repositories
-from backend.repositories.sample_data import sample_repositories
-from backend.services.recommendation_service import RecommendationService
-from backend.services.stock_service import StockListCache, StockService
+from backend.controllers.deps import refuse_repeated_query
+from backend.controllers.docs import (
+    DESCRIPTION,
+    LICENSE,
+    SERVERS,
+    SUMMARY,
+    SWAGGER_UI,
+    TAGS,
+    TITLE,
+    operation_id,
+)
+from backend.controllers.edge import EdgeGuard, RequestCounting
+from backend.core.clock import Clock, utc_now
+from backend.core.metrics import RequestCounter
+from backend.core.vocabulary import SURFACE_VERSION
+from backend.models.records import Records
+from backend.repositories.mock_store import build_records
 
-logger = logging.getLogger(__name__)
-
-# Which status code each expected error becomes. Anything else is a 500
-# with a generic message, so no internal detail reaches the caller.
-ERROR_STATUS: dict[type[Exception], int] = {
-    AuthenticationRequiredError: 401,
-    PermissionDeniedError: 403,
-    NotFoundError: 404,
-    ConflictError: 409,
-    RuleViolationError: 422,
-}
-
-
-def handle_app_error(request: Request, error: Exception) -> JSONResponse:
-    """Turn an expected error from a service into a JSON response."""
-    status_code = ERROR_STATUS.get(type(error))
-    if status_code is None:
-        logger.error("Unmapped error on %s: %s", request.url.path, error)
-        return JSONResponse(status_code=500, content={"detail": "Internal error."})
-    return JSONResponse(status_code=status_code, content={"detail": str(error)})
+ROUTERS = (
+    system_controller.router,
+    stock_controller.router,
+    document_controller.router,
+    recommendation_controller.router,
+    gate_controller.router,
+    record_controller.router,
+    registry_controller.router,
+    operations_controller.router,
+    actuator_controller.router,
+)
 
 
-def create_app(repositories: Repositories | None = None, clock: Clock = utc_now) -> FastAPI:
-    """Create the app. With no repositories given, use the in-memory sample data."""
-    repos = repositories if repositories is not None else sample_repositories()
-    cache: StockListCache = TtlCache(CACHE_TTL_SECONDS, CACHE_MAX_ENTRIES)
+def home() -> RedirectResponse:
+    """Send a visitor of `/` to the Swagger UI."""
+    return RedirectResponse("/docs")
 
-    stock_service = StockService(repos.stocks, cache, clock)
-    recommendation_service = RecommendationService(repos, clock)
 
-    app = FastAPI(title="market-mind API", version="0.1.0")
-    app.add_exception_handler(AppError, handle_app_error)
-    app.include_router(build_stock_router(stock_service))
-    app.include_router(build_recommendation_router(recommendation_service))
+def create_app(records: Records, clock: Clock = utc_now) -> FastAPI:
+    """Return the surface over the records given, with the clock read only at the edge (E-14).
 
-    @app.get("/health", tags=["health"])
-    def health() -> HealthResponse:
-        """Say the app is up. Checks nothing else."""
-        return HealthResponse(status="ok")
-
+    Every route refuses a repeated query parameter. Every refusal has the one envelope
+    of doc 10, section 5. A caller that is not on this machine is refused (RB-1).
+    """
+    app = FastAPI(
+        title=TITLE,
+        version=SURFACE_VERSION,
+        summary=SUMMARY,
+        description=DESCRIPTION,
+        openapi_tags=TAGS,
+        license_info=LICENSE,
+        servers=SERVERS,
+        swagger_ui_parameters=SWAGGER_UI,
+        generate_unique_id_function=operation_id,
+        dependencies=[Depends(refuse_repeated_query)],
+    )
+    app.state.records = records
+    app.state.clock = clock
+    app.state.started_at = clock()
+    app.state.counter = RequestCounter()
+    for router in ROUTERS:
+        app.include_router(router)
+    app.add_api_route("/", home, include_in_schema=False)
+    errors.install(app)
+    app.add_middleware(EdgeGuard)
+    app.add_middleware(RequestCounting, counter=app.state.counter)
     return app
 
 
-app = create_app()
+app = create_app(build_records())

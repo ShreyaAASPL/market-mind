@@ -1,1 +1,1 @@
-"""Domain classes and API data shapes. No HTTP, no storage."""
+"""The records the services read, and the request and response schemas. No HTTP, no storage."""

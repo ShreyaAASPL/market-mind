@@ -8,7 +8,7 @@ An ADR is the record of a decision. This file is an index of them. If the two di
 
 | Process | Tool | Status | Record | Notes |
 |---|---|---|---|---|
-| Prompt log | `.claude/prompt-log.md` | Decided | Owner, prompts #1 and #35; ADR-0016 D7 (Proposed, in force) | Every prompt, word for word. It left `CLAUDE.md` on 2026-12-08. |
+| Prompt log | `.claude/prompt-log.md` | Decided | Owner, prompts #1 and #35; ADR-0016 D7 (Accepted) | Every prompt, word for word. It left `CLAUDE.md` on 2026-12-08. |
 | Decision record | ADRs in `docs/adr/` | Decided | Kickoff; CONTRIBUTING.md | Docs 01 and 02 change only through one |
 | Intake, epics, stories | The CSV files in `storyboard/`, edited by pull request | Decided | Owner, prompt #31; ADR-0015 (Proposed, in force) | Doc 08 §8. Amends ADR-0010 D5. The workbook is optional. |
 | Storyboard guards | The `board` category of the docs check | In use | ADR-0015 D3 | Lists, the Ready rule, epic counts. A change to it is High tier. |
@@ -18,7 +18,7 @@ An ADR is the record of a decision. This file is an index of them. If the two di
 | Docs check | `check_docs.py`, Python standard library | In use | Owner, prompt #14; doc 09 E-93, E-97 | IDs, links, section references, registers, the export. Read-only. |
 | Current state | `.claude/state.md` | In use | Owner, prompt #9 | |
 | Memory | `.claude/memory.md` | In use | Owner, prompt #9 | Kinds of object, traps, lessons |
-| Object maps | `object_map.py`, Python standard library. It writes `.claude/map/src.tsv`, `docs.tsv` and `state.tsv`. | In use | Owner, prompts #35 and #36; ADR-0016 (Proposed, in force); doc 09 E-98 | Generated, committed, and compared with fresh ones by the docs check. A change to the script is High tier. |
+| Object maps | `object_map.py`, Python standard library. It writes `.claude/map/src.tsv`, `docs.tsv` and `state.tsv`. | In use | Owner, prompts #35 and #36; ADR-0016 (Accepted); doc 09 E-98 | Generated, committed, and compared with fresh ones by the docs check. A change to the script is High tier. |
 | Sprint record | `.claude/state.md` §2.3 | In use, interim | Story DL-08 | Until a Sprints sheet exists |
 | Loop orchestration | None. A person starts each session; the skills and state.md carry the flow. | Open | Doc 08 §1; story DL-06 | No scheduler, no unattended agent |
 | Version control | git | Decided | Owner, prompt #1 | |

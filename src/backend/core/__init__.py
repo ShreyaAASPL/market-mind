@@ -1,1 +1,4 @@
-"""Shared building blocks: settings, errors, clock and cache. Imports nothing else from backend."""
+"""Shared building blocks: the vocabulary, errors, the clock and request counts.
+
+Imports nothing else from backend.
+"""

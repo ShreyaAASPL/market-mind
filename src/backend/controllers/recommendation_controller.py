@@ -1,68 +1,59 @@
-"""HTTP endpoints for recommendations.
+"""Routes for recommendations (doc 10, paths 9 and 10). Approval is in the gate routes."""
 
-GET  /api/v1/recommendations?market=IN&horizon=3M&as_of=...  -> 200, 422
-GET  /api/v1/recommendations/{rec_id}?as_of=...              -> 200, 404, 422
-POST /api/v1/recommendations                                 -> 201, 401, 403, 422
-POST /api/v1/recommendations/{rec_id}/decisions              -> 201, 401, 403, 404, 409, 422
-
-There is no PUT, PATCH or DELETE, so the framework answers 405 to them.
-The ledger is append-only (INV-021): an approval is a new decision record,
-not an edit to a status field.
-
-The controller checks the format of the request (types, required fields,
-the X-Actor-Id header) and calls one service method. Errors from the
-service become status codes in main.py.
-"""
-
-from datetime import datetime
 from typing import Annotated
-from uuid import UUID
 
-from fastapi import APIRouter, Header, Query, Response, status
+from fastapi import APIRouter, Path, Query
 
-from backend.core.config import ACTOR_HEADER, API_PREFIX
-from backend.models.schemas import (
-    DecisionCreateRequest,
-    Market,
-    RecommendationCreateRequest,
+from backend.controllers.deps import Ctx, known_at, registered
+from backend.controllers.responses import ITEM_REFUSALS, LIST_REFUSALS, ok, ok_page
+from backend.models.schemas_base import AsOfQuery
+from backend.models.schemas_ledger import (
+    RecommendationList,
+    RecommendationQuery,
     RecommendationResponse,
 )
-from backend.services.recommendation_service import RecommendationService
+from backend.services import recommendation_service
+from backend.services.views import View
 
-AsOf = Annotated[datetime, Query(description="ISO 8601 time with a time zone.")]
-ActorId = Annotated[UUID | None, Header(alias=ACTOR_HEADER)]
+router = APIRouter(prefix="/v1", tags=["Recommendations"])
 
 
-def build_recommendation_router(service: RecommendationService) -> APIRouter:
-    """Create the recommendation routes, with the service they call handed in."""
-    router = APIRouter(prefix=f"{API_PREFIX}/recommendations", tags=["recommendations"])
+@router.get(
+    "/recommendations",
+    response_model=RecommendationList,
+    summary="List recommendations",
+    responses=LIST_REFUSALS,
+)
+def list_recommendations(ctx: Ctx, query: Annotated[RecommendationQuery, Query()]) -> View:
+    """The drafts recorded by `as_of`, newest first, live and shadow, whatever their fate.
 
-    @router.get("")
-    def list_recommendations(
-        market: Market, horizon: str, as_of: AsOf
-    ) -> list[RecommendationResponse]:
-        """List the approved recommendations for a market and horizon at as_of."""
-        return service.list_approved(market, horizon, as_of)
+    Each one's state is worked out from the events recorded by `as_of`. `horizon` must be
+    one of the registered set (INV-013).
+    """
+    as_of = known_at(query.as_of, ctx)
+    registered(query.horizon, ctx)
+    rows = recommendation_service.list_recommendations(ctx.records, as_of, query.filters())
+    return ok_page(rows, query, as_of)
 
-    @router.get("/{rec_id}")
-    def get_recommendation(rec_id: UUID, as_of: AsOf) -> RecommendationResponse:
-        """Return one recommendation and its status at as_of."""
-        return service.get(rec_id, as_of)
 
-    @router.post("", status_code=status.HTTP_201_CREATED)
-    def create_recommendation(
-        body: RecommendationCreateRequest, response: Response, actor_id: ActorId = None
-    ) -> RecommendationResponse:
-        """Record a new draft. Only an operator may do this."""
-        created = service.create_draft(body, actor_id)
-        response.headers["Location"] = f"{API_PREFIX}/recommendations/{created.rec_id}"
-        return created
+@router.get(
+    "/recommendations/{recommendation_id}",
+    response_model=RecommendationResponse,
+    summary="Get a recommendation",
+    responses=ITEM_REFUSALS,
+)
+def get_recommendation(
+    ctx: Ctx,
+    recommendation_id: Annotated[
+        str, Path(description="A recommendation ID.", examples=["rec-007"])
+    ],
+    query: Annotated[AsOfQuery, Query()],
+) -> View:
+    """One draft in full, as it stood at `as_of`.
 
-    @router.post("/{rec_id}/decisions", status_code=status.HTTP_201_CREATED)
-    def create_decision(
-        rec_id: UUID, body: DecisionCreateRequest, actor_id: ActorId = None
-    ) -> RecommendationResponse:
-        """Approve or reject a draft. Only an approver may do this, once."""
-        return service.decide(rec_id, body, actor_id)
-
-    return router
+    Its terms, model score, risk assessment, claims with evidence, approval and outcome.
+    """
+    as_of = known_at(query.as_of, ctx)
+    return ok(
+        recommendation_service.get_recommendation(ctx.records, as_of, recommendation_id), as_of
+    )

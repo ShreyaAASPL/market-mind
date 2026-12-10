@@ -1,29 +1,29 @@
-"""Shared fixtures for the API tests: sample data and a frozen clock."""
-
-from datetime import UTC, datetime
+"""Fixtures for the tests of the API surface: the mock records, the app and a client."""
 
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from backend.main import create_app
-from backend.repositories.interfaces import Repositories
-from backend.repositories.sample_data import sample_repositories
+from backend.models.records import Records
+from backend.repositories.mock_store import build_records
 
-NOW = datetime(2026, 12, 9, 12, 0, tzinfo=UTC)
-
-
-def frozen_clock() -> datetime:
-    """Return the same time on every call."""
-    return NOW
+from .support import frozen_clock, local_client
 
 
-@pytest.fixture
-def repositories() -> Repositories:
-    """Fresh in-memory repositories for each test."""
-    return sample_repositories()
+@pytest.fixture(scope="session")
+def records() -> Records:
+    """Return the mock records. They are frozen, so one copy serves every test."""
+    return build_records()
 
 
-@pytest.fixture
-def client(repositories: Repositories) -> TestClient:
-    """A test client over the sample data, with the clock frozen at NOW."""
-    return TestClient(create_app(repositories, clock=frozen_clock))
+@pytest.fixture(scope="session")
+def app(records: Records) -> FastAPI:
+    """Return the surface over the mock records, with the clock frozen at 2026-12-01 12:00Z."""
+    return create_app(records, frozen_clock)
+
+
+@pytest.fixture(scope="session")
+def client(app: FastAPI) -> TestClient:
+    """Return a client that calls the surface from this machine."""
+    return local_client(app)

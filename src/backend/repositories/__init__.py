@@ -1,1 +1,1 @@
-"""Data access: interfaces and their in-memory versions. No business rules."""
+"""Where the records come from. Today: made-up mock records only (E-64). No business rules."""

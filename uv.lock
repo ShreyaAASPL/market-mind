@@ -507,12 +507,16 @@ version = "0.0.0"
 source = { editable = "src" }
 dependencies = [
     { name = "fastapi" },
+    { name = "pydantic" },
+    { name = "starlette" },
     { name = "uvicorn" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "fastapi" },
+    { name = "pydantic" },
+    { name = "starlette" },
     { name = "uvicorn" },
 ]
 
