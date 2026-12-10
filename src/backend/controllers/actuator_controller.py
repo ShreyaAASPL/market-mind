@@ -7,6 +7,7 @@ They report no environment, setting or secret (E-71, E-76).
 import platform
 from http import HTTPStatus
 from importlib import metadata
+from typing import Any
 
 from fastapi import APIRouter, Request, Response
 from fastapi.routing import RouteContext, iter_route_contexts
@@ -28,7 +29,9 @@ from backend.services.views import View
 router = APIRouter(prefix="/actuator", tags=["Actuator"], responses=SYSTEM_REFUSALS)
 
 LIBRARIES = ("fastapi", "pydantic", "starlette", "uvicorn")
-DOWN = {int(HTTPStatus.SERVICE_UNAVAILABLE): {"description": "A component is DOWN."}}
+DOWN: dict[int | str, dict[str, Any]] = {
+    int(HTTPStatus.SERVICE_UNAVAILABLE): {"description": "A component is DOWN."}
+}
 
 
 def versions() -> dict[str, str]:
