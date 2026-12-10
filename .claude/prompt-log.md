@@ -433,3 +433,7 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-10 · #97
 
 > Commit and push
+
+### 2026-12-10 · #98
+
+> also on the repo's pr which was commit
