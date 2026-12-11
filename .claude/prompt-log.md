@@ -437,3 +437,27 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-10 · #98
 
 > also on the repo's pr which was commit
+
+### 2026-12-10 · #99
+
+> start a new session and test this? [with the list of what was not checked: live MCP connection; cross_source test; no supply links or multi-sector; no filing text or NSE/BSE announcements or GDELT; unvalidated risk weights]
+
+### 2026-12-10 · #100
+
+> [Task relayed from the parent session] Test the `local-data` MCP server through a live MCP connection and report what was seen: confirm 53 tools; call each new tool (risk_snapshot, risk_rank, risk_backtest, news_search, filings_list, graph_company, graph_sector, watchlist_score, weekly_risk_report) plus admission_report, data_coverage, pipeline_status; probe honest failure (unknown ticker, bad kind, as_of 2005-01-01, depth 9); investigate why the cross_source admission test fails using tools only; check the documented gaps (no supply links, one sector per company, no filing text, no NSE/BSE announcements). Read-only; report a table with pass/fail and defects.
+
+### 2026-12-10 · #101
+
+> make a plan to fix these and work on them
+
+### 2026-12-10 · #102
+
+> yes fix them
+
+### 2026-12-10 · #103
+
+> run the tests once the load finishes
+
+### 2026-12-11 · #104
+
+> do it all
