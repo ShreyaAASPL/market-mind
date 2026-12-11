@@ -1,6 +1,6 @@
 # Tool registry
 
-Last checked: 2026-12-09 · Statuses are defined in [SKILL.md](SKILL.md) · ADRs are in [docs/adr](../../../docs/adr/)
+Last checked: 2026-12-10 · Statuses are defined in [SKILL.md](SKILL.md) · ADRs are in [docs/adr](../../../docs/adr/)
 
 An ADR is the record of a decision. This file is an index of them. If the two disagree, the ADR is right; fix this file.
 
@@ -34,7 +34,10 @@ An ADR is the record of a decision. This file is an index of them. If the two di
 | Process | Tool | Status | Record | Notes |
 |---|---|---|---|---|
 | Language and layout | Python; three packages: generation, evaluation, shared returns library | Decided | ADR-0002 (Accepted) | |
-| CI | On GitHub; runs tests, lint, the import check and leak tests on every change | Decided | ADR-0007 (Accepted) | Built by ST-101 |
+| CI | On GitHub; runs tests, lint, the import check and leak tests on every change | Decided | ADR-0007 (Accepted) | Built by ST-101. Runs on `dev` too (prompt #52). Its hooks are grouped into seven categories (ADR-0019, Proposed). |
+| Dependency vulnerability audit | `uv audit --locked`, against OSV; uv pinned to 0.11.28 in CI | Proposed | ADR-0019 D3; Q-39 | No new tool: a preview command of uv (ADR-0013). Built on the owner's instruction (prompt #53) before acceptance, as ST-101 was on ADR-0013. Needs the network. |
+| Integration tests | pytest in `tests/integration/`, against `python -m backend` on 127.0.0.1 | Proposed | ADR-0019 D2, D6; Q-39 | No new tool |
+| Migration checks | pytest in `tests/data_validation/`, Python standard library | Proposed | ADR-0019 D4; Q-39 | Not run until the first migration (E-66) |
 | Test runner, linter, formatter, type checker, import checker | pytest; Ruff (lint and format); mypy strict; import-linter | In use | ADR-0011 (Accepted); built by ST-101 | Doc 09 says what each must do. The linter must hold the size and complexity limits for a unit (E-18). |
 | Lock file, workspace, the one local command | uv with `uv.lock`; hatchling; `uv run python -m pre_commit run --all-files` | In use | ADR-0013 (Accepted) | Built by ST-101. Tools run as `python -m` where a launcher is blocked. |
 | Commit-hook runner | pre-commit | Decided | ADR-0011 D6; Q-14; doc 09 E-68 | Runs the checks before a commit. Shift left is the owner's rule (prompt #16); the tool is chosen. |
