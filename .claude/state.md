@@ -1,6 +1,6 @@
 # State
 
-Last updated: 2026-12-09 · after prompt #39
+Last updated: 2026-12-10 · after prompt #52
 
 This file says **where things stand**. [memory.md](memory.md) says what things are and where they live. The rules for moving between states are in §1. The current state is in §2. What moved, and when, is in §3.
 
@@ -264,9 +264,10 @@ The code host, read on 2026-12-07 with `gh`. The settings for `main` were switch
 | | State | The rule |
 |---|---|---|
 | Production branch | `main`, the default branch | E-105 |
+| Integration branch | `dev`, cut from `main` at `2678360` and pushed on 2026-12-10 at the owner's request (prompt #52). Pull requests of feature and bug branches merge into it. Read with `gh` the same day: not protected, no ruleset, not the default branch. No CI runs on it: `checks.yml` runs on pull requests into `main` and `release/**` and on pushes to `main`. | E-101, E-107; doc 09 §12.1; Q-16 |
 | Protection of `main` | **Switched on, 2026-12-07.** GitHub branch protection: a pull request is required; a force-push and a deletion are refused; administrators are included. No approving review and no check is required. There is no ruleset. | E-102, E-106; C-05 |
 | Merge methods allowed | Merge commit only. Squash and rebase were switched off on 2026-12-07. | E-109 |
-| Branches on the remote | `main`, the merged `feature/` branches, `release/SP-01`, `dev-nm` (merged) and `feature/47-accept-adr-0016` (pull request #48). Checked on 2026-12-09. `Master-Mind`, `atharv-dev`, `dev_hardik` and `feature/src-api-spike` were retired at the owner's request (prompt #46); the first three are kept as tags `archive/<branch>`. | E-101 |
+| Branches on the remote | `main`, `dev`, and merged branches only: the `feature/` branches, `bugfix/52-mypy-strict`, `release/SP-01` and `dev-nm`. Checked on 2026-12-10. One pull request is open: #57, from a contributor's fork, opened 2026-12-10 against `main`. Under doc 09 §12.1 it belongs on `dev`; retargeting it is for the owner to ask. `Master-Mind`, `atharv-dev`, `dev_hardik` and `feature/src-api-spike` were retired at the owner's request (prompt #46); the first three are kept as tags `archive/<branch>`. | E-101 |
 | The branch `dev-nm` | Work by an author other than the owner. When fetched on 2026-12-07 it was 12 commits ahead of `main`. It holds a proposed ADR on pull request review and merge protection, a ruleset file, a code owners file, a `checks` workflow and edits to the harness. Issue #3 lists what it needs before it can merge. Its draft pull request was opened against that issue once #4 had merged. A session did not rename, rebase or change it. | E-107, E-108. Its name is none of the three kinds (E-101). Renaming it is for its author and the owner. |
 | Write access | The repository has two collaborators: the owner and one more | R-11 and C-05 assume one person. Whether that changes is the owner's call. |
 | Pull requests | #1, from a contributor's fork, closed. #4, the ground rules, merged. One draft, for `dev-nm`. | E-107 |
@@ -289,7 +290,7 @@ The code host, read on 2026-12-07 with `gh`. The settings for `main` were switch
 | 9 | One person holds every role. Independent review means a separate session, not a second person. | R-11; C-05 |
 | 10 | The export needs Windows and Excel, and one machine holds the working copy. | ADR-0010, Consequences |
 | 11 | The host requires a pull request into `main` and a merge commit. It requires no approving review and no passing check, so a pull request can be merged unread and unchecked. | C-05; ST-101; §2.8 |
-| 12 | The branch model's names, bases and targets are a session's reading of the owner's git rules | Q-16 |
+| 12 | The base of a release or bug branch, and the merge of `main` back into `dev` after a release, are a session's reading of the owner's git rules. `dev` as the target of pull requests is the owner's (prompt #52). | Q-16 |
 | 13 | The trust boundaries and the STRIDE table are a session's first reading of doc 05 §4. Nobody has reviewed them. | U-24; flag X-14 |
 | 14 | The 70 draft stories written before E-69 have not been checked for failure cases or for the trust boundaries they cross. `ST-006` to `ST-014`, added on 2026-12-09, name both. | dl-sprint, when a sprint is proposed. A redraft clears the owner's confirmation. |
 | 15 | The size and complexity limits for a "small" unit, the hook runner and the vault product are not chosen | Q-14; T-15, T-16 |
@@ -315,6 +316,8 @@ The code host, read on 2026-12-07 with `gh`. The settings for `main` were switch
 | 35 | Pull request #49 brought FastAPI, uvicorn, httpx2 and hatchling into `main` with no ADR (E-80). ADR-0018 now proposes them (Q-32), and `tools.md` lists them as Decided by the owner's prompt #46 (issue #55). No independent session reviewed #49, though it is High tier (`pyproject.toml`, `uv.lock`). | The owner chose to merge it (prompt #45). ADR-0018 waits for the owner. |
 | 36 | Resolved 2026-12-09 (prompt #46): `src/` holds one API stack. The mock of doc 10 moved onto #49's FastAPI scaffold in `src/backend/`; the local contract won each disagreement (ADR-0018 D7). The standard-library mock and `tests/surface/` are gone. The owner's first sketch files survive only in the session's scratch folder. | – |
 | 37 | The actuator lists routes through `fastapi.routing.iter_route_contexts`, because FastAPI 0.166 wraps an included router's routes. A FastAPI upgrade may change it. The Swagger UI and ReDoc pages load scripts from a public CDN (Q-38). | The actuator and OpenAPI tests fail if either breaks. |
+| 38 | `dev` exists (prompt #52), but no check runs on it and the host does not protect it: a push straight to `dev` or a force-push would be accepted. While `main` is the default branch, a pull request merged into `dev` does not close its issue. | CI on `dev` is the owner's next prompt. Protection and the default branch: Q-16. |
+| 39 | Resolved 2026-12-10 (prompt #53): `CLAUDE.md`, `rules/git.md`, the skills `delivery-loop`, `dl-code`, `dl-sprint`, `dl-ship` and `tool-picker/tools.md` send work to `dev`, as docs 07, 08, 09 and CONTRIBUTING do. | – |
 
 ### 2.10 Harness
 
@@ -418,3 +421,5 @@ Append only. Newest last. One line per move, with who made it and the evidence.
 | 2026-12-09 | Pull request #53 (`feature/ST-006-api-surface-fastapi`) | Open → merged into `main` with a merge commit (`8280b73`), with CI failing. The owner said to skip CI and merge (prompt #49). CI failed only on mypy strict: three annotation errors, in `src/backend/controllers/actuator_controller.py` (the `DOWN` responses) and `tests/backend/test_envelope_and_inputs.py` (a list where the client wants a tuple). Every other check passed. #48 was merged with it, and issues #52 and #47 closed. No independent review is on record. | Session, at the owner's request (prompts #48 and #49) | CI run 48489241296; `bugfix/52-mypy-strict`, cut for the fix |
 | 2026-12-09 | The three mypy errors on `main` | Found by CI → fixed on `bugfix/52-mypy-strict`: the actuator's 503 responses table is typed as FastAPI expects, and the repeated-parameter test passes a tuple. Committed with `SKIP=mypy,pytest` (gap 32); 256 tests and lint pass locally. Pushed with a pull request into `main`, to merge on green CI. | Session, at the owner's request (prompt #50) | CI on the pull request |
 | 2026-12-09 | Harness: the tool registry, the statements that there is no application code, and the docs check's section references | `tools.md` gains FastAPI, uvicorn and the test client (Decided, owner's prompt #46; ADR-0018 Proposed). `CLAUDE.md`, `rules/python.md` and `dl-code` name the mocked API surface. `check_docs.py` reads doc numbers 01 to 99. Gaps 31 and 34 resolved; gap 35 narrowed. On `feature/55-harness-api-surface`, one commit per file, made with `SKIP=mypy,pytest` (gap 32). Pushed with a pull request for issue #55, to merge on green CI. | Session, at the owner's request (prompt #51). High tier: the owner approved the change itself. | Issue #55 and its pull request; planted faults in a copy |
+| 2026-12-10 | Branch `dev` | – → cut from `main` at `2678360` and pushed. Docs 07, 08, 09, open questions (Q-16 Partly done), ADR-0015, README and CONTRIBUTING name it as the target of pull requests. Uncommitted. No CI and no protection on it (gap 38). | Session, at the owner's request (prompt #52) | `git ls-remote`; `gh api` on the branch |
+| 2026-12-10 | Harness: the branch model | `CLAUDE.md`, `rules/git.md`, the skills `delivery-loop`, `dl-code`, `dl-sprint`, `dl-ship` and `tools.md` send pull requests to `dev`; a release branch is cut from `dev`. Gap 39 resolved. | Session, at the owner's request (prompt #53). High tier: the owner asked for the change itself. | The docs check |

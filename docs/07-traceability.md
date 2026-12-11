@@ -1,6 +1,6 @@
 # 07 · Traceability
 
-Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md), [ADR-0017](adr/0017-api-surface-first.md) and [ADR-0018](adr/0018-fastapi-for-the-api-surface.md) · Last updated: 2026-12-09 · Depends on: [01](01-epistemics.md)–[06](06-project-plan.md)
+Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md), [ADR-0017](adr/0017-api-surface-first.md) and [ADR-0018](adr/0018-fastapi-for-the-api-surface.md) · Last updated: 2026-12-10 · Depends on: [01](01-epistemics.md)–[06](06-project-plan.md)
 
 Sections 1 to 6 trace the product. Section 7 says how docs 08 to 10, which come after this one, trace back.
 
@@ -123,7 +123,7 @@ Every component has a backlog item.
 | X-11 | Delivery-loop stories (DL-01 to DL-12) | They are in the storyboard only. They trace to ADR-0010, which is Accepted, and to no invariant, component or backlog item. | Done: ADR-0010 accepted 2026-12-07 (Q-13). |
 | X-12 | Rules of doc 09 | Each names the check that guards it. No check is built, so every rule rests on review. | Build the checks with BL-101. Then list rule against check here. |
 | X-13 | E-17, E-39, E-97 | Adopted engineering practice. They trace to no invariant or ADR. | Accepted; marked "–" in doc 09. |
-| X-14 | Doc 09 rules marked "Owner"; the trust boundaries TB-1 to TB-7 | The rules carry the owner's ground rules (ADR-0010 D12) and trace to no invariant. The boundaries are a session's reading of doc 05 §4 that nobody has reviewed. Two rules are enforced by the code host (E-106, E-109), switched on 2026-12-07 (Q-17). The other rules are held by review. | Owner confirms the branch model (Q-16). The boundaries are reviewed (U-24). The other checks come with BL-101. |
+| X-14 | Doc 09 rules marked "Owner"; the trust boundaries TB-1 to TB-7 | The rules carry the owner's ground rules (ADR-0010 D12) and trace to no invariant. The boundaries are a session's reading of doc 05 §4 that nobody has reviewed. Two rules are enforced by the code host (E-106, E-109), switched on 2026-12-07 (Q-17). The other rules are held by review. | Owner confirms the rest of the branch model; `dev` is decided (Q-16). The boundaries are reviewed (U-24). The other checks come with BL-101. |
 | X-15 | BL-006 to BL-014, the mocked API surface | They trace to C-14 and to no invariant of their own. The mock reads stores the surface role may not read, answers gate requests over HTTP and lists drafts that were not issued. BL-014 is a decision item. | Mock only (ADR-0017). The owner decides Q-34, Q-35 and Q-37 in BL-014. |
 
 ## 7. Delivery and conventions

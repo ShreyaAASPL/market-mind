@@ -4,7 +4,7 @@ id	kind	state	label	attrs	links
 =epic	sum	Open=11	-	-	-
 =intake	sum	Converted=28 Rejected=3 New=1	-	-	new:IN-010
 =open-question	sum	Open=10 Answered=3 Partly answered=1	-	-	open:OQ-004,OQ-005,OQ-006,OQ-007,OQ-008,OQ-009,OQ-010,OQ-011,OQ-012,OQ-013,OQ-014
-=owner-decision	sum	Open=30 Done=5 Accepted=2 Partly done=1	-	-	open:Q-01,Q-02,Q-03,Q-04,Q-05,Q-06,Q-07,Q-08,Q-09,Q-11,Q-12,Q-15,Q-16,Q-20,Q-21,Q-22,Q-23,Q-24,Q-25,Q-26,Q-27,Q-28,Q-30,Q-31,Q-32,Q-33,Q-34,Q-35,Q-36,Q-37,Q-38
+=owner-decision	sum	Open=29 Done=5 Accepted=2 Partly done=2	-	-	open:Q-01,Q-02,Q-03,Q-04,Q-05,Q-06,Q-07,Q-08,Q-09,Q-11,Q-12,Q-15,Q-16,Q-20,Q-21,Q-22,Q-23,Q-24,Q-25,Q-26,Q-27,Q-28,Q-30,Q-31,Q-32,Q-33,Q-34,Q-35,Q-36,Q-37,Q-38
 =story	sum	Draft=79	-	-	-
 stage-1	stage	Enabled	Intake	-	-
 stage-2	stage	Not enabled	Backlog	-	-
@@ -192,7 +192,7 @@ Q-12	owner-decision	Open	Choose cloud provider and region.	-	-
 Q-13	owner-decision	Done	Accept or reject the delivery loop, its risk tiers and the…	-	-
 Q-14	owner-decision	Done	Name the test runner, linter, formatter, type checker, import…	-	-
 Q-15	owner-decision	Open	Say whether a real user's words may be published. The…	-	-
-Q-16	owner-decision	Open	Confirm the branch model a session drew from the git ground…	-	-
+Q-16	owner-decision	Partly done	Confirm the branch model a session drew from the git ground…	-	-
 Q-17	owner-decision	Done	Switch on the code host's settings for main: require a pull…	-	-
 Q-18	owner-decision	Accepted	Accept or amend the data schema and the repository layout. Say…	-	-
 Q-19	owner-decision	Done	Accept or amend ADR-0013: uv and uv.lock, hatchling, the one…	-	-

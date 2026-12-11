@@ -23,7 +23,7 @@ An ADR is the record of a decision. This file is an index of them. If the two di
 | Loop orchestration | None. A person starts each session; the skills and state.md carry the flow. | Open | Doc 08 §1; story DL-06 | No scheduler, no unattended agent |
 | Version control | git | Decided | Owner, prompt #1 | |
 | Code host | GitHub, one public repository | Decided | Owner, prompts #1, #2, #12 | ADR-0007 (Accepted) keeps CI there; issues carry links only (E-108) |
-| Branch model | `main` is production and protected; `feature/`, `bugfix/` and `release/` branches; a pull request for every pushed branch; merge commits only | Decided | Owner, prompt #16; ADR-0010 D12; doc 09 §12 | The names, bases and targets are a proposal (Q-16) |
+| Branch model | `main` is production and protected; `dev` is where pull requests are merged; `feature/`, `bugfix/` and `release/` branches; a pull request for every pushed work branch; merge commits only | Decided | Owner, prompts #16 and #52; ADR-0010 D12; doc 09 §12 | The base of a release or bug branch is a proposal (Q-16) |
 | Protection of `main` | GitHub branch protection and merge settings | In use | Owner, prompts #16 and #18; doc 09 E-106, E-109 | Switched on 2026-12-07 at the owner's request (Q-17). State.md §2.8 holds what is set. |
 | Link from a change to its reason | A GitHub issue, linked by every pull request | Decided | Owner, prompt #16; doc 09 E-108 | A carrier. The storyboard stays the record. |
 | Pull request text | `.github/pull_request_template.md` | In use | Owner, prompt #16; doc 09 E-108, E-111 | Asks for the issue, the trust boundaries and the STRIDE answers |
