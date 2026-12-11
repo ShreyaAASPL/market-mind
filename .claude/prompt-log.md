@@ -245,3 +245,13 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-09 · #51
 
 > yes make the three harness changes and merge
+
+### 2026-12-10 · #52
+
+> Create a dev branch that is different from main. Our main branch is the production branch, while the dev branch is where all the PRs are merged and runs a CI, dont create the CI yet, we will do that in the next prompt.
+
+### 2026-12-10 · #53
+
+> yes make the harness changes and open the PR and merge then - 2. Create CI - continuous integration
+> 	a) unit b) integration c)data validation (schema & migrations) d) supply chain validation e)type, lint, format 
+> 	create a test server or test service on cloud for other forms of testing like smoke, api and UAT show the outline only first before filling hard values for learning
