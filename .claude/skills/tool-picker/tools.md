@@ -66,6 +66,7 @@ An ADR is the record of a decision. This file is an index of them. If the two di
 | API surface: web framework and schemas | FastAPI, with Pydantic for every request and response schema, on Starlette | Decided | Owner, prompt #46; ADR-0018 (Proposed) | For the mocked surface in `src/backend` (doc 10). Generates the OpenAPI document, the Swagger UI and ReDoc. The real surface (C-14) may reopen it (Q-32). |
 | API server | uvicorn, started by `uv run python -m backend` on `127.0.0.1` only | Decided | Owner, prompt #46; ADR-0018 D1, D5 | Loopback only (RB-1). The host is not an argument. |
 | API test client | FastAPI's `TestClient`, on `httpx2` (a dev dependency) | Decided | Owner, prompt #46; ADR-0018 D1 | Tests call the app in process, with no socket (E-63). |
+| Test coverage | pytest-cov, in the unit hook of the one command; floor 90% of lines of `src/backend` | Proposed | ADR-0020 D7 (Proposed); owner, prompts #64 and #65 | The floor was proposed by the session; the owner went ahead (prompt #65). |
 
 "Designed" means the docs describe a component we build ourselves. It is not a tool choice and needs no vendor.
 
