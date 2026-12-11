@@ -122,6 +122,7 @@ flowchart LR
 | [0016](docs/adr/0016-generated-object-maps.md) | Three generated object maps that a session reads first; the prompt log leaves CLAUDE.md; amends ADR-0010 D8 | Accepted |
 | [0017](docs/adr/0017-api-surface-first.md) | The API surface comes first, on mock data; adds `src/` to the layout of ADR-0012 | Proposed |
 | [0018](docs/adr/0018-fastapi-for-the-api-surface.md) | FastAPI, Pydantic and uvicorn for the API surface; Swagger documentation and an actuator | Proposed |
+| [0019](docs/adr/0019-ci-categories-and-supply-chain.md) | CI checks in seven categories: static, unit, integration, data, supply chain, secrets, docs; `uv audit` | Proposed |
 
 ## How we work
 
