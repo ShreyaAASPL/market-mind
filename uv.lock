@@ -575,7 +575,7 @@ wheels = [
 
 [[package]]
 name = "market-mind"
-version = "0.0.0"
+version = "0.3.0"
 source = { virtual = "." }
 dependencies = [
     { name = "market-mind-api" },
@@ -616,7 +616,7 @@ dev = [
 
 [[package]]
 name = "market-mind-api"
-version = "0.0.0"
+version = "0.3.0"
 source = { editable = "src" }
 dependencies = [
     { name = "fastapi" },
@@ -644,7 +644,7 @@ wheels = [
 
 [[package]]
 name = "mm-evaluation"
-version = "0.0.0"
+version = "0.3.0"
 source = { editable = "packages/evaluation" }
 dependencies = [
     { name = "mm-returns" },
@@ -655,7 +655,7 @@ requires-dist = [{ name = "mm-returns", editable = "packages/returns" }]
 
 [[package]]
 name = "mm-generation"
-version = "0.0.0"
+version = "0.3.0"
 source = { editable = "packages/generation" }
 dependencies = [
     { name = "mm-returns" },
@@ -666,7 +666,7 @@ requires-dist = [{ name = "mm-returns", editable = "packages/returns" }]
 
 [[package]]
 name = "mm-returns"
-version = "0.0.0"
+version = "0.3.0"
 source = { editable = "packages/returns" }
 
 [[package]]
