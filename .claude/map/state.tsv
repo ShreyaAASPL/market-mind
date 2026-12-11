@@ -15,6 +15,7 @@ stage-6	stage	Not enabled	Ship	-	-
 stage-7	stage	Not enabled	Observe	-	-
 SP-01	sprint	Closed	A change can be checked by code before it merges: tests, style…	branch=release/SP-01	has:ST-101
 SP-02	sprint	Proposed	The first records can be stored and checked: the point-in-time…	branch=release/SP-02	has:ST-102,ST-211
+SP-03	sprint	Open	The API surface is hardened: traced requests, a refused foreign…	-	has:ST-015
 G-1	gate	Not named	Promote a model	role=Promoter	cites:Q-07
 G-2	gate	Not named	Approve a recommendation	role=Approver	cites:Q-07
 G-3	gate	Not named	Dispose of an alert	role=Disposer	cites:Q-07
