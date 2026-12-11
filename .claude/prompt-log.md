@@ -543,3 +543,11 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-11 · #109
 
 > merge the new commits
+
+### 2026-12-11 · #110
+
+> old pr is closed now and new pr has to raised to main
+
+### 2026-12-11 · #111
+
+> installl gh and raise it yourself
