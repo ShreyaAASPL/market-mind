@@ -116,8 +116,8 @@ From the CSV files in `storyboard/` on 2026-12-09, after prompts #41 and #42 add
 
 | | Count | Detail |
 |---|---|---|
-| Stories | 79 | 67 product (`ST-001` to `ST-505`), 12 delivery loop (`DL-01` to `DL-12`) |
-| By status | Draft 79 | |
+| Stories | 80 | 68 product (`ST-001` to `ST-505`), 12 delivery loop (`DL-01` to `DL-12`) |
+| By status | Draft 80 | |
 | Confirmed by the owner | 0 | |
 | Ready | 0 | |
 | Intake records | 32 | Converted 28, Rejected 3, New 1. All emulated. None is a prompt from the owner. |
@@ -132,11 +132,12 @@ Every story cites a user voice. The delivery-loop stories cite `IN-019`, `IN-028
 
 ### 2.3 Sprints
 
-One sprint is closed (SP-01) and one is proposed (SP-02).
+One sprint is closed (SP-01), one is open (SP-03) and one is proposed (SP-02).
 
 | Sprint | Dates | Goal | Stories | Release branch | Approved by, on | State |
 |---|---|---|---|---|---|---|
 | SP-01 | 2026-12-07 | A change can be checked by code before it merges: tests, style, types, imports and secrets, locally and in CI | `ST-101` (High tier; proposed size M; crosses TB-7) | `release/SP-01` (cut and pushed 2026-12-07) | Owner, 2026-12-07, by instruction (prompt #29: "finish the sprint"). The owner chose to skip the workbook. | **Closed 2026-12-07** by the owner's instruction. `ST-101` was built on `feature/ST-101-skeleton-ci` (pull request #34) and released by #35 (`2093435`). The workbook still reads Draft, with no valid confirmation, no size and no epic rank. The record of the sprint is this row, issue #21 and its pull requests. |
+| SP-03 | 2026-12-11 | The API surface is hardened: traced requests, a refused foreign host or origin, fixed runtime limits, store interfaces that take `as_of`, and a locked contract | `ST-015` (High tier; size L; crosses TB-6) | None: the owner sent the story's pull request straight to `dev` (prompt #66) | Owner, 2026-12-11, by instruction (prompt #65: "confirmed, go ahead") | **Open.** `ST-015` In review on `feature/ST-015-backend-hardening`, cut again from `dev` on 2026-12-11. Preconditions that fail are gap 40. |
 
 **Proposed, not approved: sprint SP-02.** Written 2026-12-07 from the storyboard export. The workbook was skipped (prompt #29), so no story is Ready there.
 
@@ -175,6 +176,7 @@ A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut wh
 | 0017 | The API surface first, on mock data (Q-31). Its contract is doc 10. In force by the owner's instruction, prompts #41 and #42. D3 and D4 amended by ADR-0018. | Proposed |
 | 0018 | FastAPI, Pydantic and uvicorn for the API surface, with generated Swagger documentation and an actuator (Q-32). In force by the owner's instruction, prompt #46. | Proposed |
 | 0019 | CI checks in seven categories inside the one command; tests sorted by folder; `uv audit`; migration checks (Q-39). In force by the owner's instruction, prompt #53. | Proposed |
+| 0020 | Harden the API surface: settings, request IDs and logs, host and origin checks, runtime limits, store interfaces that take `as_of`, a contract snapshot; pytest-cov with a 90% floor. From the owner's approval of a plan, prompt #64. | Proposed |
 
 Docs 08 (delivery loop) and 09 (engineering conventions) are Accepted under ADR-0010. Doc 10 (the API surface) is Proposed under ADR-0017 and ADR-0018. Its open decisions are Q-31 to Q-38.
 
@@ -319,6 +321,7 @@ The code host, read on 2026-12-07 with `gh`. The settings for `main` were switch
 | 37 | The actuator lists routes through `fastapi.routing.iter_route_contexts`, because FastAPI 0.166 wraps an included router's routes. A FastAPI upgrade may change it. The Swagger UI and ReDoc pages load scripts from a public CDN (Q-38). | The actuator and OpenAPI tests fail if either breaks. |
 | 38 | The host does not protect `dev`: a push straight to it, or a force-push, would be accepted, and no check is required before a merge. While `main` is the default branch, a pull request merged into `dev` does not close its issue. CI runs on `dev` once issue #60's pull request merges (ADR-0019). | Protection, required checks and the default branch: Q-16. |
 | 39 | Resolved 2026-12-10 (prompt #53): `CLAUDE.md`, `rules/git.md`, the skills `delivery-loop`, `dl-code`, `dl-sprint`, `dl-ship` and `tool-picker/tools.md` send work to `dev`, as docs 07, 08, 09 and CONTRIBUTING do. | – |
+| 40 | `ST-015` started with three `dl-code` preconditions failing: ADR-0017, 0018 and 0020 are Proposed; pytest-cov is a Proposed tool; its dependency `ST-006` is Draft. The owner confirmed the story and said to go ahead (prompt #65), knowing the plan. | The owner, through Q-31, Q-32 and ADR-0020; ST-006's confirmation |
 
 ### 2.10 Harness
 
@@ -425,3 +428,9 @@ Append only. Newest last. One line per move, with who made it and the evidence.
 | 2026-12-10 | Branch `dev` | – → cut from `main` at `2678360` and pushed. Docs 07, 08, 09, open questions (Q-16 Partly done), ADR-0015, README and CONTRIBUTING name it as the target of pull requests. Uncommitted. No CI and no protection on it (gap 38). | Session, at the owner's request (prompt #52) | `git ls-remote`; `gh api` on the branch |
 | 2026-12-10 | Harness: the branch model | `CLAUDE.md`, `rules/git.md`, the skills `delivery-loop`, `dl-code`, `dl-sprint`, `dl-ship` and `tools.md` send pull requests to `dev`; a release branch is cut from `dev`. Gap 39 resolved. | Session, at the owner's request (prompt #53). High tier: the owner asked for the change itself. | The docs check |
 | 2026-12-10 | CI | Runs on pull requests into `main` and `release/**` → also into `dev`, and on pushes to `dev`. Its hooks are grouped into seven categories. New: integration tests, migration tests, `uv lock --check`, `uv audit`, the action-pin test; uv pinned. ADR-0019 → Proposed; Q-39 added. On `feature/60-ci-categories`, issue #60. | Session, at the owner's request (prompt #53). High tier. | The one command, run locally (mypy not run: gap 32) |
+| 2026-12-11 | Story `ST-015` and backlog item BL-015 | – → Draft, unconfirmed. Harden the API surface, from the plan the owner approved (prompt #64): Phase A only, run as a story with independent acceptance tests. | Session, prompt #64 | `storyboard/stories.csv`: 80 stories, Draft 80 |
+| 2026-12-11 | ADR-0020 | – → Proposed: hardening of the surface and a coverage floor. First numbered 0019; renumbered because `dev` holds an ADR-0019. pip-audit dropped: ADR-0019's `uv audit` covers it. | Session, prompt #64 | The docs check |
+| 2026-12-11 | Story `ST-015` | Confirmed by the owner's instruction (prompt #65). The cell `Confirmed by owner` is the owner's and stays blank, so the CSV reads Draft and Not ready (memory.md §2.3). | Owner, prompt #65 | This log |
+| 2026-12-11 | Sprint SP-03 | – → Open, with `ST-015` | Owner, prompt #65 | §2.3 |
+| 2026-12-11 | Story `ST-015` | In sprint SP-03 and In progress, by the owner's instruction, with preconditions failing (gap 40). Recorded here, not in the CSV. | Session, prompt #65 | `feature/ST-015-backend-hardening` |
+| 2026-12-11 | Story `ST-015` | In progress → In review, recorded here (the CSV reads Draft). On the tree merged with `dev`: static, unit (405 passed; coverage of `src/backend` 98%), integration, data, supply chain and docs checks pass. Not run here: the two gitleaks hooks and the two gitleaks invariant tests (gitleaks is not installed); CI runs them. mypy strict ran locally and passed (gap 32 may no longer hold on this machine). | Session, prompt #66 | The one command with `SKIP=gitleaks-staged,gitleaks-history` |

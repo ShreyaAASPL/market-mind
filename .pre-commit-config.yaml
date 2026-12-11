@@ -36,8 +36,8 @@ repos:
         pass_filenames: false
         always_run: true
       - id: pytest
-        name: "unit: unit and invariant tests (pytest)"
-        entry: uv run python -m pytest -q --ignore=tests/integration --ignore=tests/data_validation --ignore=tests/supply_chain
+        name: "unit: unit and invariant tests, coverage of src/backend at least 90% (pytest, ADR-0020 D7)"
+        entry: uv run python -m pytest -q --ignore=tests/integration --ignore=tests/data_validation --ignore=tests/supply_chain --cov=backend --cov-branch --cov-fail-under=90
         language: system
         pass_filenames: false
         always_run: true
