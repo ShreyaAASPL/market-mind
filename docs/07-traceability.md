@@ -1,6 +1,6 @@
 # 07 · Traceability
 
-Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md), [ADR-0017](adr/0017-api-surface-first.md) and [ADR-0018](adr/0018-fastapi-for-the-api-surface.md) · Last updated: 2026-12-10 · Depends on: [01](01-epistemics.md)–[06](06-project-plan.md)
+Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md), [ADR-0017](adr/0017-api-surface-first.md) [ADR-0018](adr/0018-fastapi-for-the-api-surface.md) and [ADR-0020](adr/0020-backend-hardening-and-coverage.md) · Last updated: 2026-12-11 · Depends on: [01](01-epistemics.md)–[06](06-project-plan.md)
 
 Sections 1 to 6 trace the product. Section 7 says how docs 08 to 10, which come after this one, trace back.
 
@@ -65,7 +65,7 @@ Every primitive has a component.
 | C-02 PIT store | BL-102, 103, 104, 110 | | C-11 Harness | BL-203, 204, 205, 207, 208 |
 | C-03 AI ingestion | BL-111, 112, 113, 114 | | C-12 Run log, model registry | BL-105 |
 | C-04 Trial registry | BL-206 | | C-13 Monitor | BL-116, 209, 210, 403, 404, 405, 406 |
-| C-05 Feature and label builder | BL-301, 302 | | C-14 User surface | BL-006, 007, 008, 009, 010, 011, 012, 013, 409, 502, 503, 505 |
+| C-05 Feature and label builder | BL-301, 302 | | C-14 User surface | BL-006, 007, 008, 009, 010, 011, 012, 013, 015, 409, 502, 503, 505 |
 | C-06 Scoring and ranking | BL-306 | | C-15 Training pipeline | BL-303, 304, 305, 407 |
 | C-07 Risk layer | BL-202, 307 | | C-16 Promotion gate | BL-309 |
 | C-08 Drafting | BL-308 | | C-17 Alert queue | BL-115 |
@@ -98,8 +98,8 @@ Every component has a backlog item.
 | G-2 Approve a recommendation | BL-310 |
 | G-3 Dispose of an alert | BL-115 |
 | G-4 Change a rule | BL-202, 206 |
-| RB-1, RB-2 No release | BL-006, 211, 501 |
-| RB-3 No personalisation | BL-211 |
+| RB-1, RB-2 No release | BL-006, 015, 211, 501 |
+| RB-3 No personalisation | BL-015, 211 |
 | RB-4 No performance outside the ledger | BL-409, 505 |
 | RB-5 Disclosure on every surface | BL-006, 505 |
 | RB-6 No training without a recorded licence | BL-003, 303 |
@@ -144,3 +144,4 @@ Docs 08 and 09 add no invariant, primitive or component. They trace as follows.
 | Doc 10, the API surface | ADR-0017, Proposed. The contract of C-14. It adds no invariant, primitive or component: it applies INV-010, INV-013, INV-021 and INV-027 at the surface. Its backlog items are BL-006 to BL-014 (X-15). |
 | ADR-0018, FastAPI for the surface | Proposed under Q-32. It adds no invariant, primitive or component. Its documentation pages and actuator (doc 10, section 2.2) belong to BL-006 and ST-006. |
 | ADR-0019, CI categories | Proposed under Q-39. It adds no invariant. Its migration tests check E-05, E-30 and E-32 before BL-102 writes a migration; its supply chain checks hold E-81 (INV-025). |
+| ADR-0020, hardening the surface and a coverage floor | Proposed. It adds no invariant, primitive or component. It hardens C-14's mock under TB-6 and adds a coverage floor to the unit hook of ADR-0019. Its backlog item is BL-015, its story ST-015. |
