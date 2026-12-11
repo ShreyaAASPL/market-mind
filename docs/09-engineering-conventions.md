@@ -60,7 +60,7 @@ The tables show which rules carry each one. The last column says what a session 
 | E-02 | Evaluation never imports generation. Generation imports nothing from evaluation except the returns library. | INV-024 | Import check (BL-101) |
 | E-03 | The two sides meet only in the database, under separate roles. They share no helper module besides the returns library. | INV-024; doc 05 §4 | Import check; review |
 | E-04 | A pipeline is one command. It takes `as_of`, is safe to rerun, and a rerun writes nothing new. | Doc 05 §2.1; ADR-0004 | Rerun test per pipeline |
-| E-05 | Schema changes are numbered migration files. Prompts and output schemas for LLM steps are versioned files, not strings spread through code. | INV-025 | Review |
+| E-05 | Schema changes are numbered migration files. Prompts and output schemas for LLM steps are versioned files, not strings spread through code. | INV-025 | Migration tests (ADR-0019 D4); review |
 | E-06 | No code path writes an approval, a stage change, a disposition or a rule version, except the gate command run by a named Actor. | INV-027; doc 06 §4 | Role tests (BL-105, BL-115, BL-202, BL-310) |
 | E-07 | Convention over configuration. There is one layout, one naming scheme, and one command each to run a pipeline, the tests and the checks. A setting is added only when no convention can serve. A threshold, limit or cap is neither: it is a rule version (E-73). | Owner, coding 2 | Review |
 | E-08 | Code crosses a boundary only through a declared interface: between packages, between pipeline steps, to the database, to an LLM and to an outside source. The caller depends on the interface, never on what sits behind it. | Owner, coding 5; INV-024 | Import check (BL-101); type check |
@@ -96,9 +96,9 @@ The tables show which rules carry each one. The last column says what a session 
 
 | ID | Rule | From | Checked by |
 |---|---|---|---|
-| E-30 | Record tables are insert-only. No update, delete or truncate on them, in code or in a migration. A correction is a new record that supersedes. | INV-010, INV-021 | Insert-only test (BL-102, BL-201) |
+| E-30 | Record tables are insert-only. No update, delete or truncate on them, in code or in a migration. A correction is a new record that supersedes. | INV-010, INV-021 | Insert-only test (BL-102, BL-201); migration tests (ADR-0019 D4) |
 | E-31 | Append-only is enforced by database permissions per role, not by convention. | Doc 05 §4; ADR-0003 | Insert-only test |
-| E-32 | A migration adds. It never rewrites or drops recorded data. | INV-021 | Review; High tier |
+| E-32 | A migration adds. It never rewrites or drops recorded data. A migration merged into `dev` is never changed. | INV-021 | Migration tests (ADR-0019 D4); review; High tier |
 | E-33 | Every read of observations, universes, features or labels passes `as_of` and returns only rows with `knowable_at <= as_of`. | INV-010 | Leak test (BL-104) |
 | E-34 | Instruments are joined on internal IDs, never on tickers. | PRIM-004; INV-011 | ID map test (BL-103) |
 | E-35 | A universe is built as of a date and includes names that later delisted. | INV-011 | Universe test (BL-110) |
@@ -137,12 +137,14 @@ The tables show which rules carry each one. The last column says what a session 
 
 ## 8. Tests
 
+Tests sit by kind ([ADR-0019](adr/0019-ci-categories-and-supply-chain.md) D2). `tests/integration/`, `tests/data_validation/` and `tests/supply_chain/` each run in a hook of their own. Every other test, in the packages and under `tests/`, is a unit test.
+
 | ID | Rule | From | Checked by |
 |---|---|---|---|
 | E-60 | Acceptance tests are written from the story's Given / When / Then lines, before the code, by a session that does not write the code. | Doc 08 §6 | Review |
 | E-61 | One test per acceptance line. The test fails if the behaviour is removed. | Doc 06 §4 | Independent review |
 | E-62 | The invariant tests (leak, insert-only, import, cutoff, boundary) are never weakened, skipped or deleted to get a pass. Changing one is a High-tier change. | Doc 08 §5 | Review; High tier |
-| E-63 | Tests are deterministic: no network, no real clock, no unseeded randomness, no dependence on order. | INV-025 | CI |
+| E-63 | Tests are deterministic: no network, no real clock, no unseeded randomness, no dependence on order. An integration test may start a process and talk to it on 127.0.0.1, and to nothing else. | INV-025; ADR-0019 D6 | CI |
 | E-64 | Fixtures are synthetic or public. No licensed data enters the repository. | RB-6; ADR-0007 | Secret and data scan |
 | E-65 | A bug fix starts with a test that fails because of the bug. | Doc 06 §4 | Review |
 | E-66 | A check that did not run is reported as "not run", never as a pass. | Doc 08 §5 | Validation report |
@@ -167,7 +169,7 @@ The tables show which rules carry each one. The last column says what a session 
 | ID | Rule | From | Checked by |
 |---|---|---|---|
 | E-80 | A new dependency, service or tool starts as a Proposed ADR. No sign-up, data pull or spend before it is accepted. | ADR-0005, ADR-0006 | Review |
-| E-81 | Versions are pinned in the lock file. An upgrade is its own change. | INV-025 | CI build |
+| E-81 | Versions are pinned in the lock file. An upgrade is its own change. CI pins its actions to a commit, its images to a digest and uv to a version. A locked package with a known vulnerability fails CI. | INV-025; ADR-0013; ADR-0019 D3 | Lock check, dependency audit and action-pin test (ADR-0019 D3) |
 | E-82 | A tool that schedules, displays or mirrors is a carrier. It never becomes the only place a fact lives. | Doc 02 §5 | Review |
 
 ## 11. Docs
