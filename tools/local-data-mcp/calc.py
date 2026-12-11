@@ -1,15 +1,19 @@
-"""Pure calculations over saved bars: no database, no network, no clock. Exact decimals throughout.
+"""Pure calculations over saved bars: no database, no network, no clock.
 
-Each function takes oldest-first closes (or bars) and returns None, or a refusal string, when there are
-too few bars. Code computes; nothing here is a forecast or a recommendation.
+Exact decimals throughout. Each function takes oldest-first closes (or bars) and returns None, or a
+refusal string, when there are too few bars. Code computes; nothing here is a forecast or a
+recommendation.
 """
+
 from __future__ import annotations
 
 from decimal import Decimal
+from itertools import pairwise
 from typing import Any
 
 Bar = dict[str, Decimal]
 Q = Decimal("0.0001")
+MACD_MIN_BARS = 35  # 26-bar slow EMA plus 9-bar signal line
 
 
 def _q(x: Decimal) -> str:
@@ -35,7 +39,7 @@ def rsi(closes: list[Decimal], n: int = 14) -> Decimal | None:
     """Wilder RSI; None if fewer than n+1 closes."""
     if len(closes) < n + 1:
         return None
-    ch = [b - a for a, b in zip(closes, closes[1:])]
+    ch = [b - a for a, b in pairwise(closes)]
     ag = sum((c for c in ch[:n] if c > 0), Decimal(0)) / n
     al = sum((-c for c in ch[:n] if c < 0), Decimal(0)) / n
     for c in ch[n:]:
@@ -46,9 +50,9 @@ def rsi(closes: list[Decimal], n: int = 14) -> Decimal | None:
 
 def macd(closes: list[Decimal]) -> dict[str, str] | None:
     """MACD(12,26,9); None if fewer than 35 closes."""
-    if len(closes) < 35:
+    if len(closes) < MACD_MIN_BARS:
         return None
-    line = [a - b for a, b in zip(ema_series(closes, 12), ema_series(closes, 26))]
+    line = [a - b for a, b in zip(ema_series(closes, 12), ema_series(closes, 26), strict=True)]
     sig = ema_series(line, 9)
     return {"macd": _q(line[-1]), "signal": _q(sig[-1]), "histogram": _q(line[-1] - sig[-1])}
 
@@ -66,7 +70,11 @@ def bollinger(closes: list[Decimal], n: int = 20) -> dict[str, str] | None:
 def indicators(closes: list[Decimal]) -> dict[str, Any]:
     """All indicators that the saved bars allow, and which ones they do not."""
     out: dict[str, Any] = {"bars": len(closes), "last_close": _q(closes[-1]) if closes else None}
-    for name, val in (("sma20", sma(closes, 20)), ("sma50", sma(closes, 50)), ("rsi14", rsi(closes))):
+    for name, val in (
+        ("sma20", sma(closes, 20)),
+        ("sma50", sma(closes, 50)),
+        ("rsi14", rsi(closes)),
+    ):
         out[name] = _q(val) if val is not None else "needs more bars"
     out["macd"] = macd(closes) or "needs 35 bars"
     out["bollinger20"] = bollinger(closes) or "needs 20 bars"
@@ -74,18 +82,23 @@ def indicators(closes: list[Decimal]) -> dict[str, Any]:
 
 
 def levels(bars: list[Bar]) -> dict[str, str] | None:
-    """Classic pivot, first support and resistance from the last bar, plus the range of all saved bars."""
+    """Classic pivot, first support and resistance of the last bar, plus the saved range."""
     if not bars:
         return None
     b = bars[-1]
     p = (b["high"] + b["low"] + b["close"]) / 3
-    return {"pivot": _q(p), "resistance1": _q(2 * p - b["low"]), "support1": _q(2 * p - b["high"]),
-            "range_high": _q(max(x["high"] for x in bars)), "range_low": _q(min(x["low"] for x in bars)),
-            "bars": str(len(bars))}
+    return {
+        "pivot": _q(p),
+        "resistance1": _q(2 * p - b["low"]),
+        "support1": _q(2 * p - b["high"]),
+        "range_high": _q(max(x["high"] for x in bars)),
+        "range_low": _q(min(x["low"] for x in bars)),
+        "bars": str(len(bars)),
+    }
 
 
 def candles(bars: list[Bar]) -> list[dict[str, str]]:
-    """Doji, hammer and engulfing patterns found in the saved bars (needs open, high, low, close)."""
+    """Doji, hammer and engulfing patterns in the saved bars (needs open, high, low, close)."""
     found: list[dict[str, str]] = []
     for i, b in enumerate(bars):
         body, rng = abs(b["close"] - b["open"]), b["high"] - b["low"]
@@ -98,11 +111,19 @@ def candles(bars: list[Bar]) -> list[dict[str, str]]:
             found.append({"index": str(i), "pattern": "hammer"})
         if i:
             a = bars[i - 1]
-            if (a["close"] < a["open"] and b["close"] > b["open"]
-                    and b["open"] <= a["close"] and b["close"] >= a["open"]):
+            if (
+                a["close"] < a["open"]
+                and b["close"] > b["open"]
+                and b["open"] <= a["close"]
+                and b["close"] >= a["open"]
+            ):
                 found.append({"index": str(i), "pattern": "bullish_engulfing"})
-            if (a["close"] > a["open"] and b["close"] < b["open"]
-                    and b["open"] >= a["close"] and b["close"] <= a["open"]):
+            if (
+                a["close"] > a["open"]
+                and b["close"] < b["open"]
+                and b["open"] >= a["close"]
+                and b["close"] <= a["open"]
+            ):
                 found.append({"index": str(i), "pattern": "bearish_engulfing"})
     return found
 
@@ -113,24 +134,36 @@ def pcr(puts_oi: int, calls_oi: int) -> str | None:
 
 
 def max_pain(chain: list[tuple[Decimal, str, int]]) -> dict[str, str] | None:
-    """Strike where option writers' total payout is least. chain is (strike, 'CE'|'PE', open_interest)."""
+    """Strike where option writers' total payout is least.
+
+    chain is (strike, 'CE'|'PE', open_interest).
+    """
     strikes = sorted({s for s, _, _ in chain})
     if not strikes:
         return None
     best: tuple[Decimal, Decimal] | None = None
     for k in strikes:
-        pay = sum((max(k - s, Decimal(0)) * oi if t == "CE" else max(s - k, Decimal(0)) * oi
-                   for s, t, oi in chain), Decimal(0))
+        pay = sum(
+            (
+                max(k - s, Decimal(0)) * oi if t == "CE" else max(s - k, Decimal(0)) * oi
+                for s, t, oi in chain
+            ),
+            Decimal(0),
+        )
         if best is None or pay < best[1]:
             best = (k, pay)
-    assert best is not None
+    if best is None:  # unreachable: strikes is non-empty, so the loop sets best
+        return None
     return {"max_pain_strike": format(best[0], "f"), "total_payout_at_strike": format(best[1], "f")}
 
 
 def returns_over(history: list[tuple[str, Decimal]], days: list[int]) -> dict[str, str]:
     """Percent change of the latest NAV against the NAV on or before N calendar days earlier.
-    history is oldest-first (ISO date, value)."""
+
+    history is oldest-first (ISO date, value).
+    """
     from datetime import date, timedelta
+
     if not history:
         return {}
     last_d, last_v = date.fromisoformat(history[-1][0]), history[-1][1]
@@ -138,5 +171,7 @@ def returns_over(history: list[tuple[str, Decimal]], days: list[int]) -> dict[st
     for n in days:
         target = last_d - timedelta(days=n)
         past = [v for d, v in history if date.fromisoformat(d) <= target]
-        out[f"{n}d"] = _q((last_v / past[-1] - 1) * 100) if past and past[-1] else "history too short"
+        out[f"{n}d"] = (
+            _q((last_v / past[-1] - 1) * 100) if past and past[-1] else "history too short"
+        )
     return out
