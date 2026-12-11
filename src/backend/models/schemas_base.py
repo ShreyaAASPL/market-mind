@@ -10,7 +10,7 @@ from typing import Annotated, ClassVar
 
 from pydantic import AwareDatetime, BaseModel, BeforeValidator, ConfigDict, Field
 
-from backend.core.vocabulary import ErrorCode
+from backend.core.vocabulary import SURFACE_VERSION, ErrorCode
 
 Timestamp = Annotated[
     str,
@@ -116,7 +116,9 @@ class Meta(Schema):
         examples=["9f1c2b7e4a5d4e0c8b3a6f2d1e0c9b8a"],
     )
     mock: bool = Field(description="Always true today: every record is made up.")
-    surface_version: str = Field(description="The version of this contract.", examples=["0.3.0"])
+    surface_version: str = Field(
+        description="The version of this contract.", examples=[SURFACE_VERSION]
+    )
     notice: str = Field(
         description="How AI is used, that this is paper only, and that the data is mock (RB-5)."
     )
