@@ -461,3 +461,7 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-11 · #104
 
 > do it all
+
+### 2026-12-11 · #105
+
+> do the wording fix and collect bonus actions
