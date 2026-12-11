@@ -136,7 +136,7 @@ A user's need moves through seven stages: intake, backlog, sprint, code, validat
 | [CLAUDE.md](CLAUDE.md) | Standing rules for those sessions |
 | [.claude/prompt-log.md](.claude/prompt-log.md) | The log of every prompt the owner gave |
 
-`main` is the production branch and is protected. Every change arrives on a `feature/`, `bugfix/` or `release/` branch, through a pull request that links an issue, and is merged with a merge commit. The ground rules for code and for git are in [doc 09](docs/09-engineering-conventions.md#11-the-owners-ground-rules) and [CONTRIBUTING.md](CONTRIBUTING.md#ground-rules).
+`main` is the production branch and is protected. Work arrives on a `feature/` or `bugfix/` branch, through a pull request into `dev` that links an issue, and is merged with a merge commit. `dev` reaches `main` through a `release/` branch. The ground rules for code and for git are in [doc 09](docs/09-engineering-conventions.md#11-the-owners-ground-rules) and [CONTRIBUTING.md](CONTRIBUTING.md#ground-rules).
 
 ## Repository layout
 
