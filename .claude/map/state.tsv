@@ -1,5 +1,5 @@
 id	kind	state	label	attrs	links
-=adr	sum	Accepted=10 Proposed=9	-	-	proposed:ADR-0004,ADR-0005,ADR-0006,ADR-0009,ADR-0014,ADR-0015,ADR-0017,ADR-0018,ADR-0019
+=adr	sum	Accepted=10 Proposed=10	-	-	proposed:ADR-0004,ADR-0005,ADR-0006,ADR-0009,ADR-0014,ADR-0015,ADR-0017,ADR-0018,ADR-0019,ADR-0020
 =component	sum	Planned=18	-	-	-
 =epic	sum	Open=11	-	-	-
 =intake	sum	Converted=28 Rejected=3 New=1	-	-	new:IN-010
@@ -160,6 +160,7 @@ ADR-0016	adr	Accepted	Generated object maps: three graphs a session reads first	
 ADR-0017	adr	Proposed	The API surface comes first, on mock data	note=in force	cites:ADR-0012,ADR-0018,Q-31
 ADR-0018	adr	Proposed	FastAPI, Pydantic and uvicorn for the API surface	note=in force	cites:ADR-0017,Q-32
 ADR-0019	adr	Proposed	CI categories: unit, integration, data, supply chain and static…	note=in force	cites:ADR-0013,Q-39
+ADR-0020	adr	Proposed	Harden the API surface, and a coverage floor	-	cites:ADR-0018,ADR-0019
 C-01	component	Planned	Collectors	-	built-by:ST-107,ST-108,ST-109
 C-02	component	Planned	Point-in-time store	-	built-by:ST-102,ST-103,ST-104,ST-110
 C-03	component	Planned	AI ingestion	-	built-by:ST-111,ST-112,ST-113,ST-114

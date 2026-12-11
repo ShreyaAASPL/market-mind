@@ -28,6 +28,7 @@ ADR-0016	adr	docs/adr/0016-generated-object-maps.md	Generated object maps: three
 ADR-0017	adr	docs/adr/0017-api-surface-first.md	The API surface comes first, on mock data	cites:01,02,04,05,06,07,09,10,ADR-0012,ADR-0018
 ADR-0018	adr	docs/adr/0018-fastapi-for-the-api-surface.md	FastAPI, Pydantic and uvicorn for the API surface	cites:10,ADR-0013,ADR-0017
 ADR-0019	adr	docs/adr/0019-ci-categories-and-supply-chain.md	CI categories: unit, integration, data, supply chain and static…	cites:ADR-0012,ADR-0013
+ADR-0020	adr	docs/adr/0020-backend-hardening-and-coverage.md	Harden the API surface, and a coverage floor	cites:10,ADR-0017,ADR-0018,ADR-0019
 open-questions	doc	docs/open-questions.md	Open questions and self-review	cites:01,02,03,04,05,06,07,08,09,ADR-0001,ADR-0002,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0007,ADR-0008,ADR-0009,ADR-0010,ADR-0011,ADR-0012,ADR-0013,ADR-0014,ADR-0015,ADR-0016,ADR-0017,ADR-0018,ADR-0019,research-qualitative-sources defines:C=24,Q=39,T=16,U=27
 research-qualitative-sources	doc	docs/research-qualitative-sources.md	Research note: qualitative sources, timestamps, event…	cites:01,02,05,08,ADR-0005,ADR-0006,ADR-0008,ADR-0012,open-questions
 A-001	assumption	01§4	Benchmark-relative return over a fixed horizon is a useful…	-
