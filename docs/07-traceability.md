@@ -145,3 +145,4 @@ Docs 08 and 09 add no invariant, primitive or component. They trace as follows.
 | ADR-0018, FastAPI for the surface | Proposed under Q-32. It adds no invariant, primitive or component. Its documentation pages and actuator (doc 10, section 2.2) belong to BL-006 and ST-006. |
 | ADR-0019, CI categories | Proposed under Q-39. It adds no invariant. Its migration tests check E-05, E-30 and E-32 before BL-102 writes a migration; its supply chain checks hold E-81 (INV-025). |
 | ADR-0020, hardening the surface and a coverage floor | Proposed. It adds no invariant, primitive or component. It hardens C-14's mock under TB-6 and adds a coverage floor to the unit hook of ADR-0019. Its backlog item is BL-015, its story ST-015. |
+| ADR-0021, versioning | Proposed under Q-40. It adds no invariant, primitive or component. Its D7 gives ST-105 (C-12) the meaning of a run's code version, for INV-025. |
