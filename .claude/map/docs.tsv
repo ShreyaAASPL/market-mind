@@ -233,13 +233,13 @@ E-96	eng-rule	09§11	An ADR has Status, Context, Options considered, Decision an
 E-97	eng-rule	09§11	Relative links resolve, and the README lists every doc and ADR…	-
 E-98	eng-rule	09§11	The object maps under .claude/map/ are generated from the tree.…	cites:ADR-0016
 E-100	eng-rule	09§12.2	Commit subjects are imperative and start with a prefix: docs…	-
-E-101	eng-rule	09§12.2	A branch is one of three kinds, feature/, bugfix/ or release/…	-
+E-101	eng-rule	09§12.2	A work branch is one of three kinds, feature/, bugfix/ or…	-
 E-102	eng-rule	09§12.2	Pushed history is never rewritten. No branch on the remote is…	-
 E-103	eng-rule	09§12.2	Never commit .env, a secret, licensed data, or a model artefact…	cites:ADR-0010,RB-6
 E-104	eng-rule	09§12.2	A session commits, pushes, opens a pull request or an issue…	-
 E-105	eng-rule	09§12.2	main is the production branch. What is on main is what is…	-
 E-106	eng-rule	09§12.2	main is protected. Nobody commits or pushes to it directly: not…	-
-E-107	eng-rule	09§12.2	A branch pushed to the remote has a pull request, opened in the…	-
+E-107	eng-rule	09§12.2	A work branch pushed to the remote has a pull request, opened…	-
 E-108	eng-rule	09§12.2	Every pull request links an issue. A story's issue names the…	cites:ADR-0010,E-82
 E-109	eng-rule	09§12.2	A pull request is merged with a merge commit. No squash, no…	-
 E-110	eng-rule	09§13.3	Trust boundaries are defined in §13.1 and nowhere else. A…	-

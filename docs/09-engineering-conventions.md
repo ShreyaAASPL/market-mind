@@ -1,6 +1,6 @@
 # 09 · Engineering conventions
 
-Status: Accepted under [ADR-0010](adr/0010-delivery-loop-and-storyboard.md) (D11). The ground rules of §1.1 are decided by the owner (D12). · Last updated: 2026-12-09 · Depends on: [01](01-epistemics.md)–[08](08-delivery-loop.md)
+Status: Accepted under [ADR-0010](adr/0010-delivery-loop-and-storyboard.md) (D11). The ground rules of §1.1 are decided by the owner (D12). · Last updated: 2026-12-10 · Depends on: [01](01-epistemics.md)–[08](08-delivery-loop.md)
 
 The rules for writing code, tests and docs in this repository. Each rule names what it protects and what checks it.
 
@@ -46,8 +46,8 @@ The tables show which rules carry each one. The last column says what a session 
 |---|---|---|---|
 | 1 | The main branch is the production branch | E-105 | – |
 | 2 | The main branch is protected. No direct commits to main. | E-106 | The host settings that enforce it (Q-17) |
-| 3 | Branching and commit rules for developers and contributors | E-100 to E-102; §12.1 | The names, bases and targets in §12.1 (Q-16) |
-| 4 | When a new branch is created on the remote, raising a pull request is compulsory | E-107 | "In the same sitting; a draft will do" |
+| 3 | Branching and commit rules for developers and contributors | E-100 to E-102; §12.1 | The bases of release and bug branches in §12.1 (Q-16). `dev` as the target of pull requests is the owner's (prompt #52). |
+| 4 | When a new branch is created on the remote, raising a pull request is compulsory | E-107 | "In the same sitting; a draft will do". `main` and `dev` take pull requests and have none of their own (Q-16). |
 | 5 | Always log and maintain merge history | E-102, E-109 | Read as: merge commits only, and pushed history is never rewritten |
 | 6 | Always have feature, release and bug branches | E-101; §12.1 | The prefixes `feature/`, `bugfix/` and `release/`; one release branch per sprint (Q-16) |
 | 7 | Link pull requests to issues | E-108 | The issue carries the link. The storyboard stays the record. |
@@ -188,49 +188,51 @@ The docs check is `.claude/skills/dl-validate/scripts/check_docs.py`. It verifie
 
 ## 12. Git
 
-The owner set the git ground rules on 2026-12-07 (§1.1). §12.1 is the branch model. §12.2 is the rules. [CONTRIBUTING.md](../CONTRIBUTING.md) tells contributors the same thing.
+The owner set the git ground rules on 2026-12-07 (§1.1). On 2026-12-10 the owner added a long-lived `dev` branch, distinct from `main`, where pull requests are merged and CI runs (prompt #52). §12.1 is the branch model. §12.2 is the rules. [CONTRIBUTING.md](../CONTRIBUTING.md) tells contributors the same thing.
 
 ### 12.1 Branches
 
 ```mermaid
 flowchart LR
     M[main<br/>production, protected]
-    R[release/SP-nn<br/>one sprint]
+    D[dev<br/>integration]
     F[feature/ID-name<br/>bugfix/ID-name]
-    N[feature/ID-name<br/>bugfix/ID-name<br/>outside a sprint]
-    M -->|cut| R
-    R -->|cut| F
-    F -->|pull request| R
+    R[release/SP-nn<br/>one sprint]
+    M -->|cut once| D
+    D -->|cut| F
+    F -->|pull request| D
+    D -->|cut| R
     R -->|pull request| M
-    M -->|cut| N
-    N -->|pull request| M
+    M -->|pull request, after a release| D
 ```
 
 | Kind | Name | Cut from | Pull request into | Holds |
 |---|---|---|---|---|
 | Production | `main` | – | – | What is released. Protected. |
-| Release | `release/<sprint ID>`, such as `release/SP-01` | `main` | `main` | The finished stories of one sprint, on their way to production together |
-| Feature | `feature/<ID>-<short-name>`, such as `feature/ST-104-as-of-reads` | The sprint's release branch. `main` for work outside a sprint. | The branch it was cut from | New work: one story, or one change to docs or the harness |
-| Bug | `bugfix/<ID>-<short-name>` | The branch that has the defect | The branch it was cut from | One fix |
+| Integration | `dev` | `main`, once, on 2026-12-10 | – | Every merged feature and fix that is not yet released. CI is to run on it; the workflow does not target it yet. |
+| Release | `release/<sprint ID>`, such as `release/SP-01` | `dev` | `main` | The finished stories of one sprint, on their way to production together |
+| Feature | `feature/<ID>-<short-name>`, such as `feature/ST-104-as-of-reads` | `dev` | `dev` | New work: one story, or one change to docs or the harness |
+| Bug | `bugfix/<ID>-<short-name>` | `dev`. An open release branch, if the defect is only there. | The branch it was cut from | One fix |
 
 - `<ID>` is the story ID. Work with no story uses its issue number: `bugfix/12-broken-link`.
-- A release branch is cut when the first story of its sprint starts.
-- After a fix is merged into `main`, `main` is merged into each open release branch, so the release carries the fix.
+- `main` and `dev` are the two long-lived branches. Neither is deleted, and nobody commits on either directly. Each changes only when a pull request is merged.
+- A release branch is cut from `dev` at the merge of its sprint's last story. Work merged into `dev` after that waits for the next release.
+- After a release is merged into `main`, `main` is merged into `dev` by a pull request, so `dev` carries the release and any fix made on the release branch.
 - A contributor without write access uses the same names on a fork and opens the pull request from there.
-- The three kinds and the protected `main` are the owner's rules. The names, bases and targets in this table are a session's proposal (Q-16).
+- The three kinds and the protected `main` are the owner's rules (2026-12-07). So is `dev` as the branch where pull requests are merged and CI runs (2026-12-10, prompt #52). The base of a release or bug branch, the merge back after a release, and the reading that "pull requests" means those of feature and bug branches are a session's proposal (Q-16).
 
 ### 12.2 Rules
 
 | ID | Rule | From | Checked by |
 |---|---|---|---|
 | E-100 | Commit subjects are imperative and start with a prefix: `docs`, `feat`, `fix`, `test`, `chore` or `adr`. One commit has one purpose. A code commit names its story. A merge commit keeps the subject the host writes. | Owner, git 3; CONTRIBUTING.md | Review |
-| E-101 | A branch is one of three kinds, `feature/`, `bugfix/` or `release/`, named as in §12.1. One story is one feature or bugfix branch and one pull request. A doc change is one commit per document. | Owner, git 3 and 6; doc 08 §2 | Review |
+| E-101 | A work branch is one of three kinds, `feature/`, `bugfix/` or `release/`, named as in §12.1. The only other branches are the long-lived `main` and `dev`. One story is one feature or bugfix branch and one pull request into `dev`. A doc change is one commit per document. | Owner, git 3 and 6; prompt #52; doc 08 §2 | Review |
 | E-102 | Pushed history is never rewritten. No branch on the remote is force-pushed. Hooks are never skipped. | Owner, git 5 | Host branch protection; review |
 | E-103 | Never commit `.env`, a secret, licensed data, or a model artefact trained on it. The storyboard CSV files are the record and are committed. The workbook `storyboard.xlsx` is committed as a stale-able snapshot only, by the owner's choice (prompt #32); no other workbook is. | RB-6; ADR-0010 | Ignore rules; secret and data scan |
 | E-104 | A session commits, pushes, opens a pull request or an issue, and merges only when the owner asks. | Doc 08 §1 | – |
 | E-105 | `main` is the production branch. What is on `main` is what is released, so a merge into `main` is a release. | Owner, git 1 | Review |
 | E-106 | `main` is protected. Nobody commits or pushes to it directly: not the owner, not a maintainer, not a session. It changes only when a pull request is merged, with its checks passed and the review its tier needs done (doc 08 §5). | Owner, git 2 | Host branch protection |
-| E-107 | A branch pushed to the remote has a pull request, opened in the same sitting. A draft will do. A remote branch with no pull request is given one or removed. | Owner, git 4 | Review |
+| E-107 | A work branch pushed to the remote has a pull request, opened in the same sitting. A draft will do. A remote branch with no pull request is given one or removed. `main` and `dev` take pull requests and have none of their own. | Owner, git 4; prompt #52 | Review |
 | E-108 | Every pull request links an issue. A story's issue names the story ID. The issue carries the link; the storyboard stays the record of the story (E-82). | Owner, git 7; ADR-0010 | The pull request template; review |
 | E-109 | A pull request is merged with a merge commit. No squash, no rebase and no fast-forward. `git log --merges` on `main` is then the history of what was released, and each merge names its pull request. | Owner, git 5 | Host merge settings |
 
