@@ -123,6 +123,7 @@ flowchart LR
 | [0017](docs/adr/0017-api-surface-first.md) | The API surface comes first, on mock data; adds `src/` to the layout of ADR-0012 | Proposed |
 | [0018](docs/adr/0018-fastapi-for-the-api-surface.md) | FastAPI, Pydantic and uvicorn for the API surface; Swagger documentation and an actuator | Proposed |
 | [0019](docs/adr/0019-ci-categories-and-supply-chain.md) | CI checks in seven categories: static, unit, integration, data, supply chain, secrets, docs; `uv audit` | Proposed |
+| [0020](docs/adr/0020-backend-hardening-and-coverage.md) | Harden the API surface (TB-6, logs, limits, store interfaces, contract lock); a coverage floor with pytest-cov | Proposed |
 
 ## How we work
 
