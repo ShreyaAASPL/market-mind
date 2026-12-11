@@ -477,3 +477,69 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-11 · #108
 
 > stop the test  [with a pasted CI finding: stale source map from an uncommitted .env.example; declare SEC_CONTACT; retarget the PR to dev]
+
+### 2026-12-10 · #52
+
+> Create a dev branch that is different from main. Our main branch is the production branch, while the dev branch is where all the PRs are merged and runs a CI, dont create the CI yet, we will do that in the next prompt.
+
+### 2026-12-10 · #53
+
+> yes make the harness changes and open the PR and merge then - 2. Create CI - continuous integration
+> 	a) unit b) integration c)data validation (schema & migrations) d) supply chain validation e)type, lint, format 
+> 	create a test server or test service on cloud for other forms of testing like smoke, api and UAT show the outline only first before filling hard values for learning
+
+### 2026-12-10 · #54
+
+> pull the latest commit from main and sync to my branch
+
+### 2026-12-10 · #55
+
+> okay what are the open PRs?
+
+### 2026-12-10 · #56
+
+> check the recent open PR
+
+### 2026-12-10 · #57
+
+> add the necessary review comments
+
+### 2026-12-10 · #58
+
+> check the PR again
+
+### 2026-12-11 · #59
+
+> check the PR run fail for pr raised regarding MCP and add the necessary comment
+
+### 2026-12-11 · #60
+
+> are there any issues which were resolved across the recent MR closings which we can tag and close?
+
+### 2026-12-11 · #61
+
+> yep sure
+
+### 2026-12-11 · #62
+
+> fetch the latest from main and update my branch here
+
+### 2026-12-11 · #63
+
+> I mean based on the scope of a AI Stock Recommendation System; just the direction of development here; is it on track or getting slobbed
+
+### 2026-12-11 · #64
+
+> make the backend robust, and industry grade; prepare a plan, a dev-spec and once I approve, develop it
+
+### 2026-12-11 · #65
+
+> confirmed, go ahead
+
+### 2026-12-11 · #66
+
+> commit and push, and open the PR, to dev with functional changes and behavioral changes as part of the PR description
+
+### 2026-12-11 · #109
+
+> merge the new commits

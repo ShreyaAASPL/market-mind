@@ -10,7 +10,7 @@ author (E-73), so the surface reads them from the records.
 from typing import Literal, get_args
 
 API_NAME = "market-mind-api"
-SURFACE_VERSION = "0.2.0"
+SURFACE_VERSION = "0.3.0"
 
 # RB-5: every surface says that AI is used and how, and what is not claimed.
 NOTICE = (
@@ -51,6 +51,8 @@ ErrorCode = Literal[
     "actor_required",
     "actor_not_permitted",
     "caller_not_local",
+    "host_not_allowed",
+    "origin_not_allowed",
     "not_found",
     "method_not_allowed",
     "not_decidable",
