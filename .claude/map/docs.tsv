@@ -8,7 +8,7 @@ id	kind	home	label	links
 07	doc	docs/07-traceability.md	Traceability	cites:01,02,05,06,08,09,ADR-0006,ADR-0008,ADR-0010,ADR-0014,ADR-0016,ADR-0017,ADR-0018,ADR-0019,ADR-0020 defines:X=15
 08	doc	docs/08-delivery-loop.md	Delivery loop: how work flows	cites:01,02,04,05,06,07,09,ADR-0007,ADR-0010,ADR-0015
 09	doc	docs/09-engineering-conventions.md	Engineering conventions	cites:01,02,04,05,06,07,08,10,ADR-0002,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0007,ADR-0009,ADR-0010,ADR-0011,ADR-0013,ADR-0016,ADR-0017,ADR-0018,ADR-0019 defines:E=97,TB=7
-10	doc	docs/10-api-surface.md	API surface	cites:01,02,05,06,09,ADR-0012,ADR-0017,ADR-0018,open-questions
+10	doc	docs/10-api-surface.md	API surface	cites:01,02,05,06,09,ADR-0012,ADR-0017,ADR-0018,ADR-0020,open-questions
 ADR-0001	adr	docs/adr/0001-review-outcomes-01-02.md	Review outcomes for 01 and 02	cites:01,03,04,05,open-questions
 ADR-0002	adr	docs/adr/0002-language-python.md	Language: Python	cites:05,09
 ADR-0003	adr	docs/adr/0003-storage-postgresql.md	Storage: PostgreSQL plus content-addressed files	cites:05,ADR-0008
