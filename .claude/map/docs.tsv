@@ -5,9 +5,9 @@ id	kind	home	label	links
 04	doc	docs/04-scope.md	Scope	cites:01,02,03,10,ADR-0008,ADR-0017 defines:RB=6,S=12
 05	doc	docs/05-architecture.md	Architecture	cites:01,04,08,10,ADR-0006,ADR-0008,ADR-0017,ADR-0018 defines:C=18,G=4,L=6,P=12
 06	doc	docs/06-project-plan.md	Project plan	cites:01,02,05,07,08,09,10,ADR-0002,ADR-0006,ADR-0007,ADR-0008,ADR-0009,ADR-0010,ADR-0011,ADR-0017,ADR-0018 defines:BL=67,R=16
-07	doc	docs/07-traceability.md	Traceability	cites:01,02,05,06,08,09,ADR-0006,ADR-0008,ADR-0010,ADR-0014,ADR-0016,ADR-0017,ADR-0018 defines:X=15
+07	doc	docs/07-traceability.md	Traceability	cites:01,02,05,06,08,09,ADR-0006,ADR-0008,ADR-0010,ADR-0014,ADR-0016,ADR-0017,ADR-0018,ADR-0019 defines:X=15
 08	doc	docs/08-delivery-loop.md	Delivery loop: how work flows	cites:01,02,04,05,06,07,09,ADR-0007,ADR-0010,ADR-0015
-09	doc	docs/09-engineering-conventions.md	Engineering conventions	cites:01,02,04,05,06,07,08,10,ADR-0002,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0007,ADR-0009,ADR-0010,ADR-0011,ADR-0016,ADR-0017,ADR-0018 defines:E=97,TB=7
+09	doc	docs/09-engineering-conventions.md	Engineering conventions	cites:01,02,04,05,06,07,08,10,ADR-0002,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0007,ADR-0009,ADR-0010,ADR-0011,ADR-0013,ADR-0016,ADR-0017,ADR-0018,ADR-0019 defines:E=97,TB=7
 10	doc	docs/10-api-surface.md	API surface	cites:01,02,05,06,09,ADR-0012,ADR-0017,ADR-0018,open-questions
 ADR-0001	adr	docs/adr/0001-review-outcomes-01-02.md	Review outcomes for 01 and 02	cites:01,03,04,05,open-questions
 ADR-0002	adr	docs/adr/0002-language-python.md	Language: Python	cites:05,09
@@ -27,7 +27,8 @@ ADR-0015	adr	docs/adr/0015-storyboard-csv-is-the-record.md	The storyboard CSV fi
 ADR-0016	adr	docs/adr/0016-generated-object-maps.md	Generated object maps: three graphs a session reads first	cites:01,05,07,09,ADR-0010,ADR-0014,ADR-0015
 ADR-0017	adr	docs/adr/0017-api-surface-first.md	The API surface comes first, on mock data	cites:01,02,04,05,06,07,09,10,ADR-0012,ADR-0018
 ADR-0018	adr	docs/adr/0018-fastapi-for-the-api-surface.md	FastAPI, Pydantic and uvicorn for the API surface	cites:10,ADR-0013,ADR-0017
-open-questions	doc	docs/open-questions.md	Open questions and self-review	cites:01,02,03,04,05,06,07,08,09,ADR-0001,ADR-0002,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0007,ADR-0008,ADR-0009,ADR-0010,ADR-0011,ADR-0012,ADR-0013,ADR-0014,ADR-0015,ADR-0016,ADR-0017,ADR-0018,research-qualitative-sources defines:C=24,Q=38,T=16,U=27
+ADR-0019	adr	docs/adr/0019-ci-categories-and-supply-chain.md	CI categories: unit, integration, data, supply chain and static…	cites:ADR-0012,ADR-0013
+open-questions	doc	docs/open-questions.md	Open questions and self-review	cites:01,02,03,04,05,06,07,08,09,ADR-0001,ADR-0002,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0007,ADR-0008,ADR-0009,ADR-0010,ADR-0011,ADR-0012,ADR-0013,ADR-0014,ADR-0015,ADR-0016,ADR-0017,ADR-0018,ADR-0019,research-qualitative-sources defines:C=24,Q=39,T=16,U=27
 research-qualitative-sources	doc	docs/research-qualitative-sources.md	Research note: qualitative sources, timestamps, event…	cites:01,02,05,08,ADR-0005,ADR-0006,ADR-0008,ADR-0012,open-questions
 A-001	assumption	01§4	Benchmark-relative return over a fixed horizon is a useful…	-
 A-002	assumption	01§4	Point-in-time history with dead names is obtainable for both…	cites:ADR-0006,F-035
@@ -154,7 +155,7 @@ E-01	eng-rule	09§2	One repository, three installable packages: generation…	ci
 E-02	eng-rule	09§2	Evaluation never imports generation. Generation imports nothing…	cites:BL-101,INV-024
 E-03	eng-rule	09§2	The two sides meet only in the database, under separate roles.…	cites:INV-024
 E-04	eng-rule	09§2	A pipeline is one command. It takes as_of, is safe to rerun…	cites:ADR-0004
-E-05	eng-rule	09§2	Schema changes are numbered migration files. Prompts and output…	cites:INV-025
+E-05	eng-rule	09§2	Schema changes are numbered migration files. Prompts and output…	cites:ADR-0019,INV-025
 E-06	eng-rule	09§2	No code path writes an approval, a stage change, a disposition…	cites:BL-105,BL-115,BL-202,BL-310,INV-027
 E-07	eng-rule	09§2	Convention over configuration. There is one layout, one naming…	cites:E-73
 E-08	eng-rule	09§2	Code crosses a boundary only through a declared interface…	cites:BL-101,INV-024
@@ -175,9 +176,9 @@ E-22	eng-rule	09§4	knowable_at is the real retrieval or publication time, never
 E-23	eng-rule	09§4	A recorded amount of money or a recorded return is an exact…	cites:ADR-0002,BL-203
 E-24	eng-rule	09§4	All randomness is seeded, and the seed is logged with the run.	cites:BL-209,INV-025
 E-25	eng-rule	09§4	A horizon is a value from the registered set, never a free…	cites:BL-201,BL-306,INV-013
-E-30	eng-rule	09§5	Record tables are insert-only. No update, delete or truncate on…	cites:BL-102,BL-201,INV-010,INV-021
+E-30	eng-rule	09§5	Record tables are insert-only. No update, delete or truncate on…	cites:ADR-0019,BL-102,BL-201,INV-010,INV-021
 E-31	eng-rule	09§5	Append-only is enforced by database permissions per role, not…	cites:ADR-0003
-E-32	eng-rule	09§5	A migration adds. It never rewrites or drops recorded data.	cites:INV-021
+E-32	eng-rule	09§5	A migration adds. It never rewrites or drops recorded data. A…	cites:ADR-0019,INV-021
 E-33	eng-rule	09§5	Every read of observations, universes, features or labels…	cites:BL-104,INV-010
 E-34	eng-rule	09§5	Instruments are joined on internal IDs, never on tickers.	cites:BL-103,INV-011,PRIM-004
 E-35	eng-rule	09§5	A universe is built as of a date and includes names that later…	cites:BL-110,INV-011
@@ -206,7 +207,7 @@ E-58	eng-rule	09§7	A walk-forward or backtest result is never named, stored or�
 E-60	eng-rule	09§8	Acceptance tests are written from the story's Given / When /…	-
 E-61	eng-rule	09§8	One test per acceptance line. The test fails if the behaviour…	-
 E-62	eng-rule	09§8	The invariant tests (leak, insert-only, import, cutoff…	-
-E-63	eng-rule	09§8	Tests are deterministic: no network, no real clock, no unseeded…	cites:INV-025
+E-63	eng-rule	09§8	Tests are deterministic: no network, no real clock, no unseeded…	cites:ADR-0019,INV-025
 E-64	eng-rule	09§8	Fixtures are synthetic or public. No licensed data enters the…	cites:ADR-0007,RB-6
 E-65	eng-rule	09§8	A bug fix starts with a test that fails because of the bug.	-
 E-66	eng-rule	09§8	A check that did not run is reported as "not run", never as a…	-
@@ -221,7 +222,7 @@ E-74	eng-rule	09§9	A late or missed run is recorded as late or missed. Nothing�
 E-75	eng-rule	09§9	A secret, key or token lives in two places only: .env on a…	-
 E-76	eng-rule	09§9	A secret's value is never displayed: not in a terminal, a log…	-
 E-80	eng-rule	09§10	A new dependency, service or tool starts as a Proposed ADR. No…	cites:ADR-0005,ADR-0006
-E-81	eng-rule	09§10	Versions are pinned in the lock file. An upgrade is its own…	cites:INV-025
+E-81	eng-rule	09§10	Versions are pinned in the lock file. An upgrade is its own…	cites:ADR-0013,ADR-0019,INV-025
 E-82	eng-rule	09§10	A tool that schedules, displays or mirrors is a carrier. It…	-
 E-90	eng-rule	09§11	Docs govern code. A change that conflicts with a doc waits…	-
 E-91	eng-rule	09§11	01 and 02 change only through an accepted ADR. After any doc…	-
@@ -411,6 +412,7 @@ Q-35	owner-decision	open-questions§1	Say what the surface may read: the ledger 
 Q-36	owner-decision	open-questions§1	Confirm that as_of is required on every read at the surface…	cites:E-21
 Q-37	owner-decision	open-questions§1	Say who may read a draft that was not issued: blocked…	-
 Q-38	owner-decision	open-questions§1	Say whether the Swagger UI and ReDoc pages may load their…	cites:ADR-0018
+Q-39	owner-decision	open-questions§1	Accept or amend ADR-0019: CI's checks grouped in seven…	cites:ADR-0013,ADR-0019,E-81
 R-01	risk	06§3	No model clears SC-5 or SC-9	cites:F-002,F-005,SC-5,SC-9
 R-02	risk	06§3	No history source passes admission, especially for India	cites:BL-004,F-034,F-036
 R-03	risk	06§3	A licence bars training, derived data or transfer	cites:BL-003,F-035,RB-6

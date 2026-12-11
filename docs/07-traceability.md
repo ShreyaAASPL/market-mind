@@ -143,3 +143,4 @@ Docs 08 and 09 add no invariant, primitive or component. They trace as follows.
 | ADR-0016, the object maps | They add no invariant, primitive or component. The docs map reads its `trace` links from §1 to §5 of this doc; nothing writes this doc from a map. Kept fresh by the docs check (E-98). Accepted under Q-29. |
 | Doc 10, the API surface | ADR-0017, Proposed. The contract of C-14. It adds no invariant, primitive or component: it applies INV-010, INV-013, INV-021 and INV-027 at the surface. Its backlog items are BL-006 to BL-014 (X-15). |
 | ADR-0018, FastAPI for the surface | Proposed under Q-32. It adds no invariant, primitive or component. Its documentation pages and actuator (doc 10, section 2.2) belong to BL-006 and ST-006. |
+| ADR-0019, CI categories | Proposed under Q-39. It adds no invariant. Its migration tests check E-05, E-30 and E-32 before BL-102 writes a migration; its supply chain checks hold E-81 (INV-025). |

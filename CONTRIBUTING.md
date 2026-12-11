@@ -163,7 +163,19 @@ The tools are those of [ADR-0011](docs/adr/0011-engineering-tools.md); the lock 
 | After adding, moving or renaming a file, regenerate the object maps | `git add` the file, then `python .claude/skills/dl-validate/scripts/object_map.py` |
 | Run every check, as CI does | `uv run python -m pre_commit run --all-files` |
 
-The one command runs lint and the size limits, the format check, strict types, the import contracts, the tests, two secret scans and the docs check. CI runs it unchanged, so a skipped hook is caught there. If a tool will not start, report it. Do not skip the check.
+The one command runs every check, grouped by category ([ADR-0019](docs/adr/0019-ci-categories-and-supply-chain.md)):
+
+| Category | What it checks |
+|---|---|
+| static | Lint and the size limits, the format, strict types, the import contracts |
+| unit | Every test outside the three folders below |
+| integration | `tests/integration/`: the API served by `python -m backend`, called over HTTP on 127.0.0.1 |
+| data | `tests/data_validation/`: each migration keeps its layout and numbering, only adds, and is never changed once merged |
+| supply chain | `uv.lock` matches the project files; no locked package has a known vulnerability (`uv audit`); every CI action is pinned to a commit |
+| secrets | Two gitleaks scans: the staged change, and the history with its messages |
+| docs | The docs check |
+
+`uv audit` asks an online vulnerability database, so the one command needs the network. CI runs the one command unchanged on every pull request into `dev`, `main` and `release/**`, so a skipped hook is caught there. If a tool will not start, report it. Do not skip the check.
 
 ## Branches
 
