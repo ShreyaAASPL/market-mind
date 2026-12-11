@@ -465,3 +465,11 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-11 · #105
 
 > do the wording fix and collect bonus actions
+
+### 2026-12-11 · #106
+
+> [pasted CI failure: ruff over tools/local-data-mcp, options: bring code up to gates, or exclude] / Bring code up to gates
+
+### 2026-12-11 · #107
+
+> push now so CI runs
