@@ -4,7 +4,7 @@ id	kind	home	label	links
 03	doc	docs/03-problem-statement.md	Problem statement	cites:01,02,ADR-0008 defines:NC=10,SC=12
 04	doc	docs/04-scope.md	Scope	cites:01,02,03,10,ADR-0008,ADR-0017 defines:RB=6,S=12
 05	doc	docs/05-architecture.md	Architecture	cites:01,04,08,10,ADR-0006,ADR-0008,ADR-0017,ADR-0018 defines:C=18,G=4,L=6,P=12
-06	doc	docs/06-project-plan.md	Project plan	cites:01,02,05,07,08,09,10,ADR-0002,ADR-0006,ADR-0007,ADR-0008,ADR-0009,ADR-0010,ADR-0011,ADR-0017,ADR-0018 defines:BL=67,R=16
+06	doc	docs/06-project-plan.md	Project plan	cites:01,02,05,07,08,09,10,ADR-0002,ADR-0006,ADR-0007,ADR-0008,ADR-0009,ADR-0010,ADR-0011,ADR-0017,ADR-0018,ADR-0020 defines:BL=68,R=16
 07	doc	docs/07-traceability.md	Traceability	cites:01,02,05,06,08,09,ADR-0006,ADR-0008,ADR-0010,ADR-0014,ADR-0016,ADR-0017,ADR-0018,ADR-0019 defines:X=15
 08	doc	docs/08-delivery-loop.md	Delivery loop: how work flows	cites:01,02,04,05,06,07,09,ADR-0007,ADR-0010,ADR-0015
 09	doc	docs/09-engineering-conventions.md	Engineering conventions	cites:01,02,04,05,06,07,08,10,ADR-0002,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0007,ADR-0009,ADR-0010,ADR-0011,ADR-0013,ADR-0016,ADR-0017,ADR-0018,ADR-0019 defines:E=97,TB=7
@@ -57,6 +57,7 @@ BL-011	backlog-item	06§2	Mock: models	cites:BL-006
 BL-012	backlog-item	06§2	Mock: gates, actors and rules	cites:BL-009,BL-011
 BL-013	backlog-item	06§2	Mock: runs, alerts and the digest	cites:BL-006
 BL-014	backlog-item	06§2	Surface review and the decisions it raises	cites:BL-006,BL-007,BL-008,BL-009,BL-010,BL-011,BL-012,BL-013,Q-31,Q-32,Q-33,Q-34,Q-35,Q-36,Q-37,Q-38
+BL-015	backlog-item	06§2	Harden the API surface	cites:ADR-0020,BL-006
 BL-101	backlog-item	06§2	Repository skeleton and CI	cites:ADR-0011,BL-001
 BL-102	backlog-item	06§2	Observation and Source Document schema	cites:BL-101
 BL-103	backlog-item	06§2	Issuer and Instrument ID map	cites:BL-102
