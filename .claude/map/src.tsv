@@ -11,7 +11,7 @@ path	kind	label	defs	links
 .github/workflows/checks.yml	ci	The checks of ST-101 (BL-101). They run the same command as a developer:	-	cites:BL-101,E-68,E-81,ST-101
 .gitignore	config	-	-	cites:ADR-0015
 .importlinter	config	The import contracts of INV-024 (doc 09 E-01, E-02, E-03).	evaluation-not-generation,generation-not-evaluation,returns-stands-alone	cites:E-01,E-02,E-03,INV-024
-.pre-commit-config.yaml	config	The hooks of ADR-0011 D6. One command runs them all, here and in CI:	ruff-check,ruff-format,mypy,import-linter,pytest,gitleaks-staged,gitleaks-history,docs-check	cites:ADR-0011,INV-024
+.pre-commit-config.yaml	config	The hooks of ADR-0011 D6. One command runs them all, here and in CI:	ruff-check,ruff-format,mypy,import-linter,pytest,pytest-integration,pytest-data,lock-check,dependency-audit,pytest-supply-chain,gitleaks-staged,gitleaks-history,docs-check	cites:ADR-0011,ADR-0019,E-103,INV-024
 packages/evaluation/pyproject.toml	package	The evaluation package: the harness that scores every draft.	mm-evaluation	needs:packages/returns/pyproject.toml
 packages/evaluation/src/mm_evaluation/__init__.py	module	The evaluation package: the harness that scores every draft.	-	forbids:packages/generation/src/mm_generation/__init__.py cites:E-02,INV-024,ST-101
 packages/evaluation/src/mm_evaluation/py.typed	config	-	-	-
