@@ -473,3 +473,7 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-11 · #107
 
 > push now so CI runs
+
+### 2026-12-11 · #108
+
+> stop the test  [with a pasted CI finding: stale source map from an uncommitted .env.example; declare SEC_CONTACT; retarget the PR to dev]
