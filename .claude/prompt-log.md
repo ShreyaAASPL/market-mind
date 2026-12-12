@@ -559,3 +559,11 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-11 · #113
 
 > give 3 types of mental models for the recommender system - one what exists the tiered multi agentic workflow, second a RAG based model and 3 a graph based system and which is better redo the recommender again. Then make the local current and updated with dev and then push and merge to dev on remote
+
+### 2026-12-12 · #114
+
+> show the merits and demerits of the following line of thought: we create a chief of staff that uses a crew of agents to search and triage data from sources inside the tool registery or mcp and externally too with a web search and build a point in time knowledge graph in a self learning loop
+
+### 2026-12-12 · #115
+
+> yes add it to recommender.md, then push and merge to dev
