@@ -551,3 +551,11 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-11 · #111
 
 > installl gh and raise it yourself
+
+### 2026-12-11 · #112
+
+> We are starting to reason about the recommender system - to begin with check the MCP collectors, data sources and historical data that we are gathering ensure we are in sync with dev branch and suggest a appropriate system of structured inputs and structured outputs using a crew of LLMs, at the same time research best models from huggingface and openrouter that an do our job for us produce the results for review in recommender.md for now in root
+
+### 2026-12-11 · #113
+
+> give 3 types of mental models for the recommender system - one what exists the tiered multi agentic workflow, second a RAG based model and 3 a graph based system and which is better redo the recommender again. Then make the local current and updated with dev and then push and merge to dev on remote
