@@ -1,6 +1,6 @@
 # Recommender: three mental models, and the one we propose
 
-Status: **Proposal for review.** It decides nothing and is not an ADR · Prompts #112 and #113, 2026-12-11 · Cut from `dev` at `04642f4` · Kept in the root for now, at the owner's request · Depends on: [01](docs/01-epistemics.md), [02](docs/02-ontology.md), [05](docs/05-architecture.md), [ADR-0005](docs/adr/0005-model-provider.md), [ADR-0006](docs/adr/0006-data-sources.md), [ADR-0008](docs/adr/0008-ai-central-mlops.md), [ADR-0009](docs/adr/0009-ml-tooling.md), [research note](docs/research-qualitative-sources.md), [local-data MCP](tools/local-data-mcp/DOCUMENTATION.md)
+Status: **Proposal for review.** It decides nothing and is not an ADR · Prompts #112 and #113, 2026-12-11; §3.6 from prompts #114 and #115, 2026-12-12 · Cut from `dev` at `04642f4` · Kept in the root for now, at the owner's request · Depends on: [01](docs/01-epistemics.md), [02](docs/02-ontology.md), [05](docs/05-architecture.md), [ADR-0005](docs/adr/0005-model-provider.md), [ADR-0006](docs/adr/0006-data-sources.md), [ADR-0008](docs/adr/0008-ai-central-mlops.md), [ADR-0009](docs/adr/0009-ml-tooling.md), [research note](docs/research-qualitative-sources.md), [local-data MCP](tools/local-data-mcp/DOCUMENTATION.md)
 
 Labels as in doc 01. **Finding**: sourced, with URL, accessed 2026-12-11. **Assumption**: ours, including every design proposal. **Open question**: the owner's to answer.
 
@@ -13,11 +13,12 @@ Labels as in doc 01. **Finding**: sourced, with URL, accessed 2026-12-11. **Assu
 | 3 | In their common forms, A and B let an LLM pick the stock. That breaks INV-020 and INV-027, and ADR-0008 already rejected it. C's common form, a graph neural network, is allowed, but only as rung 3 of the model ladder. | §3.1 to §3.3 |
 | 4 | Evidence for the common forms is weak. The best-known tiered agent framework was tested for about three months, without costs. Re-tests find returns fall after the model's cutoff and end below buy-and-hold net of costs. RAG over filings answered 81% of FinanceBench questions wrongly or not at all. | §3.1 to §3.3 |
 | 5 | **Verdict: A is the spine. C is the next layer. B is a tool inside two reading steps.** A trained model decides, rules check and a named person approves. Graph features are the next feature family after prices and fundamentals. Point-in-time retrieval serves the thesis watcher and long filings. It never decides. | §3.5 |
-| 6 | Each LLM step has a code-built input packet and a code-checked output. The LLM writes only categories, quotes and choices from a list. Code finds offsets, parses numbers and stamps versions. | §4 |
-| 7 | The data today: NSE prices from 2010, SEC filing records and facts for 60 US companies, recent headlines, and a sector graph of 557 companies. There is **no document text and there are no supply links**. Every source records training permission as `unknown`, so no model may be trained on it yet (RB-6). | §2 |
-| 8 | **The model's cutoff decides the model per role.** Checked work (matching, transcription) takes the most accurate model. Judgements count only after the cutoff: Claude 5.5 leaves about 10 eligible weeks; gpt-oss and Gemma 4 leave about two years. | §5.1 |
-| 9 | Proposed line-up: Claude for the primary steps, GPT-6.x as a second reader, open weights for history, Qwen3 embeddings for retrieval. No time-series foundation model. Nothing is decided; any non-Claude model needs ADR-0005 amended. | §5 |
-| 10 | Twelve decisions for the owner, most already open as Q-items. | §6 |
+| 6 | A fourth line of thought: a chief of staff whose agents search the MCP and the web and build a point-in-time graph in a self-learning loop. As stated, it breaks ADR-0008 and several invariants, and web search gives no point-in-time history. Reshaped, it is A with a collection front end and C's graph. Code schedules, single calls triage and transcribe, every edge needs a quote, the web is collected forward only, and a person approves each new source and each promotion. | §3.6 |
+| 7 | Each LLM step has a code-built input packet and a code-checked output. The LLM writes only categories, quotes and choices from a list. Code finds offsets, parses numbers and stamps versions. | §4 |
+| 8 | The data today: NSE prices from 2010, SEC filing records and facts for 60 US companies, recent headlines, and a sector graph of 557 companies. There is **no document text and there are no supply links**. Every source records training permission as `unknown`, so no model may be trained on it yet (RB-6). | §2 |
+| 9 | **The model's cutoff decides the model per role.** Checked work (matching, transcription) takes the most accurate model. Judgements count only after the cutoff: Claude 5.5 leaves about 10 eligible weeks; gpt-oss and Gemma 4 leave about two years. | §5.1 |
+| 10 | Proposed line-up: Claude for the primary steps, GPT-6.x as a second reader, open weights for history, Qwen3 embeddings for retrieval. No time-series foundation model. Nothing is decided; any non-Claude model needs ADR-0005 amended. | §5 |
+| 11 | Fourteen decisions for the owner, most already open as Q-items. | §6 |
 
 ## 1. A conflict, stated first
 
@@ -85,7 +86,7 @@ Two conflicts inside the MCP's docs: ROADMAP H-6 says "5 saved NSE days", DOCUME
 
 ## 3. Three mental models
 
-A mental model here answers three questions: what reads the evidence, what decides, and where the evidence lives. Each model is shown in its common form, then in the form our invariants allow.
+A mental model here answers three questions: what reads the evidence, what decides, and where the evidence lives. Each model is shown in its common form, then in the form our invariants allow. §3.6 tests a fourth line of thought against the three.
 
 ### 3.1 Model A: the tiered workflow (what exists)
 
@@ -208,6 +209,78 @@ Assumption (proposal). Asked which is better as the recommender, **A in our form
 | 3 | B · RAG | **A retrieval tool** inside L-5 and L-1 on long filings | Scales reading; makes evidence natural. Never the decider. | Once document text is collected |
 
 What would change the verdict: if graph features beat price features forward by the registered margin, C moves up within tier 4 (still not a decider). If the LLM steps add nothing (A-011 refuted), tier 2 shrinks to name matching and the spine stands without judgements.
+
+### 3.6 A fourth line of thought: a chief of staff with a crew of agents
+
+Prompt #114 asked for the merits and demerits of this idea: a chief of staff uses a crew of agents to search and triage data from sources in the tool registry or the MCP, and from the web, and builds a point-in-time knowledge graph in a self-learning loop. Assumption (our judgement against the docs) throughout, except where a source is cited.
+
+**In short.** As stated, it is A's common form, aimed at collection instead of at the pick. It breaks ADR-0008 and several invariants, and web search cannot give point-in-time history. Its strongest part, the point-in-time graph, is model C, and it survives. Reshaped, most of the merit stays. What goes is the agents' autonomy, which is what the rules exist to stop.
+
+The tool registry, `.claude/skills/tool-picker/tools.md`, records decisions about tools. It is not a data source. Our sources are ADR-0006 and the MCP's per-source licence record (§2.3).
+
+**Merits**
+
+| Part | Merit |
+|---|---|
+| A crew searching inside and outside | Fills the gaps of §2.4 faster than one collector per source: no document text, no supply links, Indian announcements blocked |
+| A chief of staff | One coordinator: one schedule, one budget, one log |
+| Triage | A cheap model screens and an expensive model reads only what passes. Cost falls. |
+| Web search | Catches events that no licensed feed carries |
+| A point-in-time knowledge graph | The right structure. "Who is exposed to this event" becomes a query, not an LLM's guess. It is model C (§3.3) and shares work with the ID map (H-4). |
+| A self-learning loop | Errors are found and fixed, extraction improves against gold sets, and coverage gaps show |
+| As a whole | It fits the AI-at-the-centre direction of ADR-0008 |
+
+**Demerits**
+
+| Problem | Why it matters | Rule |
+|---|---|---|
+| A chief of staff and agents with tools is an agent loop | ADR-0008 allows one call with a fixed prompt, a fixed schema and no tools. Doc 02 deletes "agent" and "autonomous" from the glossary. A superseding ADR would be needed. | ADR-0008, ADR-0004 |
+| Choosing what to collect is policy | What is collected shapes the universe and the evidence. A model may propose a source. It may not decide one. | INV-027, G-4 |
+| Web search is not point in time | Pages are edited, deleted and re-dated. Search date filters are often not robust ([Paleka et al., 2025](https://arxiv.org/abs/2506.00723)). A web fact is knowable only from the moment we fetched it. Web search works forward and cannot fill history, so a backtest built on it is contaminated. | INV-010, INV-014 |
+| Edges from a model's memory | An agent that "knows" a supplier link writes an edge with no source span. Before the model's cutoff, that edge leaks the future. | INV-023, INV-014 |
+| Coverage follows outcomes | Agents search where the news is: winners, failures, scandals. The graph grows densest where returns were extreme, and any feature built on it carries that selection. | INV-011 |
+| No replay | Each run takes another path: other queries, other pages, another order. The web changes beneath it. | INV-025 |
+| Trials cannot be counted | Each path is a new trial, and searching again is a re-roll in disguise | INV-012, E-45 |
+| Self-learning is self-modification | A loop that rewrites its own prompts, sources or thresholds is an unregistered stream of trials, and last month's drafts came from a system that no longer exists. If it learns from returns, only labels whose horizon has matured may feed it. | INV-012, INV-014, INV-027 |
+| Prompt injection and data leaks | Agents would hold the three dangerous ingredients together: private data (licensed MCP data, drafts), untrusted content (web pages) and a way out (search queries). One page can steer an agent to put internal data into its next query, or to poison the graph. | TB-1, TB-2, RB-1, RB-6 |
+| Licences | A web page's terms are unread. NSE controls use of its data (F-020). A search API is a vendor and needs an ADR. | ADR-0006 |
+| Spend | An agent loop multiplies calls against a cap set per phase | ADR-0005, BL-005 |
+| It cannot be measured | A gold set tests a step: fixed input, expected output. A path through the web has no fixed input. | – |
+| Weak evidence | The returns of published agent systems fell after the model's cutoff and ended below buy-and-hold net of costs (§3.1) | – |
+
+**Reshaped: the merits, inside the rules**
+
+```mermaid
+flowchart LR
+    W[Code workflow on a schedule,<br/>ADR-0004] --> K[Collectors C-01:<br/>licensed feeds, the MCP,<br/>web search by fixed template]
+    K --> R[(Raw store:<br/>bytes, hash, fetch time)]
+    R --> T[Triage: one call]
+    T --> X[L-1 transcribe, L-3 match:<br/>each edge with a quote]
+    X --> G[(Point-in-time graph:<br/>append only)]
+    G --> F[Code: features as of t]
+    F --> M[Trained model, tier 4]
+    W -.-> V[Advisory call:<br/>coverage gaps]
+    V --> Q[Alert queue C-17]
+    Q --> P{Named person}
+    P -. new source, terms read .-> K
+```
+
+| As stated | Reshaped |
+|---|---|
+| A chief of staff, an LLM that orchestrates | A code workflow on a schedule (ADR-0004), plus one advisory call, like L-6, that lists coverage gaps as alerts in C-17. A named person disposes of each (G-3) and approves any new source after its terms are read (ADR-0006). |
+| A crew of agents | The single-call steps of §4.2: L-1 to L-6, Triage and the Second reader |
+| Agents query the MCP | Code reads internal data with `as_of`. Each call gets a fixed packet, so it can be replayed. |
+| Web search | A collector (C-01, behind TB-1) with fixed, registered query templates built from public identifiers only. It stores raw bytes with a hash, dates each fetch, and collects forward only. A vendor ADR and the terms come first. No internal data enters a query. |
+| A knowledge graph | An edge exists only with a quoted source span: L-1 transcribes, L-3 matches, code checks (E-41). Its `knowable_at` is the latest of the source, the match and the fetch. It is never written from a model's memory, and it is append-only. It feeds features and identity. |
+| A self-learning loop | Three loops are allowed. (1) People label disputes and gold sets, and a changed prompt is a new registered version. (2) Retraining runs on a schedule and a named person promotes (ADR-0008 D6, G-1). (3) Coverage-gap alerts go to a person. Forbidden: any self-editing of prompts, sources or thresholds, and any automatic promotion. |
+
+**What it means for the verdict.** The reshaped form leaves §3.5 as it stands: A's spine, with a collection front end and C's graph. It adds two parts, a web collector and an advisory coverage call. Both are new and wait on the owner (§6, decisions 13 and 14).
+
+| Option | What it keeps | What it costs |
+|---|---|---|
+| 1 · The reshaped form (proposed) | Coordination, triage, wider coverage, the graph and improvement over time, all inside the rules | Autonomy. Every new source and every promotion waits on a person. |
+| 2 · Agents as a research tool, outside the pipeline | Open-ended search for people. A finding becomes a proposed source, a hypothesis to register or an intake item. It never becomes a feature or a graph edge. | A sandbox to run, with no internal or licensed data inside it |
+| 3 · An ADR that supersedes ADR-0008 for bounded agents | The idea as stated | That ADR must first answer replay, trial counting, injection, data leaks and point in time. None has an answer today. |
 
 ## 4. The proposed design: A, with C and B in their roles
 
@@ -582,6 +655,8 @@ A decision with no Q-item is new. It goes to `docs/open-questions.md` if this pr
 | 10 | Name the contact the SEC collector declares. The value lives in `.env`, never in the repository. | New | L-1 on SEC text; US graph edges |
 | 11 | Choose a dated source for sectors and index membership, or accept the survivorship flag on graph features | New; H-5 | Model C |
 | 12 | Set a spend cap for a model trial | BL-005; OQ-014 | §5.6 |
+| 13 | Choose a form for the chief of staff of §3.6: the reshaped form (proposed), agents as a research tool outside the pipeline, or an ADR that supersedes ADR-0008 for bounded agents | New | §3.6 |
+| 14 | Decide whether to collect from web search at all. If yes: a vendor ADR, its terms read, fixed query templates built from public identifiers, and forward collection only. | New; ST-003 | The web collector of §3.6 |
 
 ## 7. What was not done
 
@@ -592,5 +667,6 @@ A decision with no Q-item is new. It goes to `docs/open-questions.md` if this pr
 | Model facts come from research sessions' page reads. Only rows marked (R) were re-read here. Unpublished cutoffs, Hindi quality, the live MTEB ranks and several licence texts were not verified. | §5 |
 | No graph, index or retrieval was built or measured. Model B and C judgements are from the literature and the docs. | A proposal |
 | Not found: an independent re-test of graph-network gains with dated graphs and costs, or a paper on look-ahead in stock-graph construction. The graph look-ahead point rests on our reading of one paper. Cohen and Frazzini say customers had to be named; the current ASC 280 text says not, and the pre-2020 S-K wording was not read. | Gaps in the literature search |
+| §3.6 adds no new research. Its findings are those already cited in §3.1 and §3.2. | Prompt #114 asked for an analysis of an idea, not a search |
 | No doc, ADR, storyboard file or code was changed. The only other change is the prompt log. | The owner asked for a proposal in the root |
 | `recommender.md` has no doc number and is not in the README register. Moving it into `/docs` would need both, a trace in 07 and the new items in open-questions. | Kept in the root for now, at the owner's request |
