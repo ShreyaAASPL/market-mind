@@ -55,7 +55,10 @@ An ADR is the record of a decision. This file is an index of them. If the two di
 |---|---|---|---|---|
 | Storage | PostgreSQL; documents and model artefacts as objects named by content hash | Decided | ADR-0003 (Accepted) | |
 | Pipeline orchestration | One workflow orchestrator with date-partitioned runs | Proposed | ADR-0004 | Candidate open. ADR-0004 gives Dagster, Airflow and Prefect as examples and picks by a short trial against three needs. |
-| LLM calls | Claude, `claude-opus-5-5`, official SDK, behind one internal interface | Proposed | ADR-0005 | No sign-up or spend until accepted |
+| LLM calls | Claude, `claude-opus-5-5`, official SDK, behind one internal interface | Proposed | ADR-0005 | No sign-up or spend until accepted. ADR-0022 D9 would amend D2 to route through OpenRouter. |
+| LLM gateway | OpenRouter, behind the same interface. Each call is pinned to one provider (`only`, no fallbacks, `require_parameters`), with zero data retention and no `plugins`. The line-up is a set of candidates for trials. | Proposed | ADR-0022 D9 to D12; Q-41 | Added 2026-12-12 (prompt #116). The owner opened an account and holds a management key, which cannot call a model (prompt #119). No spend until accepted, terms read and a spend cap set; calls use `LLM_API_KEY` with a credit limit. A carrier, not a record: the model registry (C-12) is the record. |
+| Web search API | Not chosen | Open | ADR-0022 D6; Q-42 | Called by code from fixed templates, never by a model. Terms first (ADR-0006). |
+| Knowledge graph store | PostgreSQL tables, with no graph database | Proposed | ADR-0022 D4; ADR-0003 (Accepted) | No new tool. A graph database would need its own ADR. |
 | Data sources | Licensed point-in-time history plus forward collection | Proposed | ADR-0006 | Vendors open. Licence terms first (ST-003), then the admission test (ST-004). |
 | ML libraries | A standard library for rung 1; one gradient-boosting library for rung 2 | Proposed | ADR-0009 | Names and versions fixed in the lock file when P3 starts |
 | Experiment tracking | Our trial registry (C-04) and model registry (C-12) are the record | Proposed | ADR-0009 | An open-source tracking tool may mirror them. Not named. |

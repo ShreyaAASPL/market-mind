@@ -1,6 +1,6 @@
 # Open questions and self-review
 
-Last updated: 2026-12-11. Covers docs 01 to 10, ADR-0001 to 0021 and the [research note](research-qualitative-sources.md).
+Last updated: 2026-12-12. Covers docs 01 to 10, ADR-0001 to 0022 and the [research note](research-qualitative-sources.md).
 
 ## 1. Decisions the owner needs to make
 
@@ -46,6 +46,8 @@ Last updated: 2026-12-11. Covers docs 01 to 10, ADR-0001 to 0021 and the [resear
 | Q-38 | Say whether the Swagger UI and ReDoc pages may load their scripts and styles from a public CDN, as they do now, or must be served from the project. The CDN learns that a page was opened; the surface sends nothing itself. | Doc 10, sections 2.2 and 7; ADR-0018 | Open |
 | Q-39 | Accept or amend ADR-0019: CI's checks grouped in seven categories inside the one command; tests sorted by folder; `uv audit` against OSV, with uv pinned in CI; the migration checks. Or choose one CI job per category, which supersedes ADR-0013 D3. | ADR-0019; 09 §8, E-81 | Open |
 | Q-40 | Accept or amend ADR-0021: one Semantic Versioning number for the repository, held below `1.0.0`; one bump per release, on the release branch; a tag `vX.Y.Z` on each release's merge into `main`; and the commit SHA as the code version of a run (ST-105). The project files and the surface say `0.3.0` from this change. | ADR-0021 | Open |
+| Q-41 | Accept or amend ADR-0022. It holds the reshaped crew and point-in-time knowledge graph that the owner chose in prompt #116: code orders single-call steps, an edge exists only with a quote or a structured source, the web is collected forward only, and three learning loops are each closed by a person. Every LLM call goes through OpenRouter, pinned to one provider with zero data retention. The graph is held in six insert-only record types and grows through a type registry. The four pillars (sentiment, historical data and outcomes, recent news, financial reporting) carry equal weight, as the owner asked in prompt #117. The model line-up is a set of candidates for trials. Accepting amends ADR-0005 D2. Read OpenRouter's terms first, including what it keeps of a prompt; calls need an API key with a credit limit, not the management key. | ADR-0022; ADR-0005 | Open |
+| Q-42 | Choose a web search API for the web collector of ADR-0022 D6, or none. Read its terms first: storing results, training on them, rate limits, and what a query reveals. | ADR-0022 D6; ADR-0006 | Open |
 
 Other open questions are listed in [01 §5](01-epistemics.md#5-open-questions).
 
