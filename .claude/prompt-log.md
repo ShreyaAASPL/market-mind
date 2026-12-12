@@ -567,3 +567,19 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-12 · #115
 
 > yes add it to recommender.md, then push and merge to dev
+
+### 2026-12-12 · #116
+
+> go with the reshaped form, draft the ADR, rewrite the recommender.md with the crew + knowledge graph architecture with finer details, choice of models from openrouter and push and commit to dev
+
+### 2026-12-12 · #117
+
+> propose the data structures or primitives for our knowledge graph along with the architectural plan for a point in time expandable graph - our idea is we need equal part weightage to sentiment, historical data and outcomes and recent news and financial reportings
+
+### 2026-12-12 · #118
+
+> add this proposal to the recommender.md also
+
+### 2026-12-12 · #119
+
+> I have added a openrouter management key to .env, also add the models we are selecting to the env file and example env as well. We will evaluate the models we want to use after that
