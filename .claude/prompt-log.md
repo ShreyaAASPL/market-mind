@@ -646,3 +646,11 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-12 · #126
 
 > can we use open knowledge format for defining the schemas in the recommender? no code
+
+### 2026-12-13 · #128
+
+> I have added a LLMOps pdf guide to the root please commit and merge to dev on remote so weveryone can download it
+
+### 2026-12-13 · #129
+
+> fuck the hhooks and commit and merge
