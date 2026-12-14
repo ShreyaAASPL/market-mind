@@ -2,6 +2,12 @@
 
 One test per Given / When / Then line of the story, in the story's order (E-61). They were
 written from the story and ADR-0023 by a session that did not write the code (E-60).
+
+ADR-0024 moved the module from `mm_generation.recommender.inference` to
+`recommender.inference`, in the folder `recommender/` at the repository root, and renamed
+the second Backend value from `self_hosted` to `langgraph`. These tests moved with it, from
+the generation package's tests, and were changed for the new names by a session that did
+not write the code (E-60).
 """
 
 import ast
@@ -20,11 +26,10 @@ from typing import Any, get_type_hints
 
 import pytest
 
-from mm_generation.recommender import inference
+from recommender import inference
 
-_PACKAGE = Path(__file__).resolve().parents[2]
-_REPO = Path(__file__).resolve().parents[4]
-_MODULE_SOURCE = _PACKAGE / "src" / "mm_generation" / "recommender" / "inference.py"
+_REPO = Path(__file__).resolve().parents[3]
+_MODULE_SOURCE = _REPO / "recommender" / "inference.py"
 _ENVELOPE_SCHEMA = _REPO / "recommender" / "schemas" / "read" / "call-envelope.v1.schema.json"
 
 # Criterion 3: tools, plugins, functions, message history, sampling, retries, a key, token
@@ -96,7 +101,7 @@ class _ConformingGateway:
     @property
     def backend(self) -> inference.Backend:
         """Return the backend this stand-in serves."""
-        return inference.Backend.SELF_HOSTED
+        return inference.Backend.LANGGRAPH
 
     def call(self, request: inference.CallRequest) -> inference.CallResult:
         """Return a fixed result for the one request, without calling anything."""
@@ -127,9 +132,9 @@ def _imported_top_level_modules(source: str) -> set[str]:
     return names
 
 
-def test_01_backend_has_exactly_openrouter_and_self_hosted() -> None:
-    """When the module is imported, Backend has exactly two values: openrouter and self_hosted."""
-    assert sorted(member.value for member in inference.Backend) == ["openrouter", "self_hosted"]
+def test_01_backend_has_exactly_openrouter_and_langgraph() -> None:
+    """When the module is imported, Backend has exactly two values: openrouter and langgraph."""
+    assert sorted(member.value for member in inference.Backend) == ["langgraph", "openrouter"]
 
 
 @pytest.mark.parametrize(

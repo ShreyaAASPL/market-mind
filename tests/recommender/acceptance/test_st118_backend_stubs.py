@@ -2,11 +2,24 @@
 
 One test per Given / When / Then line of the story, in the story's order (E-61). They were
 written from the story and ADR-0023 by a session that did not write the code (E-60). Every
-value is synthetic. Nothing here calls a model, opens a socket or reads the environment.
+value is synthetic. Nothing here calls a model, opens a socket or reads the environment. Each
+test starts with the four LLM variables removed, by name, so a gateway that went past its
+refusal would stop for want of a key or an address before it sent anything.
 
-The public names come from the story's Notes: `gateway_for` in the package `backends`,
-`OpenRouterGateway` in the sub-package `backends.openrouter`, `SelfHostedGateway` in the
-sub-package `backends.self_hosted`, and `run_one_call` in `backends.self_hosted.langgraph_wrapper`.
+ADR-0024 moved the backends from `mm_generation.recommender.backends` to the package
+`recommender`, the folder `recommender/` at the repository root, with no `backends` level,
+and renamed the second Backend value from `self_hosted` to `langgraph`. These tests moved
+with it, from the generation package's tests, and were changed for the new names by a
+session that did not write the code (E-60).
+
+The public names come from the story's Notes: `gateway_for` in the module
+`recommender.switch`, `OpenRouterGateway` in the sub-package `recommender.openrouter`,
+`LangGraphGateway` in the sub-package `recommender.langgraph`, and `run_one_call` in
+`recommender.langgraph.one_call_graph`.
+
+Criteria 5 and 6 were superseded by ST-119, which builds the backends: a call no longer raises
+NotImplementedError, and criterion 12 of ST-119 replaces criterion 6's import rule. Their tests
+are removed, not skipped. ST-119's acceptance tests cover what replaced them.
 """
 
 import ast
@@ -15,7 +28,6 @@ import importlib.util
 import inspect
 import io
 import pkgutil
-import sys
 import tokenize
 from datetime import date
 from pathlib import Path
@@ -23,27 +35,40 @@ from typing import get_type_hints
 
 import pytest
 
-from mm_generation.recommender import backends, inference
-from mm_generation.recommender.backends import gateway_for
-from mm_generation.recommender.backends.openrouter import OpenRouterGateway
-from mm_generation.recommender.backends.self_hosted import SelfHostedGateway
-from mm_generation.recommender.backends.self_hosted.langgraph_wrapper import run_one_call
+import recommender
+from recommender import inference
+from recommender.langgraph import LangGraphGateway
+from recommender.langgraph.one_call_graph import run_one_call
+from recommender.openrouter import OpenRouterGateway
+from recommender.switch import gateway_for
 
-_PACKAGE = Path(__file__).resolve().parents[2]
-_SOURCE_ROOT = _PACKAGE / "src"
-_RECOMMENDER_DIR = _SOURCE_ROOT / "mm_generation" / "recommender"
-_BACKENDS_DIR = _RECOMMENDER_DIR / "backends"
-_RECOMMENDER = "mm_generation.recommender"
-_BACKENDS = f"{_RECOMMENDER}.backends"
+# The folder that holds the package `recommender`: the repository root (ADR-0024 D1).
+_IMPORT_ROOT = Path(__file__).resolve().parents[3]
+_RECOMMENDER_DIR = _IMPORT_ROOT / "recommender"
+_RECOMMENDER = "recommender"
+
+# Criterion 1: the one folder of the package that is not a backend's sub-package.
+_SCHEMAS = "schemas"
+
+# Criterion 1: a file Python imports or runs, as source or compiled.
+_PYTHON_SUFFIXES = frozenset({".py", ".pyi", ".pyw", ".pyc", ".pyo", ".pyd"})
 
 _BACKEND_VALUES = list(inference.Backend)
 _BACKEND_IDS = [member.value for member in inference.Backend]
 
-# The stub each backend's sub-package offers, by the backend it serves (the story's Notes).
+# The gateway each backend's sub-package offers, by the backend it serves (the story's Notes).
 _GATEWAY_CLASSES: dict[inference.Backend, type] = {
     inference.Backend.OPENROUTER: OpenRouterGateway,
-    inference.Backend.SELF_HOSTED: SelfHostedGateway,
+    inference.Backend.LANGGRAPH: LangGraphGateway,
 }
+
+# The four variables of ST-119's Notes, by name only (E-72, E-76).
+_LLM_VARIABLES = (
+    "LLM_API_KEY",
+    "LLM_BASE_URL",
+    "LLM_SELF_HOSTED_BASE_URL",
+    "LLM_SELF_HOSTED_API_KEY",
+)
 
 # A parameter a caller passes by position: neither keyword-only nor *args or **kwargs.
 _POSITIONAL_KINDS = frozenset(
@@ -53,9 +78,12 @@ _POSITIONAL_KINDS = frozenset(
 # A parameter that is one value: anything but *args or **kwargs.
 _SINGLE_KINDS = _POSITIONAL_KINDS | {inspect.Parameter.KEYWORD_ONLY}
 
-# Criterion 6: standard modules a stub never imports, in any form. `os` reads the
-# environment, where keys live; the other four reach the network (ADR-0023, STRIDE I).
-_REFUSED_STANDARD_MODULES = frozenset({"os", "socket", "ssl", "http", "urllib"})
+
+@pytest.fixture(autouse=True)
+def _no_llm_variables(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Remove the four LLM variables before every test, so no call can be sent."""
+    for name in _LLM_VARIABLES:
+        monkeypatch.delenv(name, raising=False)
 
 
 def _other(backend: inference.Backend) -> inference.Backend:
@@ -92,14 +120,38 @@ def _request(backend: inference.Backend) -> inference.CallRequest:
     )
 
 
+def _is_ignored(path: Path, folder: Path) -> bool:
+    """Return whether the path under the folder is in a cache or a dot-folder, or is one."""
+    parts = path.relative_to(folder).parts
+    return any(part == "__pycache__" or part.startswith(".") for part in parts)
+
+
+def _folders(folder: Path) -> list[str]:
+    """Return the name of every folder directly in the folder, caches and dot-folders left out."""
+    return sorted(
+        entry.name
+        for entry in folder.iterdir()
+        if entry.is_dir() and not _is_ignored(entry, folder)
+    )
+
+
+def _python_files(folder: Path) -> list[str]:
+    """Return every Python file at any depth of the folder, caches and dot-folders left out."""
+    return sorted(
+        path.relative_to(folder).as_posix()
+        for path in folder.rglob("*")
+        if path.is_file() and path.suffix in _PYTHON_SUFFIXES and not _is_ignored(path, folder)
+    )
+
+
 def _sources(folder: Path) -> list[Path]:
     """Return every Python source file under the folder, caches left out, in a stable order."""
     return sorted(path for path in folder.rglob("*.py") if "__pycache__" not in path.parts)
 
 
 def _module_name(path: Path) -> str:
-    """Return the dotted name of a source file under the package's `src` folder."""
-    relative = path.relative_to(_SOURCE_ROOT).with_suffix("")
+    """Return the dotted name of a source file of the package `recommender`."""
+    relative = path.relative_to(_IMPORT_ROOT).with_suffix("")
     parts = relative.parts[:-1] if relative.name == "__init__" else relative.parts
     return ".".join(parts)
 
@@ -114,8 +166,8 @@ def _imported_names(path: Path) -> list[str]:
     """Return the full dotted name of everything the source file imports.
 
     Relative imports are resolved against the file's package. `from X import a` gives
-    `X.a`, so a sub-module imported by name, as in `from .. import self_hosted`, is seen.
-    Imports inside functions and `if TYPE_CHECKING:` blocks are included.
+    `X.a`, so a sub-module imported by name, as in `from recommender import langgraph`, is
+    seen. Imports inside functions and `if TYPE_CHECKING:` blocks are included.
     """
     package = _package_of(path)
     names: list[str] = []
@@ -136,14 +188,6 @@ def _is_within(name: str, package: str) -> bool:
     return name == package or name.startswith(f"{package}.")
 
 
-def _is_allowed_import(name: str) -> bool:
-    """Return whether a stub may import the name: the recommender, or the stdlib less refusals."""
-    if _is_within(name, _RECOMMENDER):
-        return True
-    top = name.split(".")[0]
-    return top in sys.stdlib_module_names and top not in _REFUSED_STANDARD_MODULES
-
-
 def _comments(path: Path) -> list[str]:
     """Return every comment in the source file, as written."""
     source = path.read_text(encoding="utf-8")
@@ -157,40 +201,54 @@ def _comments(path: Path) -> list[str]:
 def _names_for(path: Path) -> set[str]:
     """Return the names that pick out one module of the recommender package in its README.
 
-    A module goes by its path from the README, with or without `.py`, or by its dotted name
-    within the package (the full dotted name contains it). A package goes by its folder or
-    its dotted name. A bare file name is not enough: two backends each have a `gateway`
-    and an `answer`, and it would not say which.
+    A module goes by its path from the README with `.py` (`transport.py`,
+    `openrouter/gateway.py`) or its full dotted name (`recommender.transport`). A module in a
+    sub-package also goes by its path without `.py` or its dotted name within the package
+    (`openrouter/gateway`, `openrouter.gateway`); one beside the README also goes by its bare
+    name in backticks (`` `transport` ``). A sub-package goes by its folder with a slash
+    (`openrouter/`), its `__init__.py` by path, or its full dotted name. A bare file name is
+    not enough: both backends have a `gateway` and an `answer`, and it would not say which.
+    Nor is a bare word such as "transport" or "openrouter", which prose uses without naming
+    a module.
     """
     relative = path.relative_to(_RECOMMENDER_DIR)
     if path.name == "__init__.py":
-        parts = relative.parent.parts
-        return {"/".join(parts), ".".join(parts)}
+        folder = relative.parent
+        dotted = ".".join((_RECOMMENDER, *folder.parts))
+        return {f"{folder.as_posix()}/", relative.as_posix(), dotted}
     stem = relative.with_suffix("")
-    return {relative.as_posix(), stem.as_posix(), ".".join(stem.parts)}
+    names = {relative.as_posix(), ".".join((_RECOMMENDER, *stem.parts))}
+    if len(stem.parts) > 1:
+        names.update({stem.as_posix(), ".".join(stem.parts)})
+    else:
+        names.add(f"`{path.stem}`")
+    return names
 
 
-def test_01_backends_has_one_sub_package_per_backend_and_no_other() -> None:
-    """When backends is imported, it has one sub-package per Backend value and no other.
+def test_01_recommender_has_one_sub_package_per_backend_and_only_schemas_besides() -> None:
+    """When recommender is imported, it has one sub-package per Backend value and no other.
 
-    Reading: every folder in the package other than `__pycache__` counts as a sub-package,
-    so a folder without `__init__.py` (a namespace package such as `langgraph/`) is caught.
+    Its only other folder is `schemas`, which holds no Python.
+
+    Readings: the package's folder is the one the import found. Every folder in it other
+    than `__pycache__` and dot-folders counts, so a folder without `__init__.py` (a
+    namespace package) is caught, and so is a sub-package of any other name. "Holds no
+    Python" is no file at any depth of `schemas/`, caches and dot-folders left out, that
+    Python imports or runs, as source or compiled (`.py`, `.pyi`, `.pyw`, `.pyc`, `.pyo`,
+    `.pyd`).
     """
     expected = sorted(member.value for member in inference.Backend)
-    assert expected == ["openrouter", "self_hosted"]
+    assert expected == ["langgraph", "openrouter"]
 
-    (folder,) = (Path(entry) for entry in backends.__path__)
+    (folder,) = (Path(entry) for entry in recommender.__path__)
     listed = sorted(info.name for info in pkgutil.iter_modules([str(folder)]) if info.ispkg)
-    folders = sorted(
-        entry.name
-        for entry in folder.iterdir()
-        if entry.is_dir() and entry.name != "__pycache__" and not entry.name.startswith(".")
-    )
     assert listed == expected
-    assert folders == expected
+    assert _folders(folder) == sorted([*expected, _SCHEMAS])
     for name in expected:
-        sub_package = importlib.import_module(f"{_BACKENDS}.{name}")
+        sub_package = importlib.import_module(f"{_RECOMMENDER}.{name}")
         assert hasattr(sub_package, "__path__")
+    assert (folder / _SCHEMAS).is_dir()
+    assert _python_files(folder / _SCHEMAS) == []
 
 
 @pytest.mark.parametrize("backend", _BACKEND_VALUES, ids=_BACKEND_IDS)
@@ -200,7 +258,7 @@ def test_02_gateway_for_returns_the_gateway_of_the_backend_the_pin_names(
     """Given a pin on either backend, gateway_for gives a conforming gateway for that backend.
 
     Reading: "the gateway returned ... its backend is the one the Model Version names" holds
-    when its `backend` property is that Backend value and it is that backend's stub class,
+    when its `backend` property is that Backend value and it is that backend's gateway class,
     from that backend's own sub-package (the story's "I want" and Notes).
     """
     gateway = gateway_for(_pin(backend))
@@ -209,7 +267,7 @@ def test_02_gateway_for_returns_the_gateway_of_the_backend_the_pin_names(
     assert gateway.backend is backend
     assert isinstance(gateway, _GATEWAY_CLASSES[backend])
     assert not isinstance(gateway, _GATEWAY_CLASSES[_other(backend)])
-    assert _is_within(type(gateway).__module__, f"{_BACKENDS}.{backend.value}")
+    assert _is_within(type(gateway).__module__, f"{_RECOMMENDER}.{backend.value}")
 
 
 def test_03_gateway_for_takes_one_model_pin_and_nothing_else() -> None:
@@ -228,9 +286,11 @@ def test_03_gateway_for_takes_one_model_pin_and_nothing_else() -> None:
 
 @pytest.mark.parametrize("backend", _BACKEND_VALUES, ids=_BACKEND_IDS)
 def test_04_a_stub_refuses_a_request_for_the_other_backend(backend: inference.Backend) -> None:
-    """Given either stub and a request pinned to the other backend, call raises BackendMismatch.
+    """Given either gateway and a request pinned to the other backend, call raises BackendMismatch.
 
-    The refusal comes before the stub's NotImplementedError, which would fail this test.
+    Reading: the stubs are built now (ST-119), and the refusal still comes first. No LLM
+    variable is set, so a gateway that went past the refusal would raise a GatewayError of
+    another kind, which fails this test.
     """
     gateway = gateway_for(_pin(backend))
     request = _request(_other(backend))
@@ -240,54 +300,22 @@ def test_04_a_stub_refuses_a_request_for_the_other_backend(backend: inference.Ba
 
 
 @pytest.mark.parametrize("backend", _BACKEND_VALUES, ids=_BACKEND_IDS)
-def test_05_a_stub_raises_not_implemented_for_its_own_backend(backend: inference.Backend) -> None:
-    """Given either stub and a request for its own backend, call raises NotImplementedError.
-
-    No output is returned: nothing reaches the caller.
-    """
-    gateway = gateway_for(_pin(backend))
-    returned: list[inference.CallResult] = []
-
-    with pytest.raises(NotImplementedError):
-        returned.append(gateway.call(_request(backend)))
-    assert returned == []
-
-
-def test_06_backends_import_only_the_standard_library_and_the_recommender() -> None:
-    """Every module under backends imports only the stdlib and the recommender: no os or network.
-
-    Reading: "the recommender" is `mm_generation.recommender` and anything inside it,
-    reached by an absolute or a relative import. `os` and the four network modules the
-    story names (`socket`, `ssl`, `http`, `urllib`) are refused in any form: `import os.path`,
-    `from urllib import request` and `import http.client` all fail.
-    """
-    files = _sources(_BACKENDS_DIR)
-    assert files
-
-    outside = sorted(
-        f"{path.relative_to(_BACKENDS_DIR).as_posix()}: {name}"
-        for path in files
-        for name in _imported_names(path)
-        if not _is_allowed_import(name)
-    )
-    assert outside == []
-
-
-@pytest.mark.parametrize("backend", _BACKEND_VALUES, ids=_BACKEND_IDS)
 def test_07_neither_backend_sub_package_imports_from_the_other(
     backend: inference.Backend,
 ) -> None:
-    """Given the openrouter and self_hosted sub-packages, neither imports from the other.
+    """Given the openrouter and langgraph sub-packages, neither imports from the other.
 
     Reading: no module in one sub-package's folder names the other sub-package, or anything
-    in it, in an import statement, absolute or relative.
+    in it, in an import statement, absolute or relative. An absolute `import langgraph` is
+    the LangGraph library, not the sub-package `recommender.langgraph`, so it is not a
+    crossing.
     """
-    other_package = f"{_BACKENDS}.{_other(backend).value}"
-    files = _sources(_BACKENDS_DIR / backend.value)
+    other_package = f"{_RECOMMENDER}.{_other(backend).value}"
+    files = _sources(_RECOMMENDER_DIR / backend.value)
     assert files
 
     crossing = sorted(
-        f"{path.relative_to(_BACKENDS_DIR).as_posix()}: {name}"
+        f"{path.relative_to(_RECOMMENDER_DIR).as_posix()}: {name}"
         for path in files
         for name in _imported_names(path)
         if _is_within(name, other_package)
@@ -296,7 +324,7 @@ def test_07_neither_backend_sub_package_imports_from_the_other(
 
 
 def test_08_run_one_call_takes_one_request_and_one_node_and_nothing_else() -> None:
-    """When its signature is read, langgraph_wrapper.run_one_call takes one request and one node.
+    """When its signature is read, one_call_graph.run_one_call takes one request and one node.
 
     Reading: exactly two parameters, named `request` and `node` in that order, with no
     default, no *args and no **kwargs. The request is a CallRequest. The story does not say
@@ -312,7 +340,7 @@ def test_08_run_one_call_takes_one_request_and_one_node_and_nothing_else() -> No
 @pytest.mark.parametrize("backend", _BACKEND_VALUES, ids=_BACKEND_IDS)
 def test_09_each_backend_gateway_module_carries_a_tb2_comment(backend: inference.Backend) -> None:
     """Given the gateway module of each backend, then it carries a # TB-2 comment."""
-    gateway_module = _BACKENDS_DIR / backend.value / "gateway.py"
+    gateway_module = _RECOMMENDER_DIR / backend.value / "gateway.py"
     assert gateway_module.is_file()
     assert any(comment.startswith("# TB-2") for comment in _comments(gateway_module))
 
@@ -320,11 +348,11 @@ def test_09_each_backend_gateway_module_carries_a_tb2_comment(backend: inference
 def test_10_a_readme_beside_inference_names_every_module_of_the_package() -> None:
     """Given the recommender package, a README.md beside inference.py names every module of it.
 
-    Reading: every source file of the package, at any depth, is named by its path from the
-    README (`backends/openrouter/gateway.py`, with or without `.py`) or its dotted name
-    (`backends.openrouter.gateway`). A sub-package is named by its folder or dotted name.
-    The package's own `__init__.py` is the package the README describes, so it is not
-    listed.
+    Reading: every source file of the package, at any depth, is named in the README by one
+    of the names `_names_for` gives, such as `openrouter/gateway.py` or `transport.py`. A
+    sub-package is named by its folder, its `__init__.py` or its dotted name. The package's
+    own `__init__.py` is the package the README describes, so it is not listed. The
+    `schemas/` folder holds no Python (criterion 1), so it adds no module.
     """
     readme = _RECOMMENDER_DIR / "README.md"
     assert (_RECOMMENDER_DIR / "inference.py").is_file()
