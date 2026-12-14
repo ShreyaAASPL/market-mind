@@ -38,7 +38,7 @@ from collections.abc import AsyncIterator, Callable, Iterator, Mapping
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
-from typing import Any, NoReturn
+from typing import Any, NoReturn, cast
 from unittest.mock import NonCallableMock
 
 import pytest
@@ -234,20 +234,20 @@ def _where_this_runs() -> tuple[object, object] | None:
 
 def _recording_node(
     record: _NodeRecord, failure: BaseException | None
-) -> Callable[[inference.CallRequest], object]:
+) -> Callable[[inference.CallRequest], Exchange]:
     """Return a node that records each run, then gives back an answer or raises the failure.
 
     The answer stands in for an Exchange, the answer as received: it is an Exchange to
     `isinstance`, because the story names no field of Exchange to build a real one with.
     """
 
-    def node(request: inference.CallRequest) -> object:
+    def node(request: inference.CallRequest) -> Exchange:
         """Record the request and where it ran, then give back an answer or raise the failure."""
         record.runs.append(request)
         record.places.append(_where_this_runs())
         if failure is not None:
             raise failure
-        return NonCallableMock(spec=Exchange)
+        return cast("Exchange", NonCallableMock(spec=Exchange))
 
     return node
 
