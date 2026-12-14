@@ -1,6 +1,6 @@
 # 07 · Traceability
 
-Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md), [ADR-0017](adr/0017-api-surface-first.md) [ADR-0018](adr/0018-fastapi-for-the-api-surface.md) and [ADR-0020](adr/0020-backend-hardening-and-coverage.md); traces [ADR-0022](adr/0022-recommender-crew-and-knowledge-graph.md) · Last updated: 2026-12-12 · Depends on: [01](01-epistemics.md)–[06](06-project-plan.md)
+Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md), [ADR-0017](adr/0017-api-surface-first.md) [ADR-0018](adr/0018-fastapi-for-the-api-surface.md) and [ADR-0020](adr/0020-backend-hardening-and-coverage.md); traces [ADR-0022](adr/0022-recommender-crew-and-knowledge-graph.md) and [ADR-0023](adr/0023-one-interface-for-model-calls.md) · Last updated: 2026-12-13 · Depends on: [01](01-epistemics.md)–[06](06-project-plan.md)
 
 Sections 1 to 6 trace the product. Section 7 says how docs 08 to 10, which come after this one, trace back.
 
@@ -29,12 +29,12 @@ Primitives come from the "Bound by" column of doc 02. Components come from the c
 | INV-012 Every trial counts | PRIM-007 | C-04, C-11, C-15 | BL-206, 208, 303 |
 | INV-013 Terms fixed in advance | PRIM-005, 006, 012, 014 | C-06, C-10 | BL-201, 306 |
 | INV-014 No evaluation inside training data | PRIM-009, 013 | C-03, C-11, C-12, C-15 | BL-105, 113, 207, 208 |
-| INV-020 Generative models read; frozen models and code compute | PRIM-008, 009, 016, 018 | C-03, C-05, C-06, C-07, C-08 | BL-112, 306, 307, 308 |
+| INV-020 Generative models read; frozen models and code compute | PRIM-008, 009, 016, 018 | C-03, C-05, C-06, C-07, C-08 | BL-112, 117, 306, 307, 308 |
 | INV-021 Immutable record | PRIM-012 | C-10, C-13 | BL-201, 406 |
 | INV-022 Accountable human | PRIM-012, 015 | C-09, C-10 | BL-201, 310 |
 | INV-023 Every claim traces | PRIM-001, 011, 016 | C-03, C-08, C-10 | BL-112, 308, 410 |
 | INV-024 Independent, complete scoring | PRIM-013 | C-11, C-13, C-16 | BL-204, 208, 210, 309, 402 |
-| INV-025 Replay | PRIM-002, 009, 010 | C-01, C-03, C-12, C-13, C-15 | BL-105, 108, 209, 303 |
+| INV-025 Replay | PRIM-002, 009, 010 | C-01, C-03, C-12, C-13, C-15 | BL-105, 108, 117, 209, 303 |
 | INV-026 Claim only what the ledger supports | PRIM-012, 013 | C-14 | BL-409, 505 |
 | INV-027 A model has no authority | PRIM-009, 015, 019 | C-03, C-09, C-13, C-16, C-17 | BL-105, 115, 309, 310, 407 |
 
@@ -63,7 +63,7 @@ Every primitive has a component.
 |---|---|---|---|---|
 | C-01 Collectors | BL-107, 108, 109 | | C-10 Ledger | BL-201 |
 | C-02 PIT store | BL-102, 103, 104, 110 | | C-11 Harness | BL-203, 204, 205, 207, 208 |
-| C-03 AI ingestion | BL-111, 112, 113, 114 | | C-12 Run log, model registry | BL-105 |
+| C-03 AI ingestion | BL-111, 112, 113, 114, 117 | | C-12 Run log, model registry | BL-105 |
 | C-04 Trial registry | BL-206 | | C-13 Monitor | BL-116, 209, 210, 403, 404, 405, 406 |
 | C-05 Feature and label builder | BL-301, 302 | | C-14 User surface | BL-006, 007, 008, 009, 010, 011, 012, 013, 015, 409, 502, 503, 505 |
 | C-06 Scoring and ranking | BL-306 | | C-15 Training pipeline | BL-303, 304, 305, 407 |
@@ -147,3 +147,4 @@ Docs 08 and 09 add no invariant, primitive or component. They trace as follows.
 | ADR-0020, hardening the surface and a coverage floor | Proposed. It adds no invariant, primitive or component. It hardens C-14's mock under TB-6 and adds a coverage floor to the unit hook of ADR-0019. Its backlog item is BL-015, its story ST-015. |
 | ADR-0021, versioning | Proposed under Q-40. It adds no invariant, primitive or component. Its D7 gives ST-105 (C-12) the meaning of a run's code version, for INV-025. |
 | ADR-0022, the recommender's crew and knowledge graph | Proposed under Q-41, with Q-42 for the web search API. It adds no invariant or primitive: a graph edge, reading or merge is an Observation (PRIM-001), a graph node is the subject of Observations, a graph signal is a Signal (PRIM-008), a lens is a group of Signals and the composite is a Model Version (PRIM-009). Its web collector sits in C-01 behind TB-1, and its gap alerts go to C-17. It adds no LLM step: routing, wording and coverage stay code (prompt #123). On acceptance, doc 05 gains a home for the graph, and ADR-0005 D2 changes. |
+| ADR-0023, one interface for model calls | Proposed under Q-43; its interface is in force by the owner's instruction (prompt #144). It adds no invariant, primitive or component. It is the interface of ADR-0005 D1 inside C-03, at TB-2, and applies INV-020, INV-025 and INV-027 there. The backend is a field of a Model Version (PRIM-009). Its backlog item is BL-117, its story ST-117, in epic EP-11. |

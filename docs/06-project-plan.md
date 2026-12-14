@@ -1,6 +1,6 @@
 # 06 · Project plan
 
-Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md) [ADR-0017](adr/0017-api-surface-first.md) and [ADR-0020](adr/0020-backend-hardening-and-coverage.md) · Last updated: 2026-12-11 · Depends on: [01](01-epistemics.md)–[05](05-architecture.md)
+Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md) [ADR-0017](adr/0017-api-surface-first.md) [ADR-0020](adr/0020-backend-hardening-and-coverage.md) and [ADR-0023](adr/0023-one-interface-for-model-calls.md) · Last updated: 2026-12-13 · Depends on: [01](01-epistemics.md)–[05](05-architecture.md)
 
 No dates are given. There is no team yet (OQ-005) and budgets are set later (OQ-014). Phases are ordered by dependency and end on a test.
 
@@ -76,6 +76,7 @@ Each row is one backlog item. It is mirrored by one story in the storyboard with
 | BL-114 | AI ingestion: name matching | L-3; code checks the candidate against the ID map. | A wrong candidate ID is refused. Accuracy on the gold set is reported. | BL-103, BL-111 |
 | BL-115 | Alert queue | Alerts with named disposition; append-only. | An alert cannot be deleted. A disposition without an Actor is refused. | BL-101 |
 | BL-116 | Data-quality watchers | Flag outliers, gaps and suspected restatements. | A seeded anomaly raises an alert and changes no data. | BL-109, BL-115 |
+| BL-117 | One interface for model calls | The interface every LLM step calls a model through, with two backends named, OpenRouter and self-hosted, and neither built ([ADR-0023](adr/0023-one-interface-for-model-calls.md)). | It names exactly two backends. A request has no field for tools, message history, retries or a key. A result names who served the call. It imports only the standard library. | BL-101 |
 
 ### P2 Harness, validation gate, baselines
 

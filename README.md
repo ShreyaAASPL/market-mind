@@ -126,6 +126,7 @@ flowchart LR
 | [0020](docs/adr/0020-backend-hardening-and-coverage.md) | Harden the API surface (TB-6, logs, limits, store interfaces, contract lock); a coverage floor with pytest-cov | Proposed |
 | [0021](docs/adr/0021-versioning.md) | Semantic Versioning 0.x for releases; the commit SHA as the code version of a run | Proposed |
 | [0022](docs/adr/0022-recommender-crew-and-knowledge-graph.md) | The recommender: a crew of single-call steps around a self-expanding, point-in-time knowledge graph; three lenses of equal weight; LLM calls through OpenRouter, pinned to one provider; amends ADR-0005 D2 | Proposed |
+| [0023](docs/adr/0023-one-interface-for-model-calls.md) | One interface for model calls, with two backends named, OpenRouter and self-hosted; the Model Version is the switch; the interface only | Proposed |
 
 ## How we work
 

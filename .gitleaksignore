@@ -1,0 +1,6 @@
+# Findings gitleaks reports that are not secrets (ADR-0011 D5).
+# One fingerprint per line: commit:file:rule:line. Each entry names its reason.
+# Ignore one finding at a time. Never ignore a rule, a path or a pattern.
+
+# mkdocs.yml line 69 on database_design (PR #72): the nav entry for doc 10, a doc path, not a key. Owner, prompt #130.
+d5e30cc3a890c7a73d8ecddab5baa5680a705106:mkdocs.yml:generic-api-key:69
