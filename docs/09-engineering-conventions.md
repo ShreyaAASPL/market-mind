@@ -1,6 +1,6 @@
 # 09 · Engineering conventions
 
-Status: Accepted under [ADR-0010](adr/0010-delivery-loop-and-storyboard.md) (D11). The ground rules of §1.1 are decided by the owner (D12). · Last updated: 2026-12-10 · Depends on: [01](01-epistemics.md)–[08](08-delivery-loop.md)
+Status: Accepted under [ADR-0010](adr/0010-delivery-loop-and-storyboard.md) (D11). The ground rules of §1.1 are decided by the owner (D12). E-01 names the recommender's place for code ([ADR-0024](adr/0024-the-recommender-at-the-repository-root.md)). · Last updated: 2026-12-13 · Depends on: [01](01-epistemics.md)–[08](08-delivery-loop.md)
 
 The rules for writing code, tests and docs in this repository. Each rule names what it protects and what checks it.
 
@@ -56,7 +56,7 @@ The tables show which rules carry each one. The last column says what a session 
 
 | ID | Rule | From | Checked by |
 |---|---|---|---|
-| E-01 | One repository, three installable packages: generation (including training), evaluation, and the returns library that evaluation owns. The mocked API surface under `src/` is the package `backend`, outside the three: it imports none of them and none imports it (ADR-0017 D3; ADR-0018 D2). | ADR-0002 | Import check (BL-101); the layer test of the mock (BL-006) |
+| E-01 | One repository, three installable packages: generation (including training), evaluation, and the returns library that evaluation owns. The mocked API surface under `src/` is the package `backend`, outside the three: it imports none of them and none imports it (ADR-0017 D3; ADR-0018 D2). The recommender under `recommender/` at the root is the package `recommender`, also outside the three. It is generation code, bound by every import contract that binds generation (ADR-0024 D1, D4). | ADR-0002; ADR-0024 | Import check (BL-101); the layer test of the mock (BL-006) |
 | E-02 | Evaluation never imports generation. Generation imports nothing from evaluation except the returns library. | INV-024 | Import check (BL-101) |
 | E-03 | The two sides meet only in the database, under separate roles. They share no helper module besides the returns library. | INV-024; doc 05 §4 | Import check; review |
 | E-04 | A pipeline is one command. It takes `as_of`, is safe to rerun, and a rerun writes nothing new. | Doc 05 §2.1; ADR-0004 | Rerun test per pipeline |

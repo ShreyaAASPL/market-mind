@@ -1,0 +1,22 @@
+[project]
+name = "mm-recommender"
+version = "0.3.0"
+description = "The recommender at the repository root: how its steps call a model, through OpenRouter or LangGraph (ADR-0023, ADR-0024)."
+requires-python = ">=3.12"
+dependencies = ["langgraph>=1.3.3"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+# This folder is the package `recommender` itself, at the place the owner chose
+# (ADR-0024 D1). So the wheel adds the folder's name in front of each file, and an
+# editable install puts the repository root on the path, so that `import recommender`
+# finds this folder. Only the Python files ship: the schemas and the results stay in
+# the repository.
+[tool.hatch.build.targets.wheel]
+include = ["*.py", "py.typed"]
+dev-mode-dirs = [".."]
+
+[tool.hatch.build.targets.wheel.sources]
+"" = "recommender/"

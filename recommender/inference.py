@@ -7,10 +7,10 @@ does not check the output, retry, re-roll or keep anything between calls. The st
 does those things and writes the call envelope (`call-envelope.v1`; ADR-0022 D3;
 E-40, E-45).
 
-Two backends are named, `openrouter` (ADR-0022 D9) and `self_hosted` (open weights on
-our own hosts). Neither is built here (ADR-0023 D6). Moving a step to the other
-backend takes a new Model Version, which is a new registered trial (ADR-0023 D4;
-INV-012).
+Two backends are named, `openrouter` (ADR-0022 D9) and `langgraph` (our own inference:
+LangGraph round one call to open weights on our own server; ADR-0024). Each is built in
+its own folder beside this file (ADR-0023 D8). Moving a step to the other backend takes
+a new Model Version, which is a new registered trial (ADR-0023 D4; INV-012).
 """
 
 # TB-2: every model call crosses here, so source text and model output are data,
@@ -27,7 +27,7 @@ class Backend(StrEnum):
     """Where a model is served (ADR-0023 D3). A Model Version names exactly one."""
 
     OPENROUTER = "openrouter"
-    SELF_HOSTED = "self_hosted"
+    LANGGRAPH = "langgraph"
 
 
 class Step(StrEnum):

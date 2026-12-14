@@ -1,6 +1,6 @@
 """The repository has one Semantic Versioning number (ADR-0021 D1 and D2).
 
-The five project files carry the same version, it has the form X.Y.Z, and the
+The six project files carry the same version, it has the form X.Y.Z, and the
 surface reports that number and no other.
 """
 
@@ -18,6 +18,7 @@ PROJECT_FILES = (
     "packages/generation/pyproject.toml",
     "packages/evaluation/pyproject.toml",
     "packages/returns/pyproject.toml",
+    "recommender/pyproject.toml",
 )
 # Semantic Versioning 2.0.0, the version core only: no leading zeros, no labels.
 SEMVER = re.compile(r"(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)")

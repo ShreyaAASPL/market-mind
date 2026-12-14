@@ -1,11 +1,11 @@
 id	kind	state	label	attrs	links
-=adr	sum	Proposed=13 Accepted=10	-	-	proposed:ADR-0004,ADR-0005,ADR-0006,ADR-0009,ADR-0014,ADR-0015,ADR-0017,ADR-0018,ADR-0019,ADR-0020,ADR-0021,ADR-0022,ADR-0023
+=adr	sum	Proposed=14 Accepted=10	-	-	proposed:ADR-0004,ADR-0005,ADR-0006,ADR-0009,ADR-0014,ADR-0015,ADR-0017,ADR-0018,ADR-0019,ADR-0020,ADR-0021,ADR-0022,ADR-0023,ADR-0024
 =component	sum	Planned=18	-	-	-
 =epic	sum	Open=12	-	-	-
 =intake	sum	Converted=28 Rejected=3 New=1	-	-	new:IN-010
 =open-question	sum	Open=10 Answered=3 Partly answered=1	-	-	open:OQ-004,OQ-005,OQ-006,OQ-007,OQ-008,OQ-009,OQ-010,OQ-011,OQ-012,OQ-013,OQ-014
-=owner-decision	sum	Open=34 Done=5 Accepted=2 Partly done=2	-	-	open:Q-01,Q-02,Q-03,Q-04,Q-05,Q-06,Q-07,Q-08,Q-09,Q-11,Q-12,Q-15,Q-16,Q-20,Q-21,Q-22,Q-23,Q-24,Q-25,Q-26,Q-27,Q-28,Q-30,Q-31,Q-32,Q-33,Q-34,Q-35,Q-36,Q-37,Q-38,Q-39,Q-40,Q-41,Q-42,Q-43
-=story	sum	Draft=82	-	-	-
+=owner-decision	sum	Open=34 Done=5 Partly done=3 Accepted=2	-	-	open:Q-01,Q-02,Q-03,Q-04,Q-05,Q-06,Q-07,Q-08,Q-09,Q-11,Q-12,Q-15,Q-16,Q-20,Q-21,Q-22,Q-23,Q-24,Q-25,Q-26,Q-27,Q-28,Q-30,Q-31,Q-32,Q-33,Q-34,Q-35,Q-36,Q-37,Q-38,Q-39,Q-40,Q-41,Q-42,Q-43,Q-44
+=story	sum	Draft=83	-	-	-
 stage-1	stage	Enabled	Intake	-	-
 stage-2	stage	Not enabled	Backlog	-	-
 stage-3	stage	Not enabled	Sprint	-	-
@@ -16,7 +16,7 @@ stage-7	stage	Not enabled	Observe	-	-
 SP-01	sprint	Closed	A change can be checked by code before it merges: tests, style…	branch=release/SP-01	has:ST-101
 SP-02	sprint	Proposed	The first records can be stored and checked: the point-in-time…	branch=release/SP-02	has:ST-102,ST-211
 SP-03	sprint	Open	The API surface is hardened: traced requests, a refused foreign…	-	has:ST-015
-SP-04	sprint	Open	One interface for model calls, with two backends named and…	branch=release/SP-04	has:ST-117,ST-118
+SP-04	sprint	Open	One interface for model calls, with two backends named and…	branch=release/SP-04	has:ST-117,ST-118,ST-119
 G-1	gate	Not named	Promote a model	role=Promoter	cites:Q-07
 G-2	gate	Not named	Approve a recommendation	role=Approver	cites:Q-07
 G-3	gate	Not named	Dispose of an alert	role=Disposer	cites:Q-07
@@ -32,7 +32,7 @@ EP-07	epic	Open	Models	phase=P0–P4; order=8; stories=7	-
 EP-08	epic	Open	Recommendations	phase=P0–P3; order=9; stories=5	-
 EP-09	epic	Open	Operations: runs, alerts and monitoring	phase=P0–P4; order=10; stories=9	-
 EP-10	epic	Open	User surfaces and evidence pack	phase=P5; order=11; stories=5	-
-EP-11	epic	Open	Model calls for the recommender's crew	phase=P1; order=12; stories=2	-
+EP-11	epic	Open	Model calls for the recommender's crew	phase=P1; order=12; stories=3	-
 DL-01	story	Draft	Intake in the users' voice	tier=Low; phase=Delivery	epic:EP-00 from:IN-019
 DL-02	story	Draft	Draft stories from user needs	tier=Low; phase=Delivery	epic:EP-00 needs:DL-01 from:IN-019,IN-030
 DL-03	story	Draft	Ready check by rule	tier=Medium; phase=Delivery	epic:EP-00 needs:DL-02 from:IN-030
@@ -78,6 +78,7 @@ ST-115	story	Draft	Alert queue	tier=High; phase=P1	epic:EP-05 needs:ST-101 from:
 ST-116	story	Draft	Data-quality watchers	tier=Medium; phase=P1	epic:EP-09 needs:ST-109,ST-115 from:IN-021,IN-026
 ST-117	story	Draft	One interface for model calls	tier=Medium; phase=P1; size=S	epic:EP-11 needs:ST-101 from:IN-012,IN-027,IN-031
 ST-118	story	Draft	Stub backends behind the model-call interface	tier=Medium; phase=P1; size=S	epic:EP-11 needs:ST-117 from:IN-031
+ST-119	story	Draft	Working backends behind the model-call interface	tier=High; phase=P1; size=M	epic:EP-11 needs:ST-118 from:IN-012,IN-027,IN-031
 ST-201	story	Draft	Recommendation ledger	tier=High; phase=P2	epic:EP-08 needs:ST-102 from:IN-001,IN-016,IN-031
 ST-202	story	Draft	Rule registry	tier=High; phase=P2	epic:EP-05 needs:ST-101 from:IN-001,IN-002,IN-023
 ST-203	story	Draft	Shared returns library	tier=High; phase=P2	epic:EP-06 needs:ST-104,ST-202 from:IN-002,IN-031
@@ -169,7 +170,8 @@ ADR-0019	adr	Proposed	CI categories: unit, integration, data, supply chain and s
 ADR-0020	adr	Proposed	Harden the API surface, and a coverage floor	-	cites:ADR-0018,ADR-0019
 ADR-0021	adr	Proposed	Versioning: Semantic Versioning 0.x for releases, the commit…	-	cites:ADR-0019,ADR-0020,Q-40
 ADR-0022	adr	Proposed	The recommender: a crew of single-call steps around a…	-	cites:ADR-0005,ADR-0008,Q-41
-ADR-0023	adr	Proposed	One interface for model calls, with two backends: OpenRouter…	note=in force	cites:ADR-0005,ADR-0008,ADR-0022,Q-43
+ADR-0023	adr	Proposed	One interface for model calls, with two backends: OpenRouter…	note=in force	cites:ADR-0005,ADR-0008,ADR-0022,ADR-0024,Q-43
+ADR-0024	adr	Proposed	The recommender's code lives in recommender/ at the repository…	note=in force	cites:ADR-0012,ADR-0017,ADR-0023,Q-44
 C-01	component	Planned	Collectors	-	built-by:ST-107,ST-108,ST-109
 C-02	component	Planned	Point-in-time store	-	built-by:ST-102,ST-103,ST-104,ST-110
 C-03	component	Planned	AI ingestion	-	built-by:ST-111,ST-112,ST-113,ST-114,ST-117
@@ -230,7 +232,8 @@ Q-39	owner-decision	Open	Accept or amend ADR-0019: CI's checks grouped in seven�
 Q-40	owner-decision	Open	Accept or amend ADR-0021: one Semantic Versioning number for…	-	-
 Q-41	owner-decision	Open	Accept or amend ADR-0022. It holds the reshaped crew and…	-	-
 Q-42	owner-decision	Open	Choose a web search API for the web collector of ADR-0022 D6…	-	-
-Q-43	owner-decision	Open	Accept or amend ADR-0023: one interface for model calls, two…	-	-
+Q-43	owner-decision	Partly done	Accept or amend ADR-0023: one interface for model calls, two…	-	-
+Q-44	owner-decision	Open	Accept or amend ADR-0024: the recommender's code in…	-	-
 OQ-001	open-question	Answered	Market(s)?	-	-
 OQ-002	open-question	Answered	Primary user?	-	-
 OQ-003	open-question	Answered	Recommendation horizon?	-	-

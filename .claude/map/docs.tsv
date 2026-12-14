@@ -4,10 +4,10 @@ id	kind	home	label	links
 03	doc	docs/03-problem-statement.md	Problem statement	cites:01,02,ADR-0008 defines:NC=10,SC=12
 04	doc	docs/04-scope.md	Scope	cites:01,02,03,10,ADR-0008,ADR-0017 defines:RB=6,S=12
 05	doc	docs/05-architecture.md	Architecture	cites:01,04,08,10,ADR-0006,ADR-0008,ADR-0017,ADR-0018 defines:C=18,G=4,L=6,P=12
-06	doc	docs/06-project-plan.md	Project plan	cites:01,02,05,07,08,09,10,ADR-0002,ADR-0006,ADR-0007,ADR-0008,ADR-0009,ADR-0010,ADR-0011,ADR-0017,ADR-0018,ADR-0020,ADR-0023 defines:BL=70,R=16
-07	doc	docs/07-traceability.md	Traceability	cites:01,02,05,06,08,09,ADR-0005,ADR-0006,ADR-0008,ADR-0010,ADR-0014,ADR-0016,ADR-0017,ADR-0018,ADR-0019,ADR-0020,ADR-0021,ADR-0022,ADR-0023 defines:X=15
+06	doc	docs/06-project-plan.md	Project plan	cites:01,02,05,07,08,09,10,ADR-0002,ADR-0006,ADR-0007,ADR-0008,ADR-0009,ADR-0010,ADR-0011,ADR-0017,ADR-0018,ADR-0020,ADR-0022,ADR-0023,ADR-0024 defines:BL=71,R=16
+07	doc	docs/07-traceability.md	Traceability	cites:01,02,05,06,08,09,ADR-0005,ADR-0006,ADR-0008,ADR-0010,ADR-0012,ADR-0014,ADR-0016,ADR-0017,ADR-0018,ADR-0019,ADR-0020,ADR-0021,ADR-0022,ADR-0023,ADR-0024 defines:X=15
 08	doc	docs/08-delivery-loop.md	Delivery loop: how work flows	cites:01,02,04,05,06,07,09,ADR-0007,ADR-0010,ADR-0015
-09	doc	docs/09-engineering-conventions.md	Engineering conventions	cites:01,02,04,05,06,07,08,10,ADR-0002,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0007,ADR-0009,ADR-0010,ADR-0011,ADR-0013,ADR-0016,ADR-0017,ADR-0018,ADR-0019 defines:E=97,TB=7
+09	doc	docs/09-engineering-conventions.md	Engineering conventions	cites:01,02,04,05,06,07,08,10,ADR-0002,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0007,ADR-0009,ADR-0010,ADR-0011,ADR-0013,ADR-0016,ADR-0017,ADR-0018,ADR-0019,ADR-0024 defines:E=97,TB=7
 10	doc	docs/10-api-surface.md	API surface	cites:01,02,05,06,09,ADR-0012,ADR-0017,ADR-0018,ADR-0020,open-questions
 ADR-0001	adr	docs/adr/0001-review-outcomes-01-02.md	Review outcomes for 01 and 02	cites:01,03,04,05,open-questions
 ADR-0002	adr	docs/adr/0002-language-python.md	Language: Python	cites:05,09
@@ -29,10 +29,11 @@ ADR-0017	adr	docs/adr/0017-api-surface-first.md	The API surface comes first, on 
 ADR-0018	adr	docs/adr/0018-fastapi-for-the-api-surface.md	FastAPI, Pydantic and uvicorn for the API surface	cites:10,ADR-0013,ADR-0017
 ADR-0019	adr	docs/adr/0019-ci-categories-and-supply-chain.md	CI categories: unit, integration, data, supply chain and static…	cites:ADR-0012,ADR-0013
 ADR-0020	adr	docs/adr/0020-backend-hardening-and-coverage.md	Harden the API surface, and a coverage floor	cites:10,ADR-0017,ADR-0018,ADR-0019
-ADR-0021	adr	docs/adr/0021-versioning.md	Versioning: Semantic Versioning 0.x for releases, the commit…	cites:09,ADR-0012,ADR-0019,ADR-0020
+ADR-0021	adr	docs/adr/0021-versioning.md	Versioning: Semantic Versioning 0.x for releases, the commit…	cites:09,ADR-0012,ADR-0019,ADR-0020,ADR-0024
 ADR-0022	adr	docs/adr/0022-recommender-crew-and-knowledge-graph.md	The recommender: a crew of single-call steps around a…	cites:01,05,07,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0008,ADR-0009
-ADR-0023	adr	docs/adr/0023-one-interface-for-model-calls.md	One interface for model calls, with two backends: OpenRouter…	cites:01,05,09,ADR-0002,ADR-0005,ADR-0007,ADR-0008,ADR-0022
-open-questions	doc	docs/open-questions.md	Open questions and self-review	cites:01,02,03,04,05,06,07,08,09,ADR-0001,ADR-0002,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0007,ADR-0008,ADR-0009,ADR-0010,ADR-0011,ADR-0012,ADR-0013,ADR-0014,ADR-0015,ADR-0016,ADR-0017,ADR-0018,ADR-0019,ADR-0021,ADR-0022,ADR-0023,research-qualitative-sources defines:C=24,Q=43,T=16,U=27
+ADR-0023	adr	docs/adr/0023-one-interface-for-model-calls.md	One interface for model calls, with two backends: OpenRouter…	cites:01,05,09,ADR-0002,ADR-0005,ADR-0007,ADR-0008,ADR-0022,ADR-0024
+ADR-0024	adr	docs/adr/0024-the-recommender-at-the-repository-root.md	The recommender's code lives in recommender/ at the repository…	cites:01,02,06,07,09,ADR-0002,ADR-0008,ADR-0012,ADR-0017,ADR-0019,ADR-0021,ADR-0023,open-questions
+open-questions	doc	docs/open-questions.md	Open questions and self-review	cites:01,02,03,04,05,06,07,08,09,ADR-0001,ADR-0002,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0007,ADR-0008,ADR-0009,ADR-0010,ADR-0011,ADR-0012,ADR-0013,ADR-0014,ADR-0015,ADR-0016,ADR-0017,ADR-0018,ADR-0019,ADR-0021,ADR-0022,ADR-0023,ADR-0024,research-qualitative-sources defines:C=24,Q=44,T=16,U=27
 research-qualitative-sources	doc	docs/research-qualitative-sources.md	Research note: qualitative sources, timestamps, event…	cites:01,02,05,08,ADR-0005,ADR-0006,ADR-0008,ADR-0012,open-questions
 A-001	assumption	01§4	Benchmark-relative return over a fixed horizon is a useful…	-
 A-002	assumption	01§4	Point-in-time history with dead names is obtainable for both…	cites:ADR-0006,F-035
@@ -79,6 +80,7 @@ BL-115	backlog-item	06§2	Alert queue	cites:BL-101
 BL-116	backlog-item	06§2	Data-quality watchers	cites:BL-109,BL-115
 BL-117	backlog-item	06§2	One interface for model calls	cites:ADR-0023,BL-101
 BL-118	backlog-item	06§2	Stub backends behind the model-call interface	cites:ADR-0023,BL-117
+BL-119	backlog-item	06§2	Working backends behind the model-call interface	cites:ADR-0022,ADR-0023,ADR-0024,BL-118
 BL-201	backlog-item	06§2	Recommendation ledger	cites:BL-102
 BL-202	backlog-item	06§2	Rule registry	cites:BL-101
 BL-203	backlog-item	06§2	Shared returns library	cites:BL-104,BL-202
@@ -158,7 +160,7 @@ C-21	tension	open-questions§3	A pull request must link an issue (E-108), yet is
 C-22	tension	open-questions§3	main is protected by rule (E-106), yet every commit through…	cites:E-106,Q-17
 C-23	tension	open-questions§3	Convention over configuration (E-07) against values that must…	cites:E-07,E-73
 C-24	tension	open-questions§3	The mocked surface answers gate requests and reads stores that…	cites:ADR-0017,E-06,Q-34,Q-35,Q-37
-E-01	eng-rule	09§2	One repository, three installable packages: generation…	cites:ADR-0002,ADR-0017,ADR-0018,BL-006,BL-101
+E-01	eng-rule	09§2	One repository, three installable packages: generation…	cites:ADR-0002,ADR-0017,ADR-0018,ADR-0024,BL-006,BL-101
 E-02	eng-rule	09§2	Evaluation never imports generation. Generation imports nothing…	cites:BL-101,INV-024
 E-03	eng-rule	09§2	The two sides meet only in the database, under separate roles.…	cites:INV-024
 E-04	eng-rule	09§2	A pipeline is one command. It takes as_of, is safe to rerun…	cites:ADR-0004
@@ -423,7 +425,8 @@ Q-39	owner-decision	open-questions§1	Accept or amend ADR-0019: CI's checks grou
 Q-40	owner-decision	open-questions§1	Accept or amend ADR-0021: one Semantic Versioning number for…	cites:ADR-0021,ST-105
 Q-41	owner-decision	open-questions§1	Accept or amend ADR-0022. It holds the reshaped crew and…	cites:ADR-0005,ADR-0022
 Q-42	owner-decision	open-questions§1	Choose a web search API for the web collector of ADR-0022 D6…	cites:ADR-0006,ADR-0022
-Q-43	owner-decision	open-questions§1	Accept or amend ADR-0023: one interface for model calls, two…	cites:ADR-0005,ADR-0008,ADR-0022,ADR-0023
+Q-43	owner-decision	open-questions§1	Accept or amend ADR-0023: one interface for model calls, two…	cites:ADR-0005,ADR-0008,ADR-0022,ADR-0023,ADR-0024
+Q-44	owner-decision	open-questions§1	Accept or amend ADR-0024: the recommender's code in…	cites:ADR-0002,ADR-0012,ADR-0024
 R-01	risk	06§3	No model clears SC-5 or SC-9	cites:F-002,F-005,SC-5,SC-9
 R-02	risk	06§3	No history source passes admission, especially for India	cites:BL-004,F-034,F-036
 R-03	risk	06§3	A licence bars training, derived data or transfer	cites:BL-003,F-035,RB-6

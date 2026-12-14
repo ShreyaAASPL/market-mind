@@ -11,7 +11,7 @@ from typing import Any
 
 import pytest
 
-from mm_generation.recommender import inference
+from recommender import inference
 
 
 def make_pin() -> inference.ModelPin:
@@ -51,7 +51,7 @@ def test_value_types_refuse_positional_arguments() -> None:
 
 
 def test_a_backend_is_read_only_from_its_stored_name() -> None:
-    """A stored backend name reads back; any other name, LangGraph included, is refused."""
-    assert inference.Backend("self_hosted") is inference.Backend.SELF_HOSTED
-    with pytest.raises(ValueError, match="langgraph"):
-        inference.Backend("langgraph")
+    """A stored backend name reads back; any other, the retired self_hosted included, is refused."""
+    assert inference.Backend("langgraph") is inference.Backend.LANGGRAPH
+    with pytest.raises(ValueError, match="self_hosted"):
+        inference.Backend("self_hosted")

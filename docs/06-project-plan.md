@@ -1,6 +1,6 @@
 # 06 · Project plan
 
-Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md) [ADR-0017](adr/0017-api-surface-first.md) [ADR-0020](adr/0020-backend-hardening-and-coverage.md) and [ADR-0023](adr/0023-one-interface-for-model-calls.md) · Last updated: 2026-12-13 · Depends on: [01](01-epistemics.md)–[05](05-architecture.md)
+Status: Draft for review; revised for [ADR-0008](adr/0008-ai-central-mlops.md) [ADR-0017](adr/0017-api-surface-first.md) [ADR-0020](adr/0020-backend-hardening-and-coverage.md) [ADR-0023](adr/0023-one-interface-for-model-calls.md) and [ADR-0024](adr/0024-the-recommender-at-the-repository-root.md) · Last updated: 2026-12-13 · Depends on: [01](01-epistemics.md)–[05](05-architecture.md)
 
 No dates are given. There is no team yet (OQ-005) and budgets are set later (OQ-014). Phases are ordered by dependency and end on a test.
 
@@ -78,6 +78,7 @@ Each row is one backlog item. It is mirrored by one story in the storyboard with
 | BL-116 | Data-quality watchers | Flag outliers, gaps and suspected restatements. | A seeded anomaly raises an alert and changes no data. | BL-109, BL-115 |
 | BL-117 | One interface for model calls | The interface every LLM step calls a model through, with two backends named, OpenRouter and self-hosted, and neither built ([ADR-0023](adr/0023-one-interface-for-model-calls.md)). | It names exactly two backends. A request has no field for tools, message history, retries or a key. A result names who served the call. It imports only the standard library. | BL-101 |
 | BL-118 | Stub backends behind the model-call interface | One folder per backend, OpenRouter and self-hosted, each a stub that fits the interface and makes no call. LangGraph appears only as a wrapper round one call inside the self-hosted folder ([ADR-0023](adr/0023-one-interface-for-model-calls.md) D7). | A gateway is reached only from a Model Version. A request for the other backend is refused. A call for its own backend fails and returns no output. Nothing outside the standard library is imported. | BL-117 |
+| BL-119 | Working backends behind the model-call interface | Both backends built in place of the stubs: OpenRouter pinned as ADR-0022 D9 says, and any OpenAI-compatible server on our own hosts, with LangGraph round one call ([ADR-0023](adr/0023-one-interface-for-model-calls.md) D8). The code lives in `recommender/` at the repository root, one folder per backend: `openrouter/` and `langgraph/` ([ADR-0024](adr/0024-the-recommender-at-the-repository-root.md)). | Against stand-in servers on 127.0.0.1: one request per call and no retry; the answer kept exactly as received; who served it, tokens and cost read from the answer; failures mapped to the interface's errors; no key in any error. | BL-118 |
 
 ### P2 Harness, validation gate, baselines
 
