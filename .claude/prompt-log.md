@@ -766,3 +766,13 @@ With a screenshot of the Cloudflare token summary. Account details in it are not
 ### 2026-12-13 · #154
 
 > push the results and the interface from before to dev on remote and merge
+
+### 2026-12-13 · #155
+
+> using the interrface protocol context from earlier now design the inference context too in /recommender, organize the openrouter api context and the langraph context seperately as stubs only for demo purposes create a appropriatee story for this and make the organization self explainatory
+
+### 2026-12-13 · #156
+
+> yes go ahead and create the full implementation in recommender dir then push and merge
+>
+> (answers to the three questions that followed: scope, "Both backends"; LangGraph, "Add LangGraph"; the self-hosted server, "OpenAI-compatible API")
