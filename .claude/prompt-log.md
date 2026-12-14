@@ -776,3 +776,15 @@ With a screenshot of the Cloudflare token summary. Account details in it are not
 > yes go ahead and create the full implementation in recommender dir then push and merge
 >
 > (answers to the three questions that followed: scope, "Both backends"; LangGraph, "Add LangGraph"; the self-hosted server, "OpenAI-compatible API")
+
+### 2026-12-13 · #157
+
+> we want to enhance the recommender system at the very least we want the following - 1) the system should be able to suggest results / outcome for a stock chosen by a user. 2) should be able to pick the best stocks from a broad index or watchlist or protfolio 3) should be able to recommend a protfolio based on inputs and filters from users 4) should be able to benchmark against bots like grok bot and dots and duet and system wrappers around llms and outperform them. Based on this miniimums what are the other suggestions to add and some design ideas for the recommender system? no code reasoning only
+
+### 2026-12-13 · #158
+
+> the openrouter and langraph dirs are missing in recommender still
+
+### 2026-12-13 · #159
+
+> keep it in the /recommender in repo root
