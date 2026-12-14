@@ -170,7 +170,7 @@ ADR-0022	adr	Proposed	The recommender: a crew of single-call steps around a…	-
 ADR-0023	adr	Proposed	One interface for model calls, with two backends: OpenRouter…	note=in force	cites:ADR-0005,ADR-0008,ADR-0022,Q-43
 C-01	component	Planned	Collectors	-	built-by:ST-107,ST-108,ST-109
 C-02	component	Planned	Point-in-time store	-	built-by:ST-102,ST-103,ST-104,ST-110
-C-03	component	Planned	AI ingestion	-	built-by:ST-111,ST-112,ST-113,ST-114
+C-03	component	Planned	AI ingestion	-	built-by:ST-111,ST-112,ST-113,ST-114,ST-117
 C-04	component	Planned	Trial registry	-	built-by:ST-206
 C-05	component	Planned	Feature and label builder	-	built-by:ST-301,ST-302
 C-06	component	Planned	Scoring and ranking	-	built-by:ST-306

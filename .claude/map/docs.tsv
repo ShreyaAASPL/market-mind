@@ -5,7 +5,7 @@ id	kind	home	label	links
 04	doc	docs/04-scope.md	Scope	cites:01,02,03,10,ADR-0008,ADR-0017 defines:RB=6,S=12
 05	doc	docs/05-architecture.md	Architecture	cites:01,04,08,10,ADR-0006,ADR-0008,ADR-0017,ADR-0018 defines:C=18,G=4,L=6,P=12
 06	doc	docs/06-project-plan.md	Project plan	cites:01,02,05,07,08,09,10,ADR-0002,ADR-0006,ADR-0007,ADR-0008,ADR-0009,ADR-0010,ADR-0011,ADR-0017,ADR-0018,ADR-0020,ADR-0023 defines:BL=69,R=16
-07	doc	docs/07-traceability.md	Traceability	cites:01,02,05,06,08,09,ADR-0005,ADR-0006,ADR-0008,ADR-0010,ADR-0014,ADR-0016,ADR-0017,ADR-0018,ADR-0019,ADR-0020,ADR-0021,ADR-0022 defines:X=15
+07	doc	docs/07-traceability.md	Traceability	cites:01,02,05,06,08,09,ADR-0005,ADR-0006,ADR-0008,ADR-0010,ADR-0014,ADR-0016,ADR-0017,ADR-0018,ADR-0019,ADR-0020,ADR-0021,ADR-0022,ADR-0023 defines:X=15
 08	doc	docs/08-delivery-loop.md	Delivery loop: how work flows	cites:01,02,04,05,06,07,09,ADR-0007,ADR-0010,ADR-0015
 09	doc	docs/09-engineering-conventions.md	Engineering conventions	cites:01,02,04,05,06,07,08,10,ADR-0002,ADR-0003,ADR-0004,ADR-0005,ADR-0006,ADR-0007,ADR-0009,ADR-0010,ADR-0011,ADR-0013,ADR-0016,ADR-0017,ADR-0018,ADR-0019 defines:E=97,TB=7
 10	doc	docs/10-api-surface.md	API surface	cites:01,02,05,06,09,ADR-0012,ADR-0017,ADR-0018,ADR-0020,open-questions
@@ -119,7 +119,7 @@ C-01	component	05§1.3	Collectors	cites:INV-010,INV-025,PRIM-002 trace:BL-107,BL
 C-01	tension	open-questions§3	INV-020 to INV-027 are invariants by our choice, not by nature.	cites:INV-020,INV-021,INV-022,INV-023,INV-024,INV-025,INV-026,INV-027
 C-02	component	05§1.3	Point-in-time store	cites:INV-010,INV-011,PRIM-001,PRIM-003,PRIM-004,PRIM-005 trace:BL-102,BL-103,BL-104,BL-110
 C-02	tension	open-questions§3	Replay (INV-025) against non-repeatable LLM output.	cites:INV-025
-C-03	component	05§1.3	AI ingestion	cites:INV-014,INV-020,INV-023,INV-025,INV-027,PRIM-001,PRIM-002,PRIM-009 trace:BL-111,BL-112,BL-113,BL-114
+C-03	component	05§1.3	AI ingestion	cites:INV-014,INV-020,INV-023,INV-025,INV-027,PRIM-001,PRIM-002,PRIM-009 trace:BL-111,BL-112,BL-113,BL-114,BL-117
 C-03	tension	open-questions§3	Retail readers are a primary user, yet RB-1 forbids any release…	cites:RB-1
 C-04	component	05§1.3	Trial registry	cites:INV-012,PRIM-007 trace:BL-206
 C-04	tension	open-questions§3	"AI system" against a design that kept AI at the edge.	cites:ADR-0008
@@ -311,12 +311,12 @@ INV-011	invariant	01§2.2	Selecting the sample on its outcome biases the estimat
 INV-012	invariant	01§2.2	At a fixed threshold, more hypotheses tried means more false…	trace:BL-206,BL-208,BL-303,C-04,C-11,C-15,PRIM-007
 INV-013	invariant	01§2.2	A claim can be tested only if its benchmark, horizon and cost…	trace:BL-201,BL-306,C-06,C-10,PRIM-005,PRIM-006,PRIM-012,PRIM-014
 INV-014	invariant	01§2.2	A model cannot be evaluated on data it may have seen in…	trace:BL-105,BL-113,BL-207,BL-208,C-03,C-11,C-12,C-15,PRIM-009,PRIM-013
-INV-020	invariant	01§2.3	Generative models read; deterministic code computes. A frozen…	trace:BL-112,BL-306,BL-307,BL-308,C-03,C-05,C-06,C-07,C-08,PRIM-008,PRIM-009,PRIM-016,PRIM-018
+INV-020	invariant	01§2.3	Generative models read; deterministic code computes. A frozen…	trace:BL-112,BL-117,BL-306,BL-307,BL-308,C-03,C-05,C-06,C-07,C-08,PRIM-008,PRIM-009,PRIM-016,PRIM-018
 INV-021	invariant	01§2.3	A recommendation is immutable, timestamped and versioned.	cites:INV-013 trace:BL-201,BL-406,C-10,C-13,PRIM-012
 INV-022	invariant	01§2.3	Every recommendation has a named accountable human who approved…	trace:BL-201,BL-310,C-09,C-10,PRIM-012,PRIM-015
 INV-023	invariant	01§2.3	Every claim in a recommendation traces to recorded observations.	cites:INV-010 trace:BL-112,BL-308,BL-410,C-03,C-08,C-10,PRIM-001,PRIM-011,PRIM-016
 INV-024	invariant	01§2.3	Evaluation is independent of generation, and every issued…	cites:INV-011 trace:BL-204,BL-208,BL-210,BL-309,BL-402,C-11,C-13,C-16,PRIM-013
-INV-025	invariant	01§2.3	Every run can be replayed from recorded inputs and versions.	trace:BL-105,BL-108,BL-209,BL-303,C-01,C-03,C-12,C-13,C-15,PRIM-002,PRIM-009,PRIM-010
+INV-025	invariant	01§2.3	Every run can be replayed from recorded inputs and versions.	trace:BL-105,BL-108,BL-117,BL-209,BL-303,C-01,C-03,C-12,C-13,C-15,PRIM-002,PRIM-009,PRIM-010
 INV-026	invariant	01§2.3	We claim publicly only what the ledger supports.	cites:F-010,F-011,F-017 trace:BL-409,BL-505,C-14,PRIM-012,PRIM-013
 INV-027	invariant	01§2.3	A model has no authority. It cannot approve, issue, promote…	trace:BL-105,BL-115,BL-309,BL-310,BL-407,C-03,C-09,C-13,C-16,C-17,PRIM-009,PRIM-015,PRIM-019
 L-1	llm-step	05§2.2	Transcribe facts	-
