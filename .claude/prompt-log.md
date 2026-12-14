@@ -654,3 +654,115 @@ Interrupted by the owner before any work. Continued in #16.
 ### 2026-12-13 · #129
 
 > fuck the hhooks and commit and merge
+
+### 2026-12-13 · #130
+
+> add the mkdocs false positive to the gitleaks ignore list
+
+### 2026-12-13 · #131
+
+> we want to create a SOP Guide also giving a detailed best practices on creating own projects as a solo dev from idea to production this has to be very very detailed can we do that and how dont begin yet
+
+### 2026-12-13 · #132
+
+> this  is for freshers and 2-3 years experience devs for format i think should we build a mkdoc and host it? can we keep it private give list of tools for them to pick worked example is market mind yes a full chapter yes reuse also critical is the coding harness - skill files, memory, object reference matrix or map etc can we build this? dont start yet
+
+### 2026-12-13 · #133
+
+> cloudflare pages then lets build this as mkdocs give me the link once done to share I will share the emails tomorrow
+
+### 2026-12-13 · #134
+
+> whitelist me [email redacted] and also [email redacted] - this happens to be my cloudflare account id as well
+
+Two email addresses removed before logging: this log is public. They are kept only in the access policy of the guide site.
+
+### 2026-12-13 · #135
+
+> there is a token and api key in one of the repos in hexdef env reuse it
+
+### 2026-12-13 · #136
+
+> ok here we are now what
+
+With a screenshot of the Cloudflare One dashboard (Zero Trust Free). Account details in it are not logged.
+
+### 2026-12-13 · #137
+
+> is this correct
+
+With a screenshot of the Cloudflare "Create token" page. Account details in it are not logged.
+
+### 2026-12-13 · #138
+
+> i dont see pages anywhere
+
+With a screenshot of the permission groups on the Cloudflare "Create token" page.
+
+### 2026-12-13 · #139
+
+> is this ok now
+
+With a screenshot of the permissions chosen on the Cloudflare "Create token" page. Account details in it are not logged.
+
+### 2026-12-13 · #140
+
+> is this cool? if so givee me the placeholder variable in .env and i will paste the token there directly after gen
+
+With a screenshot of the Cloudflare token summary. Account details in it are not logged.
+
+### 2026-12-13 · #141
+
+> done reuse the account id
+
+### 2026-12-13 · #142
+
+> what about the url? how do we fix that? or can we get a url for now
+
+### 2026-12-13 · #143
+
+> build a abstract interface in recommender that can switch between openrouter based inference or langraph based own inference. Only the interface please dont code furtherr
+
+### 2026-12-13 · #144
+
+> write the interface, create the doc entry and associated epic and sprint then create it
+
+### 2026-12-13 · #145
+
+> what is the path to the interface
+
+### 2026-12-13 · #146
+
+> now do a impromptu e2e test of the recommender system - pick 2 stocks one from nyse and one from nse and use the live openrouter call to produce results - log the schema responses for each step for each stock in a file in /recommender called result.md for me to review. dont push or commit for now
+
+### 2026-12-13 · #147
+
+> you have permission to use the openrouter key - also let us know a ballpark expense of the tokens and $$
+
+### 2026-12-13 · #148
+
+> also compute the full round trip time for the full recommender chain
+
+### 2026-12-13 · #149
+
+> Check the full unit suite result for ST-117, then git add the new files, regenerate the object maps, run the docs check and report to the owner.
+
+### 2026-12-13 · #150
+
+> create a api with the management key and finish the results.md
+
+### 2026-12-13 · #151
+
+> yes recommender/results.md
+
+### 2026-12-13 · #152
+
+> using the schema docs for both stocks in results.md what is the verdict and how do we compute it show results here only
+
+### 2026-12-13 · #153
+
+> no i mean what is the recommendation we can send as a response to the user for each, it has to be user understandable dont write anything just what can be shown here
+
+### 2026-12-13 · #154
+
+> push the results and the interface from before to dev on remote and merge
