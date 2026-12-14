@@ -112,16 +112,16 @@ Later work on a built component shows in the story's status. The component does 
 
 ### 2.2 Workbook
 
-From the CSV files in `storyboard/` on 2026-12-09, after prompts #41 and #42 added `ST-006` to `ST-014` and renamed seven epics to follow the API surface (doc 10). The workbook was not used.
+From the CSV files in `storyboard/` on 2026-12-09, after prompts #41 and #42 added `ST-006` to `ST-014` and renamed seven epics to follow the API surface (doc 10). The workbook was not used. On 2026-12-13 prompt #144 added `EP-11` and `ST-117`.
 
 | | Count | Detail |
 |---|---|---|
-| Stories | 80 | 68 product (`ST-001` to `ST-505`), 12 delivery loop (`DL-01` to `DL-12`) |
-| By status | Draft 80 | |
+| Stories | 81 | 69 product (`ST-001` to `ST-505`), 12 delivery loop (`DL-01` to `DL-12`) |
+| By status | Draft 81 | |
 | Confirmed by the owner | 0 | |
 | Ready | 0 | |
 | Intake records | 32 | Converted 28, Rejected 3, New 1. All emulated. None is a prompt from the owner. |
-| Epics | 11 | `EP-00` to `EP-10`. No owner rank. `EP-02` to `EP-09` were renamed on 2026-12-09 to match the areas of the API surface. |
+| Epics | 12 | `EP-00` to `EP-11`. No owner rank. `EP-11` was added on 2026-12-13 (prompt #144). `EP-02` to `EP-09` were renamed on 2026-12-09 to match the areas of the API surface. |
 | Faults | None | |
 
 Who speaks in intake: Retail reader 10, Analyst or adviser 9, Promoter 1, Disposer 1, Buyer 9, Auditor 2.
@@ -132,12 +132,13 @@ Every story cites a user voice. The delivery-loop stories cite `IN-019`, `IN-028
 
 ### 2.3 Sprints
 
-One sprint is closed (SP-01), one is open (SP-03) and one is proposed (SP-02).
+One sprint is closed (SP-01), two are open (SP-03 and SP-04) and one is proposed (SP-02).
 
 | Sprint | Dates | Goal | Stories | Release branch | Approved by, on | State |
 |---|---|---|---|---|---|---|
 | SP-01 | 2026-12-07 | A change can be checked by code before it merges: tests, style, types, imports and secrets, locally and in CI | `ST-101` (High tier; proposed size M; crosses TB-7) | `release/SP-01` (cut and pushed 2026-12-07) | Owner, 2026-12-07, by instruction (prompt #29: "finish the sprint"). The owner chose to skip the workbook. | **Closed 2026-12-07** by the owner's instruction. `ST-101` was built on `feature/ST-101-skeleton-ci` (pull request #34) and released by #35 (`2093435`). The workbook still reads Draft, with no valid confirmation, no size and no epic rank. The record of the sprint is this row, issue #21 and its pull requests. |
 | SP-03 | 2026-12-11 | The API surface is hardened: traced requests, a refused foreign host or origin, fixed runtime limits, store interfaces that take `as_of`, and a locked contract | `ST-015` (High tier; size L; crosses TB-6) | None: the owner sent the story's pull request straight to `dev` (prompt #66) | Owner, 2026-12-11, by instruction (prompt #65: "confirmed, go ahead") | **Open.** `ST-015` In review on `feature/ST-015-backend-hardening`, cut again from `dev` on 2026-12-11. Preconditions that fail are gap 40. |
+| SP-04 | 2026-12-13 | One interface for model calls, with two backends named and neither built | `ST-117` (Medium tier; size S; crosses TB-2) | `release/SP-04`, not cut | Owner, 2026-12-13, by instruction (prompt #144: "create the doc entry and associated epic and sprint then create it") | **Open.** `ST-117` In review on `feature/ST-117-inference-interface`, cut from `dev` on 2026-12-13. Committed and pushed with a pull request into `dev` (issue #84), to merge on green CI at the owner's instruction (prompt #154). No second session has reviewed it (doc 08 §6). Preconditions that fail are gap 41. |
 
 **Proposed, not approved: sprint SP-02.** Written 2026-12-07 from the storyboard export. The workbook was skipped (prompt #29), so no story is Ready there.
 
@@ -179,6 +180,7 @@ A sprint's release branch is `release/<sprint ID>` (doc 09 §12.1). It is cut wh
 | 0020 | Harden the API surface: settings, request IDs and logs, host and origin checks, runtime limits, store interfaces that take `as_of`, a contract snapshot; pytest-cov with a 90% floor. From the owner's approval of a plan, prompt #64. | Proposed |
 | 0021 | Versioning: Semantic Versioning 0.x for releases, the commit SHA as the code version of a run (Q-40). First drafted on `main` as ADR-0019 (pull request #66). Not in force until the owner accepts it. | Proposed |
 | 0022 | The recommender: a crew of single-call steps around a self-expanding, point-in-time knowledge graph (prompt #120); every LLM call through OpenRouter, pinned to one provider with zero data retention; three lenses of equal weight (prompts #117, #120, #122); a budget line-up, Haiku 5.5 first (prompt #123); amends ADR-0005 D2 (Q-41; Q-42 for the web search API). The owner chose the reshaped form in prompt #116. Not in force until the owner accepts it. | Proposed |
+| 0023 | One interface for model calls: one Protocol in the generation package, two backends named (OpenRouter and self-hosted), the Model Version as the switch, and no backend built (Q-43). LangGraph is not a backend: it orchestrates and does not serve weights. The interface is in force by the owner's instruction, prompt #144. Pull request #72 also uses the number 0023; the one that merges second renumbers. | Proposed |
 
 Docs 08 (delivery loop) and 09 (engineering conventions) are Accepted under ADR-0010. Doc 10 (the API surface) is Proposed under ADR-0017 and ADR-0018. Its open decisions are Q-31 to Q-38.
 
@@ -206,13 +208,13 @@ Q-17 (switch on the host settings for `main`) was done on 2026-12-07 at the owne
 
 ### 2.5 Components
 
-All eighteen are **Planned**. No building story has started. A mock of C-14 exists in `src/backend/` (doc 10; FastAPI under ADR-0018), built on instruction outside the loop. Its stories (`ST-006` to `ST-013`) are Draft, so C-14 stays Planned.
+All eighteen are **Planned**. No building story has started in the CSV. The interface of `ST-117` (C-03) was written on instruction in SP-04 (prompt #144); the story reads Draft, so C-03 stays Planned. A mock of C-14 exists in `src/backend/` (doc 10; FastAPI under ADR-0018), built on instruction outside the loop. Its stories (`ST-006` to `ST-013`) are Draft, so C-14 stays Planned.
 
 | Component | State | Built by |
 |---|---|---|
 | C-01 Collectors | Planned | ST-107, ST-108, ST-109 |
 | C-02 Point-in-time store | Planned | ST-102, ST-103, ST-104, ST-110 |
-| C-03 AI ingestion | Planned | ST-111, ST-112, ST-113, ST-114 |
+| C-03 AI ingestion | Planned | ST-111, ST-112, ST-113, ST-114, ST-117 |
 | C-04 Trial registry | Planned | ST-206 |
 | C-05 Feature and label builder | Planned | ST-301, ST-302 |
 | C-06 Scoring and ranking | Planned | ST-306 |
@@ -324,6 +326,8 @@ The code host, read on 2026-12-07 with `gh`. The settings for `main` were switch
 | 38 | The host does not protect `dev`: a push straight to it, or a force-push, would be accepted, and no check is required before a merge. While `main` is the default branch, a pull request merged into `dev` does not close its issue. CI runs on `dev` once issue #60's pull request merges (ADR-0019). | Protection, required checks and the default branch: Q-16. |
 | 39 | Resolved 2026-12-10 (prompt #53): `CLAUDE.md`, `rules/git.md`, the skills `delivery-loop`, `dl-code`, `dl-sprint`, `dl-ship` and `tool-picker/tools.md` send work to `dev`, as docs 07, 08, 09 and CONTRIBUTING do. | – |
 | 40 | `ST-015` started with three `dl-code` preconditions failing: ADR-0017, 0018 and 0020 are Proposed; pytest-cov is a Proposed tool; its dependency `ST-006` is Draft. The owner confirmed the story and said to go ahead (prompt #65), knowing the plan. | The owner, through Q-31, Q-32 and ADR-0020; ST-006's confirmation |
+| 41 | `ST-117` started with `dl-code` preconditions failing: the story is not confirmed; ADR-0005, ADR-0022 and ADR-0023 are Proposed; OpenRouter is a Proposed tool and the self-hosted server is not chosen. The owner was told which failed (answer to prompt #143) and asked for the work (prompt #144). It is an interface only: no dependency, network call, key or variable. Pull request #72 (`database_design`) also uses ADR-0023 and Q-43; the branch that merges second renumbers (memory.md §2.3). This branch merges first, at the owner's instruction (prompt #154), so #72 renumbers its ADR-0023 and its two open questions. | The owner, through Q-43 and `ST-117`'s confirmation |
+| 42 | The owner asked for a live end-to-end test of the recommender's model steps (prompts #146 to #151). It breaks ADR-0022 D12 and the stack rule: ADR-0005 and ADR-0022 are Proposed, OpenRouter's terms are not recorded as read, and no phase spend cap is set. Its data are two public press releases, fetched once, with no data admission record (ADR-0006). The first call used the only key in `.env`, `OPENROUTER_MANAGEMENT_API_KEY`, and was refused (HTTP 401): a management key cannot call a model. On the owner's instruction (prompt #150), code used the management key to create a temporary key with a 1 US dollar limit, ran 11 calls for 0.0083 US dollars, and deleted the key. The results are in `recommender/results.md`. It holds the two releases' text, whose terms are unread. The owner had it committed and merged into `dev` (prompt #154), so that text is now public in this repository. The scripts and the raw log sit in the session's scratch folder. `LLM_API_KEY` is empty. `.env.example` names the management key `OPENROUTER_MANAGEMENT_KEY`. | The owner: ADR-0005 and ADR-0022; a data admission record; whether to keep `recommender/results.md` |
 
 ### 2.10 Harness
 
@@ -440,4 +444,12 @@ Append only. Newest last. One line per move, with who made it and the evidence.
 | 2026-12-12 | ADR-0022 | – → Proposed. Q-41 and Q-42 added. The owner chose the reshaped form of `recommender.md` §3.6 (prompt #116); `recommender.md` rewritten around it, with the model line-up taken from OpenRouter's public model API, the graph's primitives and the four pillars of equal weight (prompts #117, #118). The owner opened an OpenRouter account and put a management key in `.env` (prompt #119); the line-up was added to `.env.example` and appended to `.env` unread. No model called, no spend. On `feature/74-recommender-crew-graph-adr`, cut from `dev`, with a pull request into `dev` (issue #74). | Session, prompts #116 to #119 | The docs check |
 | 2026-12-12 | ADR-0022 | Proposed → Proposed, revised. D4, D5 and D13 rewritten: a self-expanding graph with no fixed node schema, five building blocks and four ways to find an edge, and three lenses of equal weight in place of four pillars (prompt #120). Reported figures, outcomes for elapsed time, and people as role nodes placed by the owner (prompt #122). Q-41, the README row, §2.4 and doc 07 updated. New `knowledge-graph.md` in the root; `recommender.md` rewritten as an outline (prompt #121). Role nodes hold no names, because doc 05 §4 holds no personal data; the owner decides. On `feature/76-self-expanding-graph`, cut from `dev`, with a pull request into `dev` (issue #76). | Session, prompts #120 to #122 | The docs check |
 | 2026-12-12 | ADR-0022 | Proposed → Proposed, revised. A budget line-up (prompt #123): Haiku 5.5 in every production step; Sonnet 5.5 as a gold-set challenger only; GPT-6 Luna as second reader on 10% of calls, on OpenAI's flex tier at half price with zero data retention (read at source). Routing, wording and coverage are code, so D2 adds no LLM step. Long filings are cut by code, and judgements on older documents are deferred. D2, D7, D9, D10 and Consequences revised; Q-41, §2.4 and doc 07 updated. `.env.example` replaced the old block. In `.env`, a script swapped only the block appended for prompt #119 and printed nothing. `recommender.md` and `knowledge-graph.md` updated. | Session, prompt #123 | The docs check |
-| 2026-12-12 | ADR-0022 | Proposed → Proposed; no change to the ADR. `recommender/schemas` added (prompt #124): 36 JSON Schemas (draft 2020-12) in eight folders, one per stage (collect, route, read, graph, signals, decide, watch, rules, with runs), 14 examples and a README. LLM outputs are closed and kept to a strict subset both providers are understood to accept; graph content, source metadata and rule conditions are open. Pointers added in `recommender.md` and `knowledge-graph.md` §3.2. Checked by a throwaway script: refs resolve, examples validate, 15 broken cases refused. No validator library chosen. Uncommitted on `dev`, beside the work of prompt #123. |
+| 2026-12-12 | ADR-0022 | Proposed → Proposed; no change to the ADR. `recommender/schemas` added (prompt #124): 36 JSON Schemas (draft 2020-12) in eight folders, one per stage (collect, route, read, graph, signals, decide, watch, rules, with runs), 14 examples and a README. LLM outputs are closed and kept to a strict subset both providers are understood to accept; graph content, source metadata and rule conditions are open. Pointers added in `recommender.md` and `knowledge-graph.md` §3.2. Checked by a throwaway script: refs resolve, examples validate, 15 broken cases refused. No validator library chosen. Merged into `dev` with the work of prompt #123 by pull request #79 (`22634bc`), issue #78, local mypy and pytest hooks skipped at the owner's direction (prompt #125); CI passed both. |
+| 2026-12-13 | ADR-0023 | – → Proposed. Q-43 added. BL-117 added to doc 06; doc 07, the README and open questions updated. LangGraph read at source. The interface is in force by the owner's instruction. | Session, prompts #143 and #144 | The docs check |
+| 2026-12-13 | Epic `EP-11` | – → Open, with `ST-117`. Proposed order 12; no owner rank. | Session, prompt #144 | `storyboard/epics.csv` |
+| 2026-12-13 | Story `ST-117` | – → Draft, citing `IN-012`, `IN-027` and `IN-031` | Session, prompt #144 | `storyboard/stories.csv` |
+| 2026-12-13 | Sprint SP-04 | – → Open, with `ST-117` | Owner, prompt #144 | §2.3 |
+| 2026-12-13 | Story `ST-117` | In sprint SP-04, In progress, then In review, by the owner's instruction, with preconditions failing (gap 41). Recorded here, not in the CSV. Acceptance tests by a separate session. Uncommitted. | Session, prompt #144 | `feature/ST-117-inference-interface` |
+| 2026-12-13 | Live model call, end-to-end test | – → Refused: one call with the management key, HTTP 401; nothing spent (gap 42) | Session, prompts #146 to #148 | `e2e-out/run.jsonl` in the session scratch folder |
+| 2026-12-13 | Live model call, end-to-end test | Refused → Done: 11 calls accepted with a temporary key (1 US dollar limit), created by the management key and deleted after the run; 0.0083 US dollars (gap 42) | Session, prompts #150 and #151 | `recommender/results.md`, uncommitted |
+| 2026-12-13 | Story `ST-117` and the end-to-end test results | Uncommitted → committed on `feature/ST-117-inference-interface` and pushed, with a pull request into `dev` (issue #84), to merge on green CI. Commits made with `SKIP=mypy,pytest` because mypy cannot start here (gap 32); the full unit suite ran by hand first: 438 passed, 1 failed, the mypy test. The seven files that cite each other (doc 06, ADR-0023, open questions, README, three storyboard CSVs) are one commit, because the docs check fails on any one of them alone. | Session, prompt #154 | Issue #84 |
