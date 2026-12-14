@@ -1,6 +1,6 @@
 # ADR-0023 · One interface for model calls, with two backends: OpenRouter and self-hosted
 
-Status: **Proposed** · Date: 2026-12-13. The owner asked for an abstract interface in the recommender that can switch between inference through OpenRouter and "LangGraph based own inference", the interface only (prompt #143). The owner then asked for it to be written, with this doc entry, an epic and a sprint (prompt #144). The interface of D1 to D6 is in force by that instruction. Nothing else is, until the owner accepts this ADR (Q-43). It works inside ADR-0008, ADR-0005 D1 and ADR-0022 D3 and D9, and changes none of them.
+Status: **Proposed** · Date: 2026-12-13. The owner asked for an abstract interface in the recommender that can switch between inference through OpenRouter and "LangGraph based own inference", the interface only (prompt #143). The owner then asked for it to be written, with this doc entry, an epic and a sprint (prompt #144). The interface of D1 to D6 is in force by that instruction. The owner then asked for a stub of each backend, OpenRouter and LangGraph kept apart, for demonstration, laid out so that it explains itself (prompt #155): D7, in force by that instruction. Nothing else is, until the owner accepts this ADR (Q-43). It works inside ADR-0008, ADR-0005 D1 and ADR-0022 D3 and D9, and changes none of them.
 
 ## Context
 
@@ -21,6 +21,9 @@ Status: **Proposed** · Date: 2026-12-13. The owner asked for an abstract interf
 | (b) Wait until ADR-0005 and ADR-0022 are accepted | Meets the `dl-code` preconditions | The owner asked for it now |
 | (c) LangGraph as the orchestrator of the crew, with loops, tools or memory | The library is built for it (Finding) | Breaks ADR-0008 D1 and D3 and ADR-0022 D1. It needs an ADR that supersedes ADR-0008, as ADR-0022 option (c) said. |
 | (d) LangGraph as the second backend, round one call | The owner named it | Inside ADR-0008 it can only run a graph of one step. That adds a dependency and nothing else, and a model server is still needed. |
+| (e) **Stubs: one folder per backend beside the interface, with LangGraph as one module inside `self_hosted`** (prompt #155) | Each folder holds one backend's parts, named for what they do. The switch can be shown working. No dependency, network call or key. | Stubs are placeholders. Every call fails until its backend is built. |
+| (f) Stubs with a folder or backend named `langgraph` | The owner's word | LangGraph does not serve weights (Finding), and `Backend` has exactly two values (ST-117) |
+| (g) Turn `inference.py` into an `inference/` package that holds the backends | One folder for everything to do with model calls | ST-117's acceptance tests read `inference.py` by its path, and the coding session does not edit them (E-60) |
 
 ## Decision
 
@@ -32,6 +35,7 @@ Status: **Proposed** · Date: 2026-12-13. The owner asked for an abstract interf
 | D4 | **The Model Version is the switch.** Each Model Version (PRIM-009) names its backend beside its endpoint and `cutoff_used`. A step moves to the other backend only by a new Model Version, which is a new registered trial on that step's gold set (INV-012, SC-8). No environment variable swaps the backend under a running step (E-07). A gateway refuses a request whose Model Version names another backend, before any call. | A session's proposal |
 | D5 | **What comes back.** The result holds the raw output exactly as returned, who served it (provider and endpoint), tokens, the cost as an exact decimal (E-23) and the start and finish times. The gateway reads who served it from the backend's answer, never from the request. The step then checks the output against its schema and who served it against the pin. It refuses a mismatch and still logs the raw output in the call envelope (ADR-0022 D3 and D9; E-09, E-46; INV-025). | A session's proposal |
 | D6 | **The interface only.** No backend is built. No dependency, network call, key or environment variable is added. Each backend is a later story, once ADR-0005 and ADR-0022 are accepted, its tool is chosen (E-80) and a spend cap is set (ADR-0022 D12). | The owner's, prompts #143 and #144 |
+| D7 | **A stub for each backend, for demonstration** (option (e)). The package `mm_generation.recommender.backends` sits beside `inference.py`. It has one sub-package per `Backend` value, `openrouter` and `self_hosted`, and `gateway_for(pin)`, which returns the gateway for the backend that a Model Version names (D4). Each gateway refuses a request for the other backend, then raises `NotImplementedError`. A stub makes no call, reads no key and returns no output. Inside `self_hosted`, the module `langgraph_wrapper` marks where LangGraph would wrap exactly one call to the model server (D3). It imports nothing from LangGraph. D6 stands: no backend is built. Each folder's parts are named for what they do, and a README beside `inference.py` maps them. The story is ST-118. | The stubs, and OpenRouter and LangGraph kept apart: the owner's, prompt #155. The layout and the LangGraph module's place: a session's proposal. |
 
 ### STRIDE pass at TB-2
 
@@ -46,9 +50,23 @@ Each control has a test in `packages/generation/tests/` (E-111, E-114).
 | D | A call loops or retries by itself and spends past a cap | One call per invocation, with no retry field (D2). The caller holds the caps (ADR-0005 D6). | `call` takes one request and nothing else; the request has no retry field |
 | E | A model gains tools, plugins, memory or the choice of the next step | The request has no field for any of them (D2) | No such field exists |
 
+### STRIDE pass for the stubs of D7
+
+They sit at TB-2 but make no call. Each control has a test in `packages/generation/tests/` (E-114).
+
+| Letter | Threat | Control | Test |
+|---|---|---|---|
+| S | A stub passes for a working backend, or an environment variable picks the backend | A stub's `call` raises `NotImplementedError` and returns no output. `gateway_for` takes the pin and nothing else (D4). | A call for the gateway's own backend raises; `gateway_for` takes one pin; no module imports `os` |
+| T | What came back is changed before it is read | `Exchange`, the answer as received, is frozen | Setting a field fails |
+| R | Does not apply: no call is made, so there is nothing to attribute | – | – |
+| I | A stub reads a key or sends data | The stubs import only the standard library and the recommender package: no `os`, no network module | The import test |
+| D | Does not apply: no call is made, so nothing is spent | – | – |
+| E | The LangGraph wrapper gains a loop, tools or memory, or one backend reaches into the other | `run_one_call` takes one request and one node and nothing else. Neither backend folder imports the other. | The signature test; the import test |
+
 ## Consequences
 
 - Steps can be written and tested against a stand-in gateway before any backend exists.
+- With D7, a step can be wired to `gateway_for` now. Every call fails closed with `NotImplementedError` until a later story builds its backend.
 - `self_hosted` is a name only until a server is chosen (Q-43), hosting is decided (ADR-0007) and each open-weights model has a cutoff from its maker's documentation (ADR-0005 D3).
 - Switching a step's backend costs a trial. That keeps judgement features honest when a model changes (ADR-0005, Consequences), but it is slower than a setting.
 - Code was written with `dl-code` preconditions failing (state.md gap 41).

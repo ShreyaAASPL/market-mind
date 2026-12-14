@@ -77,6 +77,7 @@ Each row is one backlog item. It is mirrored by one story in the storyboard with
 | BL-115 | Alert queue | Alerts with named disposition; append-only. | An alert cannot be deleted. A disposition without an Actor is refused. | BL-101 |
 | BL-116 | Data-quality watchers | Flag outliers, gaps and suspected restatements. | A seeded anomaly raises an alert and changes no data. | BL-109, BL-115 |
 | BL-117 | One interface for model calls | The interface every LLM step calls a model through, with two backends named, OpenRouter and self-hosted, and neither built ([ADR-0023](adr/0023-one-interface-for-model-calls.md)). | It names exactly two backends. A request has no field for tools, message history, retries or a key. A result names who served the call. It imports only the standard library. | BL-101 |
+| BL-118 | Stub backends behind the model-call interface | One folder per backend, OpenRouter and self-hosted, each a stub that fits the interface and makes no call. LangGraph appears only as a wrapper round one call inside the self-hosted folder ([ADR-0023](adr/0023-one-interface-for-model-calls.md) D7). | A gateway is reached only from a Model Version. A request for the other backend is refused. A call for its own backend fails and returns no output. Nothing outside the standard library is imported. | BL-117 |
 
 ### P2 Harness, validation gate, baselines
 
